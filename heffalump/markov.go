@@ -8,14 +8,14 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"git.tcp.direct/kayos/common/squish"
+	"github.com/SirTerrific/HellPot/internal/unpack"
 )
 
 var DefaultMarkovMap MarkovMap
 
 func init() {
 	// DefaultMarkovMap is a Markov chain based on src.
-	src, err := squish.UnpackStr(srcGz)
+	src, err := unpack.Str(srcGz)
 	if err != nil {
 		panic(err)
 	}
@@ -118,11 +118,10 @@ func (mm MarkovMap) Get(w1, w2 string) string {
 // Read fills p with data from calling Get on the MarkovMap.
 func (mm MarkovMap) Read(p []byte) (n int, err error) {
 	var w1, w2, w3 string
-	for {
+	// Always fill p completely: a zero byte read makes bufio give up with io.ErrNoProgress
+	// after 100 tries, so the last word is cut instead of skipped.
+	for n < len(p) {
 		w3 = mm.Get(w1, w2)
-		if n+len(w3)+1 >= len(p) {
-			break
-		}
 		n += copy(p[n:], w3)
 		n += copy(p[n:], "\n")
 		w1, w2 = w2, w3

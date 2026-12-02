@@ -367,7 +367,7 @@ Toutes les URL inexistantes sont envoyées par reverse proxy vers une instance d
 ## Notes de sécurité
 
 - **`real_ip_header` est cru tel quel.** HellPot ne vérifie pas qui l'a envoyé. N'exposez HellPot que derrière un reverse proxy qui écrase cet en-tête (comme dans l'exemple nginx), ou gardez-le sur un réseau interne, sinon un client peut falsifier le `REMOTE_ADDR` qui se retrouve dans vos logs.
-- L'image Docker s'exécute en root. Elle n'a besoin d'aucune capability ajoutée ni de système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels.
+- L'image Docker s'exécute avec l'utilisateur non-root `65532` (`distroless:nonroot`). Elle n'a besoin d'aucune capability ajoutée ni de système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels. Si vous montez un dossier de l'hôte sur `/logs`, il doit être inscriptible par cet utilisateur (`chown 65532:65532 ./logs`) ; sinon HellPot affiche un avertissement et journalise uniquement dans la console (visible avec `docker logs`) au lieu d'écrire des fichiers.
 - La CI exécute `go vet`, `gosec`, les tests avec le détecteur de concurrence et `govulncheck` à chaque push (voir plus bas), et l'image Docker est reconstruite chaque semaine.
 
 ## Développement

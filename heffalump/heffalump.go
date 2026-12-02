@@ -40,6 +40,6 @@ func (h *Heffalump) WriteHell(bw *bufio.Writer) (int64, error) {
 	if _, err = bw.WriteString("<html>\n<body>\n"); err != nil {
 		return n, err
 	}
-	n, _ = io.Copy(bw, h.mm)
-	return n, nil
+	// h.mm never ends, so io.Copy only returns when the client is gone
+	return io.Copy(bw, h.mm)
 }

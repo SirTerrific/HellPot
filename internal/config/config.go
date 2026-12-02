@@ -159,13 +159,24 @@ func loadCustomConfig(path string) {
 	customconfig = true
 }
 
+// cleanList trims every item and drops the empty ones. An empty user agent match would be found in
+// every request (strings.Contains(s, "") is always true) and silence the whole honeypot.
+func cleanList(in []string) []string {
+	out := make([]string, 0, len(in))
+	for _, s := range in {
+		if s = strings.TrimSpace(s); s != "" {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
 func processOpts() {
 	// string options and their exported variables
 	stringOpt := map[string]*string{
 		"http.bind_addr":             &HTTPBind,
 		"http.bind_port":             &HTTPPort,
 		"http.real_ip_header":        &HeaderName,
-		"logger.directory":           &logDir,
 		"logger.console_time_format": &ConsoleTimeFormat,
 		"deception.server_name":      &FakeServerName,
 	}
@@ -194,7 +205,7 @@ func processOpts() {
 		*opt = snek.String(key)
 	}
 	for key, opt := range strSliceOpt {
-		*opt = snek.Strings(key)
+		*opt = cleanList(snek.Strings(key))
 	}
 	for key, opt := range boolOpt {
 		*opt = snek.Bool(key)
@@ -232,9 +243,11 @@ func associateExportedVariables() {
 	if UseUnixSocket {
 		UnixSocketPath = snek.String("http.unix_socket_path")
 		parsedPermissions, err := strconv.ParseUint(snek.String("http.unix_socket_permissions"), 8, 32)
-		if err == nil {
-			UnixSocketPermissions = uint32(parsedPermissions)
+		if err != nil {
+			println("invalid http.unix_socket_permissions (octal like \"0660\" expected): " + err.Error())
+			os.Exit(1)
 		}
+		UnixSocketPermissions = uint32(parsedPermissions)
 	}
 
 	// We set exported variables here so that it tracks when accessed from other packages.

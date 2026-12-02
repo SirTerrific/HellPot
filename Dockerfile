@@ -17,12 +17,15 @@ RUN \
     go build -trimpath \
     -ldflags "-s -w -X main.version=$VERSION" \
     -o HellPot ./cmd/HellPot
+# empty log directory owned by the non-root user (65532) of the final image
+RUN mkdir /logs && chown 65532:65532 /logs
 
 
-FROM gcr.io/distroless/static-debian13
+FROM gcr.io/distroless/static-debian13:nonroot
 LABEL org.opencontainers.image.source=https://github.com/SirTerrific/HellPot
 
 COPY --from=build /go/src/app/HellPot /app
 COPY --from=build /go/src/app/docker_config.toml /config
+COPY --from=build --chown=65532:65532 /logs /logs
 EXPOSE 8080
 ENTRYPOINT ["/app", "-c", "/config"]

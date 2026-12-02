@@ -49,8 +49,10 @@ func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 		//nolint:lll
 		logFile, err = os.OpenFile(CurrentLogFile, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o666) // #nosec G304 G302 -- we are not using user input to create the file
 		if err != nil {
-			println("cannot create log file: " + err.Error())
-			os.Exit(1)
+			// e.g. a read-only or root owned log directory: keep the honeypot running, console only
+			println("WARNING: cannot create log file, logging to console only: " + err.Error())
+			CurrentLogFile = "(console only)"
+			logFile = io.Discard
 		}
 	}
 

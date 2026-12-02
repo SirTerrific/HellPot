@@ -3,22 +3,18 @@ package config
 import (
 	"os"
 	"path/filepath"
-	"runtime"
 	"time"
 
 	"github.com/knadh/koanf/parsers/toml"
 )
 
-var (
-	configSections = []string{"logger", "http", "performance", "deception"}
-	defNoColor     = false
-)
+var configSections = []string{"logger", "http", "performance", "deception"}
 
 var defOpts = map[string]map[string]interface{}{
 	"logger": {
 		"debug":               true,
 		"trace":               false,
-		"nocolor":             defNoColor,
+		"nocolor":             false,
 		"use_date_filename":   true,
 		"docker_logging":      false,
 		"console_time_format": time.Kitchen,
@@ -77,10 +73,6 @@ func gen(path string) {
 }
 
 func setDefaults() {
-	//goland:noinspection GoBoolExpressions
-	if runtime.GOOS == "windows" {
-		defNoColor = true
-	}
 	for _, def := range configSections {
 		for key, val := range defOpts[def] {
 			if _, ok := val.(map[string]interface{}); !ok {

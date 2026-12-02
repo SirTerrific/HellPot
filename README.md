@@ -367,7 +367,7 @@ All nonexisting URLs are being reverse proxied to a HellPot instance on localhos
 ## Security Notes
 
 - **`real_ip_header` is trusted as is.** HellPot does not check who sent it. Only expose HellPot through a reverse proxy that overwrites this header (as the nginx example does), or keep it on an internal network, otherwise a client can forge the `REMOTE_ADDR` that ends up in your logs.
-- The Docker image runs as root. It needs no added capability and no writable filesystem except `/logs`: the `read_only`, `cap_drop` and `no-new-privileges` settings of the compose example above are verified to work.
+- The Docker image runs as the non-root user `65532` (`distroless:nonroot`). It needs no added capability and no writable filesystem except `/logs`: the `read_only`, `cap_drop` and `no-new-privileges` settings of the compose example above are verified to work. If you mount a host directory on `/logs`, it must be writable by that user (`chown 65532:65532 ./logs`); otherwise HellPot prints a warning and logs to the console only (visible with `docker logs`) instead of writing log files.
 - The CI runs `go vet`, `gosec`, the tests with the race detector and `govulncheck` on every push (see below), and the Docker image is rebuilt weekly.
 
 ## Development

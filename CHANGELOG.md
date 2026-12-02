@@ -6,7 +6,7 @@ This fork starts from upstream [yunginnanet/HellPot](https://github.com/yunginna
 
 ### Compatibility
 
-Configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior (except unix socket mode, see Fixed), and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint, user) are unchanged.
+Configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior (except unix socket mode, see Fixed), and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint) are unchanged. The image user is now non-root (see Changed).
 
 Two differences in log *text*, both at debug or trace level and both coming from the updated fasthttp library, not from HellPot: `END_ON_ERR` now reports `fasthttputil: connection closed` instead of `connection closed`, and the "non-GET request" line now reads `fasthttp: non-get request received`.
 
@@ -25,12 +25,16 @@ Two differences in log *text*, both at debug or trace level and both coming from
 - Dockerfile: build image `golang:1.27`, runtime image `distroless/static-debian13` (was `static-debian11`), native cross-compilation for multi-arch builds, optional `VERSION` build argument, `org.opencontainers.image.source` label points to this repository.
 - CI: runs on the latest stable Go (Go 1.26.0 has known standard-library vulnerabilities reported by `govulncheck`), `actions/checkout` v5, `actions/setup-go` v6. Dependabot now also tracks Docker base images (weekly).
 - CI: all GitHub Actions are pinned to a commit SHA (tag kept in a comment); Dependabot updates them.
+- Docker image now runs as the non-root user `65532` (`distroless/static-debian13:nonroot`) and ships an empty `/logs` owned by it. A host directory mounted on `/logs` must be writable by `65532` (`chown 65532:65532 ./logs`). If the log file cannot be created, HellPot now warns and logs to the console only instead of exiting.
 - Tests added for the blacklisted user agent, `robots.txt` content and environment list options.
 - Release binaries now embed the tag name (for example `v1.2.3`, shown as `1.2.3` by `--banner`). The workflow used to embed the full git ref.
 
 ### Fixed
 
 - Unix socket mode (`use_unix_socket`) was served by a default fasthttp server instead of the configured one, so `deception.server_name` was ignored (the response said `Server: fasthttp`, revealing the real server) and the request read timeout, request size limit and GET-only mode did not apply. It now uses the configured server. Behavior change, only for unix socket users: those limits now apply. `max_conns_per_ip` still does not apply to unix sockets (no client IP).
+- An empty or padded item in a list option (`HELLPOT_HTTP_UAGENT__STRING__BLACKLIST=curl,`, `a, b`) is now dropped or trimmed. An empty user agent match was found in every request, so every visitor got a 404.
+- The markov stream restarted (new `<html>` header) every ~4 KB and wasted work retrying empty reads. `WriteHell` now streams one continuous body and returns the client error.
+- An invalid `http.unix_socket_permissions` (not octal) used to leave the socket with mode 0 without any message. HellPot now prints the error and exits.
 - `robots.txt` handler passed generated content as a `Fprintf` format string (`go vet` error): a `%` in a configured path would have corrupted the output.
 
 - A configuration file that exists but fails to parse was silently overwritten with the defaults. HellPot now prints the error and exits.
@@ -40,6 +44,7 @@ Two differences in log *text*, both at debug or trace level and both coming from
 
 ### Removed
 
+- The `git.tcp.direct/kayos/common` dependency (replaced by a 20 line decoder in `internal/unpack`), the no-op Windows `nocolor` default and the unused `KeepHijackedConns` and `CloseOnShutdown` server options.
 - `golang.org/x/term` dependency and the column-alignment help code, the unused `ssh` config section, and a commented-out block in `config.go`.
 - The unused 100 KB buffer pool in `heffalump`: `io.CopyBuffer` never used it because `*bufio.Writer` implements `io.ReaderFrom`. Output is unchanged.
 - The `trigger.yml` workflow (it dispatched to the upstream repository) and the Docker Hub publishing job of the release workflow (it pushed to the upstream's Docker Hub and GHCR namespaces).

@@ -103,11 +103,6 @@ func getSrv(r *router.Router) fasthttp.Server {
 		// only accept GET requests
 		GetOnly: true,
 
-		// we don't care if a request ends up being handled by a different handler (in fact it probably will)
-		KeepHijackedConns: true,
-
-		CloseOnShutdown: true,
-
 		// No need to keepalive, our response is a sort of keep-alive ;)
 		DisableKeepalive: true,
 
