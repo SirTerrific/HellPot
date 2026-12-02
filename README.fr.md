@@ -142,6 +142,8 @@ services:
     # durcissement optionnel, vérifié avec cette image
     read_only: true
     cap_drop: [ALL]
+    # nécessaires une fois au démarrage pour donner ./logs à l'utilisateur de l'image, puis abandonnées
+    cap_add: [CHOWN, SETUID, SETGID]
     security_opt:
       - no-new-privileges:true
     networks:
@@ -296,8 +298,7 @@ HellPot ne fait jamais tourner ni ne supprime son fichier de log, et les robots 
 
 `caller` est ajouté aux lignes de requête quand `trace` est activé. Les lignes de démarrage (`config`, `logger`, `Listening and serving HTTP...`) indiquent le fichier de configuration, le fichier de log et l'adresse d'écoute. Les messages de log restent en anglais, comme dans le projet d'origine.
 
-> [!NOTE]
-> Particularité connue, conservée volontairement pour que le contenu des logs reste identique à celui du projet d'origine : les lignes debug et trace sont actuellement écrites même avec `debug = false` et `trace = false`. Ces deux paramètres ne peuvent que relever le niveau.
+Avec `debug = false` et `trace = false`, seules les lignes info, warn, error et fatal sont écrites. `debug = true` ajoute les lignes debug (dont les messages de fasthttp comme les refus HTTP 429), `trace = true` ajoute aussi les lignes trace.
 
 ## Exemples de configuration de reverse proxy
 
@@ -367,7 +368,7 @@ Toutes les URL inexistantes sont envoyées par reverse proxy vers une instance d
 ## Notes de sécurité
 
 - **`real_ip_header` est cru tel quel.** HellPot ne vérifie pas qui l'a envoyé. N'exposez HellPot que derrière un reverse proxy qui écrase cet en-tête (comme dans l'exemple nginx), ou gardez-le sur un réseau interne, sinon un client peut falsifier le `REMOTE_ADDR` qui se retrouve dans vos logs.
-- L'image Docker s'exécute avec l'utilisateur non-root `65532` (`distroless:nonroot`). Elle n'a besoin d'aucune capability ajoutée ni de système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels. Si vous montez un dossier de l'hôte sur `/logs`, il doit être inscriptible par cet utilisateur (`chown 65532:65532 ./logs`) ; sinon HellPot affiche un avertissement et journalise uniquement dans la console (visible avec `docker logs`) au lieu d'écrire des fichiers.
+- L'image Docker démarre en root uniquement pour donner `/logs` et ses fichiers à l'utilisateur défini par `PUID` et `PGID` (`65532` par défaut), puis s'exécute avec cet utilisateur. Un dossier de l'hôte monté sur `/logs` et appartenant à root ne demande donc aucun `chown` manuel. Elle n'a besoin d'aucun système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop`, `cap_add` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels. Avec `cap_drop: [ALL]`, gardez `cap_add: [CHOWN, SETUID, SETGID]` : sans elles, HellPot affiche un avertissement et reste root, et si `/logs` appartient alors à un autre utilisateur il journalise uniquement dans la console (visible avec `docker logs`). Pour ne jamais démarrer en root, mettez `user: "65532"` et faites vous-même `chown 65532:65532 ./logs`.
 - La CI exécute `go vet`, `gosec`, les tests avec le détecteur de concurrence et `govulncheck` à chaque push (voir plus bas), et l'image Docker est reconstruite chaque semaine.
 
 ## Développement

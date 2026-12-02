@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"reflect"
 	"testing"
+
+	"github.com/rs/zerolog"
 )
 
 // A trailing comma or a space in a list must not create an empty or padded item:
@@ -96,5 +98,28 @@ func TestListsFromEnv(t *testing.T) {
 	}
 	if want := []string{"x", "y"}; !reflect.DeepEqual(UseragentBlacklistMatchers, want) {
 		t.Fatalf("UseragentBlacklistMatchers = %q, want %q", UseragentBlacklistMatchers, want)
+	}
+}
+
+// debug = false and trace = false must hide the debug and trace lines.
+func TestLogLevelFollowsConfig(t *testing.T) {
+	prev := zerolog.GlobalLevel()
+	t.Cleanup(func() { zerolog.SetGlobalLevel(prev) })
+	for _, c := range []struct {
+		debug, trace string
+		want         zerolog.Level
+	}{
+		{"false", "false", zerolog.InfoLevel},
+		{"true", "false", zerolog.DebugLevel},
+		{"false", "true", zerolog.TraceLevel},
+	} {
+		setDefaults()
+		t.Setenv("HELLPOT_LOGGER_DEBUG", c.debug)
+		t.Setenv("HELLPOT_LOGGER_TRACE", c.trace)
+		Debug, Trace = false, false
+		associateExportedVariables()
+		if got := zerolog.GlobalLevel(); got != c.want {
+			t.Errorf("debug=%s trace=%s: level %s, want %s", c.debug, c.trace, got, c.want)
+		}
 	}
 }

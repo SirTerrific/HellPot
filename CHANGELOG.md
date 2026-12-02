@@ -6,7 +6,7 @@ This fork starts from upstream [yunginnanet/HellPot](https://github.com/yunginna
 
 ### Compatibility
 
-Configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior (except unix socket mode, see Fixed), and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint) are unchanged. The image user is now non-root (see Changed).
+Configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior (except unix socket mode, see Fixed), and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint) are unchanged. The image user is now non-root, and `debug = false` / `trace = false` now really hide those levels (see Changed).
 
 Two differences in log *text*, both at debug or trace level and both coming from the updated fasthttp library, not from HellPot: `END_ON_ERR` now reports `fasthttputil: connection closed` instead of `connection closed`, and the "non-GET request" line now reads `fasthttp: non-get request received`.
 
@@ -25,7 +25,8 @@ Two differences in log *text*, both at debug or trace level and both coming from
 - Dockerfile: build image `golang:1.27`, runtime image `distroless/static-debian13` (was `static-debian11`), native cross-compilation for multi-arch builds, optional `VERSION` build argument, `org.opencontainers.image.source` label points to this repository.
 - CI: runs on the latest stable Go (Go 1.26.0 has known standard-library vulnerabilities reported by `govulncheck`), `actions/checkout` v5, `actions/setup-go` v6. Dependabot now also tracks Docker base images (weekly).
 - CI: all GitHub Actions are pinned to a commit SHA (tag kept in a comment); Dependabot updates them.
-- Docker image now runs as the non-root user `65532` (`distroless/static-debian13:nonroot`) and ships an empty `/logs` owned by it. A host directory mounted on `/logs` must be writable by `65532` (`chown 65532:65532 ./logs`). If the log file cannot be created, HellPot now warns and logs to the console only instead of exiting.
+- Docker image now runs as the non-root user `65532` (`distroless/static-debian13:nonroot`). It starts as root only to give `/logs` and its files to `PUID`:`PGID` (new environment variables, default `65532`), then switches to that user, so a root owned host directory mounted on `/logs` works without a manual `chown`. With `cap_drop: [ALL]`, add `cap_add: [CHOWN, SETUID, SETGID]`; without them HellPot warns and stays root. If the log file cannot be created, HellPot now warns and logs to the console only instead of exiting.
+- `debug = false` and `trace = false` now hide the debug and trace lines. They used to be written anyway, because the global level was only ever raised. This removes lines from the logs of installs that had both settings off, including the fasthttp debug messages (HTTP 429 refusals).
 - Tests added for the blacklisted user agent, `robots.txt` content and environment list options.
 - Release binaries now embed the tag name (for example `v1.2.3`, shown as `1.2.3` by `--banner`). The workflow used to embed the full git ref.
 

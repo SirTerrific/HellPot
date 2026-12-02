@@ -252,6 +252,8 @@ func associateExportedVariables() {
 
 	// We set exported variables here so that it tracks when accessed from other packages.
 
+	// without debug or trace only info and above are written
+	zerolog.SetGlobalLevel(zerolog.InfoLevel)
 	if Debug || forceDebug {
 		zerolog.SetGlobalLevel(zerolog.DebugLevel)
 		Debug = true

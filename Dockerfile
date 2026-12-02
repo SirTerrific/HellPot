@@ -28,4 +28,7 @@ COPY --from=build /go/src/app/HellPot /app
 COPY --from=build /go/src/app/docker_config.toml /config
 COPY --from=build --chown=65532:65532 /logs /logs
 EXPOSE 8080
+# starts as root only to give /logs (often a root owned host folder) to PUID, then runs as PUID
+USER 0
+ENV PUID=65532 PGID=65532
 ENTRYPOINT ["/app", "-c", "/config"]

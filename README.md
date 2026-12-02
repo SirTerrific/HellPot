@@ -142,6 +142,8 @@ services:
     # optional hardening, verified to work with this image
     read_only: true
     cap_drop: [ALL]
+    # needed once at startup to give ./logs to the image user, then dropped
+    cap_add: [CHOWN, SETUID, SETGID]
     security_opt:
       - no-new-privileges:true
     networks:
@@ -296,8 +298,7 @@ HellPot never rotates or deletes its log file, and bots keep it growing. Rotate 
 
 `caller` is added to request lines when `trace` is enabled. Startup lines (`config`, `logger`, `Listening and serving HTTP...`) report the config file, the log file and the listen address.
 
-> [!NOTE]
-> Known quirk, kept on purpose so that log content stays identical to upstream: the debug and trace lines are currently written even when `debug = false` and `trace = false`. These two settings can only raise the level.
+With `debug = false` and `trace = false` only info, warn, error and fatal lines are written. `debug = true` adds the debug lines (including the fasthttp messages such as the HTTP 429 refusals), `trace = true` adds the trace lines too.
 
 ## Example Reverse Proxy Configs
 
@@ -367,7 +368,7 @@ All nonexisting URLs are being reverse proxied to a HellPot instance on localhos
 ## Security Notes
 
 - **`real_ip_header` is trusted as is.** HellPot does not check who sent it. Only expose HellPot through a reverse proxy that overwrites this header (as the nginx example does), or keep it on an internal network, otherwise a client can forge the `REMOTE_ADDR` that ends up in your logs.
-- The Docker image runs as the non-root user `65532` (`distroless:nonroot`). It needs no added capability and no writable filesystem except `/logs`: the `read_only`, `cap_drop` and `no-new-privileges` settings of the compose example above are verified to work. If you mount a host directory on `/logs`, it must be writable by that user (`chown 65532:65532 ./logs`); otherwise HellPot prints a warning and logs to the console only (visible with `docker logs`) instead of writing log files.
+- The Docker image starts as root only to give `/logs` and the files in it to the user set by `PUID` and `PGID` (default `65532`), then runs as that user. A host directory mounted on `/logs` and owned by root therefore needs no manual `chown`. It needs no writable filesystem except `/logs`: the `read_only`, `cap_drop`, `cap_add` and `no-new-privileges` settings of the compose example above are verified to work. With `cap_drop: [ALL]`, keep `cap_add: [CHOWN, SETUID, SETGID]`: without them HellPot warns and stays root, and if `/logs` then belongs to another user it logs to the console only (visible with `docker logs`). To never start as root, set `user: "65532"` and `chown 65532:65532 ./logs` yourself.
 - The CI runs `go vet`, `gosec`, the tests with the race detector and `govulncheck` on every push (see below), and the Docker image is rebuilt weekly.
 
 ## Development

@@ -42,9 +42,11 @@ func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 
 	switch {
 	case len(targets) > 0:
+		dropPrivileges("")
 		logFile = io.MultiWriter(targets...)
 	default:
 		prepLogDir()
+		dropPrivileges(logDir)
 		CurrentLogFile = path.Join(logDir, logFileName+".log")
 		//nolint:lll
 		logFile, err = os.OpenFile(CurrentLogFile, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o666) // #nosec G304 G302 -- we are not using user input to create the file
