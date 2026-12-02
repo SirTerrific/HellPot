@@ -1,48 +1,48 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c11d3f63f3e4c72407a7ffa7935f45ee0234b893bdb9b1ec3ce9a16d3981479a",
+  "pageVersion": "sha256:9c6e73fa3d1fab93fc8a9efde2c5ed46df22cf4f370d9d92a733e033bda23978",
   "claims": [
     {
       "id": "claim_9fadbf18a04d4957bd945d932d2e11a1",
       "statement": "Le point d'entrée initialise la configuration, le logger et la bannière dans init(), puis main lance le serveur HTTP et attend un signal d'arrêt.",
       "evidence": [
         {
-          "resource": "repo://cmd/HellPot/HellPot.go#L20-L58",
-          "version": "repo-lines-v1:sha256:e5ca6cc25d73eab133346c3c3919b9a7de9021728c487b3e9666fa5527c75aed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YTBhNGJkY2ZjOGNkMjQwM2RlOTBjNjNjZGQzMzgzYmE5ZWQ3MDVjYzdjMzliNzQ2ZDJkMzNkM2RiZTMwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYTdjNjVlOGNiZTNmMzI3MTYzYzI3OWY4MTEyYTI0MzUyMDEzNDQ3YjRkZjRmZDEyZTEwNDdkZWQwYTc5MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+          "resource": "repo://cmd/HellPot/HellPot.go#L19-L59",
+          "version": "repo-lines-v1:sha256:0d3fae933d0319a90cf17f0c3c5e4da096820ea6c2e15cef7b1f6d66cafabc98:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMjMyZWJkZmYyOTk1ZjY1NjU1NTI5MDA0OTc2ODdjYjdmMmNlYTAyZmQ2ODVlMTM4NjYzZmY3YjdiNWZlMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_6b7630dd310845468ef142d92ed49fc2",
-      "statement": "L'image Docker écoute sur le port 8080, charge sa configuration depuis /config avec -c et écrit ses logs dans /logs.",
+      "statement": "L'image Docker écoute sur le port 8080, charge sa configuration depuis /config avec -c, écrit ses logs dans /logs et s'exécute avec l'utilisateur non-root 65532.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L25-L28",
-          "version": "repo-lines-v1:sha256:7b06e7eece8770387423fbfe75c05ee4a97959060947893b072adbe6c2fd456d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE3ZDA0YjdlZWE0NjhmYjQyNTc3Y2JlZGYyMmFlODU4MWNiZTMzOTE5MGE0MjY2YzdhOGJhYWQwMWQzZDJjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJmOGNjZWQ3ZWFmNWVjMjZkY2YyNjJlMjhjOTE1ODVkOWZiYTdlNDI2OTc4NWYxNWQ3ZjdhYTgwNmYzZTg0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ1ZTc4YjU1YjVjYzIzZGUyYTViYWY4ZDQyMWQzZmM4ZDQ0YWM4OTAxY2VmNTRjODA4ZDIzZjk2YzM1NGVlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://Dockerfile#L22-L31",
+          "version": "repo-lines-v1:sha256:7c5cfa129ba931a759d972d281fa2bd28b62851fddee94a1a158217a74cc9173:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjhjY2VkN2VhZjVlYzI2ZGNmMjYyZTI4YzkxNTg1ZDlmYmE3ZTQyNjk3ODVmMTVkN2Y3YWE4MDZmM2U4NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MTYyZjY1YmEwN2RhODYxZTg1ZjZiODg4ZTkxMzhiZWNlMTVmYjZhZWYwMzlhNDJjZmIyZDBmYWM0YmE4MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://docker_config.toml#L14-L18",
-          "version": "repo-lines-v1:sha256:423c265d72578a0fbd7a884e64862533b09058227fba6e9d473ee266f4f2127d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEzYTBjOWRiMWY2ZTBiZDNkYTdmZjg5MDg1Yzg0M2E3ZGVhMjQ1MmVmNDFjZTM4YmE5NzMwZjFkNTU4MDlkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3ZDc4YzhiYWI1NjdkOGVmZGZhN2Y2NWE3NGRhOGJjMTg4NDczZDE5YTQ0YTk4OTIzOTQwMGY3NTgxMmE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGEwNGUxYTQ4M2QwODU1ZWE3Mzk4NjM2OGVjNjQxMGZjYzM3YjA2NTEzZmYzZTQxMjkwMTJhOGYwM2IyNzlmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://docker_config.toml#L13-L18",
+          "version": "repo-lines-v1:sha256:b1f19e12c7e8afdb91022e8e859798a1f70cb7d78df23f5ff1e7737329149a69:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIzNmI2YjIyOWUxMzU2NDYwMjcwNTI0MjhjN2JlYTg3MzY2NGEyYmJlZjE4NTZjYmI5ZTY0YjQ2MDc5NDc2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3ZDc4YzhiYWI1NjdkOGVmZGZhN2Y2NWE3NGRhOGJjMTg4NDczZDE5YTQ0YTk4OTIzOTQwMGY3NTgxMmE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE3YTMwYTg4OWZjZGIwOTg4NjIwN2QwNmU3ZTE4YjA5MmQ5ODVjOTk5NTYzNGUyMDg4YThkYmE1NDhiMDc3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
       "id": "claim_033ea2353e154e328a4f09dbe9b48d82",
-      "statement": "Sans option, le binaire utilise la configuration par défaut (écoute 127.0.0.1:8080) et crée son fichier de configuration dans le répertoire de configuration de l'utilisateur ; avec -c les valeurs par défaut ne s'appliquent plus.",
+      "statement": "Sans option, le binaire utilise la configuration par défaut (écoute 127.0.0.1:8080) et crée son fichier de configuration dans le répertoire de configuration de l'utilisateur ; avec -c les valeurs par défaut s'appliquent d'abord et le fichier les remplace.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L83-L137",
-          "version": "repo-lines-v1:sha256:a00409615d00bcd43afddb0362608f21a2db55f58f87963cabe2a4041118a7e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTJiZGRkOTIxYzcyODNjYjcxNDI4NGI2MGRhYTJjM2I0ZDY2ZWIzYzYyNTMyYWVkYzk5OGRlYWRmZjI1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2RiYjczZDc1ZDRhMjc1YTFiZDAzYzcxODk4OWYyYWM4ZjhiNDg1ZTUzMjczZTViNjBjODI2NzUzNGZkOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODFkOTExMzM5NDlmMWU0ZDQ2Y2IwZTliNjgzNTgyYzI2YmE0ZWNhMzkwYTQzZGU4Yjk1NGRiNDdiMzdmZTYifQ"
+          "resource": "repo://internal/config/config.go#L83-L149",
+          "version": "repo-lines-v1:sha256:3c23c55e8860b49545631a8b337cbfa467a1561aa9474e923b217a10c47d8f39:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTJiZGRkOTIxYzcyODNjYjcxNDI4NGI2MGRhYTJjM2I0ZDY2ZWIzYzYyNTMyYWVkYzk5OGRlYWRmZjI1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2RiYjczZDc1ZDRhMjc1YTFiZDAzYzcxODk4OWYyYWM4ZjhiNDg1ZTUzMjczZTViNjBjODI2NzUzNGZkOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYzMyNGJjZmQ3NzNjMjU3NGI3NTdmMDE1NTMyZTZiNzMxNjlhNjkwNGMyOTQ2MDVlM2IzMmZkNGZlYjBjY2UifQ"
         },
         {
-          "resource": "repo://internal/config/defaults.go#L26-L32",
-          "version": "repo-lines-v1:sha256:8ad430e2eb43613fea6341339ffecad79a7f5432c1fbcbda09c247d71fe3abcb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwYmJjMDgxNWQ2NDFmZjAxYzA5MDBhNzg3ZmFhNTEzZTljMjEwMmNhMTQ4ZGYwNWQzYjAzZDRhNGU3ZjVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUwMDY1YmY4ZDY2MDMxMGE5NjUzMzYzN2RiZWE2MmQ5OWViYjQyZWUzMGVkODNhMzhkMmQwNjBiMzNhMWY4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU0Mjk3ZGI3NzUyYWYxODVlYmVmNGNkYjVkNDNjZjhhM2ExZWRlMGJmMDE2MGQzMTdlOGJmMzI1YmE3YTlmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNjMmFmMDExZGMwMDk3YmY4YzdmMDViYmIxZGY3YTYyYjE3MWZiNzc4ZDJhYTlhNDU4NDk2NDE1ZmZhOTdhYiJ9"
+          "resource": "repo://internal/config/defaults.go#L22-L29",
+          "version": "repo-lines-v1:sha256:d7aa3e8d410c39728c45a6002680d43d7ca754859ff73769d20e891ac14efa7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwYmJjMDgxNWQ2NDFmZjAxYzA5MDBhNzg3ZmFhNTEzZTljMjEwMmNhMTQ4ZGYwNWQzYjAzZDRhNGU3ZjVkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU0Mjk3ZGI3NzUyYWYxODVlYmVmNGNkYjVkNDNjZjhhM2ExZWRlMGJmMDE2MGQzMTdlOGJmMzI1YmE3YTlmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU4YzZmZmEwMTIxMjU1Yjc5MjEyZDYwZTViNzEzNWViODhmYjhhNzJiM2M4YjcyOWRmMTdjNDMyMDdkNTcyNyJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:58:43.186Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

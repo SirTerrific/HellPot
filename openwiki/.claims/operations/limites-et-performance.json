@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1c64e03cda9b99fba81290669366b23caac4137709db8f6ee349fabe09d12892",
+  "pageVersion": "sha256:69d3939ff2613696731e78b2af8a37721d8a99f3e042f8d1edbd98d58d942b1f",
   "claims": [
     {
       "id": "claim_f038abc51fc64e0d8998d4367860ce4f",
       "statement": "La limite de connexions par IP est configurable par performance.max_conns_per_ip (défaut 10, 0 = illimité) et conserve 10 quand la clé est absente, y compris avec -c.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L214-L217",
-          "version": "repo-lines-v1:sha256:d14225f81ce36e04b2f164508f1302bafec386d7647906480a5f66a06b58dad2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJiMGQ0NmEwNWNlY2U4MjdjNjY3NjQ2Njg2YmYyMTE3MGZmMTRiOTViNzk3MDI4OTQxYzQzOGQ0ZjU3NWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc4YWNjNWEzMmNlMWZmMjAwNGZiNDEwOGE5MmZiM2RhNWUzMzM1N2E4NGRlOGJkMmM3ODk4YTliOTAxOWE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNjYmZhMjlhZTgzYWI4OTZhZmY0YmNkZGUxZGI2NWVhZDE0NThjOTFhNjc3MzdlMzJkN2IzZjk2YjBjYWUyOCJ9"
+          "resource": "repo://internal/config/config.go#L233-L238",
+          "version": "repo-lines-v1:sha256:682153abafe96f705e64e64277e4fc37ab8ae66d1cdf15108fd3450f95f0664e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU5ZTNkYjdlZTJmNzZjYWQ0ZTk2NDc0NGFiOGY0MzZjM2ViMzEzMDhmZTIyZjI4ZGZiYTMzODFlZjA1OTBlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYwYzdjOTc5NmRkNTM5MTRlN2EyOWU5MDA5NzdjOTBmYzljY2I1MTU3MjYyYjkwMGNhZDQxNDc5NjM3OTgzZCJ9"
         },
         {
-          "resource": "repo://internal/config/defaults.go#L46-L50",
+          "resource": "repo://internal/config/defaults.go#L42-L46",
           "version": "repo-lines-v1:sha256:f587781f3716d8a412fc2f89fba4f540c76e3869b0ab1841d8b19096d686c24d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmYWU2Zjg2YzFhYjk3ZTMxYTNlZmRkZDY2YTlhODMyYThkYjUyNGY2MDQxZjdkY2MwZmM2ZTQ5MTg5MTUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1MDMyNDk2MjU2NTY4NWE1OWMzOTc1ZTFhNTQyNGE4MTc1YmE0MGY3ZGZhM2EwOTY1NzkxOWIyMWNkOTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M5ZDE2NzQwZWQ0MDg1OWMxYzJmOTk2NzIzMTVjMDczMWI2ZDFjZTk3ZmQ3YTEwMDJhODQzN2ViMzg1ZGQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkM2ZlMzMzODY0MWJlN2Q4ZWMyYTEyMjNkZWRhZDU5N2ZiYTNiNDJiMjU5ZDRkODQyYjcyN2U2YmZlMzE3MCJ9"
         },
         {
-          "resource": "repo://internal/config/globals.go#L80-L82",
-          "version": "repo-lines-v1:sha256:bc8428df069ffb2056c1928633e09909588801bb760e589d2d6391fe1451f87d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA4MjAwN2EzZWE1YmY0YjgxZTBhYTJiYjk5ZDc1YWRmY2QxN2U1ODRhZTEzYzU2NTJlNDZlOWZhN2ZlNTc2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlZTdiNDVhZTQwYTI0ZDFkNTBmOTYyZmZiODdjNGE5YzNhZTI3Nzg2YTczNmZiMTFjYmVlZjE0MWIyMjdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg2NTlkNTVhNzk5OThkMDI5NDE3YTA1ZTA3OTRmZmZiNGJhODYzMDdlMzUxOTBlMjRkNjJmOTU4YjQ4MDhjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQzYjA4M2QyNWU3YjY3MmI0MGM3NjkxMGQxYjg1NTliNDMwM2YwN2E3OTIzNjBhMTQ2NDk1MzM5OGU0MjFjZCJ9"
+          "resource": "repo://internal/config/globals.go#L76-L83",
+          "version": "repo-lines-v1:sha256:ab2ddd90e5d8ccda772db4cda6f3c07a78473f9314cc9bde64ef48fabc574e55:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQyOGIxZWMyN2M3ZjgzOTdkNzM0MGRmMDJmNjg4YmEyYWE5YTRiNmYwYThkMjQ0YjZhZjliNjRjMDQxMzIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzOWUwMjJlMGQ4NTQxMjAwMDNkNzkwYzI4Yjc1OTYyZWRkMzAzNzU2ZDUxMzMzZGY3NDVjZmI4NmVhMTFjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJlODMwODZiYzM2NjJkOTAyNWViMTQzM2VhM2E4YmZmODhjMzY0ZDYyYjAyMGZkYzVjMmIwZjkzZGNkNmU2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNhM2ExNzVjNDM2M2MzMTg5Yjk3ZTgyMTlhYjA0YjEwYWE1NDYzNGI3Y2I4MDk0Njc4MTI4ODM3ZDk0YWQ3NiJ9"
         }
       ]
     },
@@ -25,8 +25,8 @@
       "statement": "Le serveur fixe ReadTimeout à 5 s, MaxRequestBodySize à 1 Mio, DisableKeepalive et GetOnly, et définit MaxConnsPerIP depuis la configuration ; aucun WriteTimeout ni IdleTimeout n'est défini.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L94-L112",
-          "version": "repo-lines-v1:sha256:b0a2d8103775733ce9c020ba2de71da7ac4cdc8b4e015536ad20a93ad3bde46b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZDcyMzEzYzYxNjVlYjBjMzJhZGI3NzYzOTkwMGQzMjc1NmU1NTE3MTQ3ZjVlNjA1ZDRhYzVhMDA5ZWQ1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzODlmODIxY2RjNGExZDAzYjg1ZDRhMDIwZDZiYzljZjQxNjEyYjc1Mjc2MzkxN2RmYWExMDlhYzFkMGI1Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZmY3ZTRmZmJiMzk3NjZiYTA0NzlkMmZhNDc2NmMyMzc3MzU3NmJjNDM2YzA2ODIwZjQ1MjE1ZWMyNWE5ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYjQ5NjkyMjhkYTc2ZGExNGJhNzg4MjY2MjIwMWViOGM1ZDkwMGJhYzFiZjQzMjczNDU0NzYyNjEzYTNhZDEifQ"
+          "resource": "repo://internal/http/router.go#L87-L112",
+          "version": "repo-lines-v1:sha256:ee2e263ddbc1f476633d391f679e09de42172fa522152270e2a6eef096436a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDVmZmNiNWYxMGU1ODZlZGRlMDkwMjkzMTQwZTZjOTQ4YzMyNTllNTQ2ZDVkODQ2YWIxMjNkNjFjNDY0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MTBjMWZkMzc0NzQxNWZjOWU1ZjVlYTQxMmI0MzM0MzA0OGY5NjQ5NjI2MjE1YTgzYjUzYTRjMjlmYWE3ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZmQyYWUzMjBmNzY0Mjc4OWMwM2UzYTZmNjhmNDBiNmRlNTgzNTNkODE4YjNkZjQ1MzcwZjQxMDk0MzU1NDMifQ"
         }
       ]
     },
@@ -35,12 +35,12 @@
       "statement": "La concurrence du serveur vaut fasthttp.DefaultConcurrency tant que restrict_concurrency est inactif ; max_workers n'est utilisé que s'il est actif.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L100-L101",
-          "version": "repo-lines-v1:sha256:f9b2a6402691b5643e2293d46f35021501b9bd57a9bdca1781af5efb42e3ac47:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI2Nzc0MThhMjNiNmRkNGYwZDFhOGUxZmU3MDBkNzI5MzI2NDNkZGI0YWExODhiMGVkZDE1YzU4YzgxYmE2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcwYzBmNjQ1Mjg0OTY3NDM3Njc5M2QzOTE3YWUwMzQ4Njk3ZjA1MDYwYzFmMWZhOTNlMTZlYzNjZjM0NzFjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjVjY2ZjNjM5NjRiM2ZlMTQ5MjNlYmI5YjUyMDYwY2JmNzk2ZTgyYjU1ZWJlNjc1Yjc5MmI2YWE1MTMxMjE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZiZDBiN2UzZWFiYjVmZTg4ZjUyYmJiZWU0OWE0NmJmNGE3ZjliNzNlMDhhYTYyZmYzNDJjMzM5ZmM3NmJhMSJ9"
+          "resource": "repo://internal/http/router.go#L80-L84",
+          "version": "repo-lines-v1:sha256:b9c69459d8656db9e27243c5b688f98144aa471e4c16055f0872a58fc7404a6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUyNjJmYWI4MzE3NzRlMWExZjMxOGM2MTY1ZTI3ZmRmYWFmMDAwZGYzODY5M2MyMDE0ZDZlNDNjNDFlNmIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjNWQ4ZWM3ZDUzYTkxOTMzMjU2NjNkYzBlN2NiZmJkODNlODdkZjc3ZTFjOTY2YjY2NTdmZTY1Nzg0MGUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAzZjQ0MGY1ZDRmMTU2MDgwNDc3MWI3YTUyZGMzMjVlYjU0YmJkOGU1YzJmM2U3N2U5ODdhZGVhODY5ZWY5NyJ9"
         },
         {
-          "resource": "repo://internal/http/router.go#L80-L83",
-          "version": "repo-lines-v1:sha256:3aab9c5dbe4ca784f1b4740e445921dcba11e1353a015cbd4d6c04aef06915c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUyNjJmYWI4MzE3NzRlMWExZjMxOGM2MTY1ZTI3ZmRmYWFmMDAwZGYzODY5M2MyMDE0ZDZlNDNjNDFlNmIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjNWQ4ZWM3ZDUzYTkxOTMzMjU2NjNkYzBlN2NiZmJkODNlODdkZjc3ZTFjOTY2YjY2NTdmZTY1Nzg0MGUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjgxMGMxZmQzNzQ3NDE1ZmM5ZTVmNWVhNDEyYjQzMzQzMDQ4Zjk2NDk2MjYyMTVhODNiNTNhNGMyOWZhYTdlYSJ9"
+          "resource": "repo://internal/http/router.go#L99-L102",
+          "version": "repo-lines-v1:sha256:25a27dcc36ead1d34fe9cbb704a35fce94fd2f1e6ffa02661af70aba988aa233:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYzMmNlMTRkOWZjMDRkMzIxNGVkZDFhMWMzOTYxNzY5M2I5ODUxYTljMzdkNzE4ZWVhMmU1ODcxNGQyMDY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0ZTI5NzE2ZmQyMGZhNGI4NGUzYjU5YzRkNWFjYWMyNWM4NDRhNGMzM2QxMTQ5YjJiMWQ5YmZmNzBjNTI3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI3YTk2MTY0NmI5MmM3MTNjNjlmNWNhNTgyM2UwNDQzZDNhMTg3YmZmNGUxYTVhZTY5NDUxMjMwZjcyZGNmMCJ9"
         }
       ]
     },
@@ -49,12 +49,12 @@
       "statement": "La limite MaxConnsPerIP est passée depuis config.MaxConnsPerIP au fasthttp.Server partagé par le mode TCP et le mode socket Unix ; en socket Unix elle n'est pourtant pas appliquée (constaté : avec max_conns_per_ip = 2, cinq connexions simultanées reçoivent toutes 200), car fasthttp ne compte que les connexions ayant une adresse TCP.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L99-L100",
-          "version": "repo-lines-v1:sha256:c90dc43cf950ba5de11925e83f56a80ec9abd8ceda723dfcaad8d8531f72823a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYzMmNlMTRkOWZjMDRkMzIxNGVkZDFhMWMzOTYxNzY5M2I5ODUxYTljMzdkNzE4ZWVhMmU1ODcxNGQyMDY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI2Nzc0MThhMjNiNmRkNGYwZDFhOGUxZmU3MDBkNzI5MzI2NDNkZGI0YWExODhiMGVkZDE1YzU4YzgxYmE2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0ZTI5NzE2ZmQyMGZhNGI4NGUzYjU5YzRkNWFjYWMyNWM4NDRhNGMzM2QxMTQ5YjJiMWQ5YmZmNzBjNTI3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmVjMGNlMmMxODE2YTA2MzE1MWM4M2JmNTc1ZTQ5Mzg0MDVjZmY2NGQ0NzM0NWRmNzQ0OTYzODU4ODgyNTY5ZCJ9"
+          "resource": "repo://internal/http/router.go#L98-L101",
+          "version": "repo-lines-v1:sha256:48676da435e4f3adbe53ba6bb5edfe612a8097e4730741c7c88a64e91890d34a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcwYzBmNjQ1Mjg0OTY3NDM3Njc5M2QzOTE3YWUwMzQ4Njk3ZjA1MDYwYzFmMWZhOTNlMTZlYzNjZjM0NzFjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODBlZTNiZDhkMzQ4NjBjOWE2ZTdhNDk0NWY3OTllOTUzYWI0NmU5ODM2NjQ0ZWRhNWM2Zjg5YzQ4MDE5MzIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZiZDBiN2UzZWFiYjVmZTg4ZjUyYmJiZWU0OWE0NmJmNGE3ZjliNzNlMDhhYTYyZmYzNDJjMzM5ZmM3NmJhMSJ9"
         },
         {
-          "resource": "repo://internal/http/router_unix.go#L40-L40",
-          "version": "repo-lines-v1:sha256:1897aa4b10b5124cacd7178b8a85b4f5732177a2f2edec3dd39ceb0040a48e6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5N2FhNGIxMGI1MTI0Y2FjZDcxNzhiOGE4NWI0ZjU3MzIxNzdhMmYyZWRlYzNkZDM5Y2ViMDA0MGE0OGU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg5N2FhNGIxMGI1MTI0Y2FjZDcxNzhiOGE4NWI0ZjU3MzIxNzdhMmYyZWRlYzNkZDM5Y2ViMDA0MGE0OGU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg2YzU5OWRjMjQzMWRjZTI0ZjcwNmNhNWNiYTFmMjgxZjU5NTk1NzFhZmEwNGMyMWI2ZjU1ZTkyYzUyMGQ4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+          "resource": "repo://internal/http/router_unix.go#L39-L41",
+          "version": "repo-lines-v1:sha256:a5eb558270cce14278ee637559ef8d2696cd3a176d40772ac541fe802c8cb402:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAzZTg4ZDcyOGM0MDI0OWUyZTliN2FiMDY4YmJkZTFkZjdhM2VmNGFkMjNhNmEyYjk1NDdjZDhlMTYwNTA3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -63,14 +63,14 @@
       "statement": "Le pool de buffers de heffalump a été supprimé car il n'était pas utilisé (bufio.Writer implémente io.ReaderFrom), ainsi que le paramètre buffsize de NewHeffalump.",
       "evidence": [
         {
-          "resource": "repo://heffalump/heffalump.go#L24-L27",
-          "version": "repo-lines-v1:sha256:1006a3fc2db124af102728cd421002bae330c5e43d6bbf60dfa973db6c2f8a13:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFhYTNjMDc1NzBmMjA2NTk5ZmU0OTFhYmJiZmYxNjM3ZmRkOGQ4MTdlOGMxYmZkNjViMWE0ZWZkOGQyYWRkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFkMDgyMTQ3Njc4YTRjMzMxYzkwNzM4MmNiOWFlOGZmZjM2NzgyNmVmYzI1NThhOTFkNzMzZmViN2M0NTcyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc0YzkzZTEwYTkyMTMzMWYxMzQ1OTc5ZDg2M2Y3OWUyMmQwYjc5ZmZhNzZmMzg3OTNhNTI4NDlkODZhNjA0ZSJ9"
+          "resource": "repo://heffalump/heffalump.go#L23-L28",
+          "version": "repo-lines-v1:sha256:b9566d9c98fb107a0331c13a4ad15eeeb666b3ded426ce0fb40905eaa16e8f19:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThlNTY4Nzk1MjU3MTMwZmI5Y2I3ZWJiNTZkMGJkMTY1NGRhZTg2ZjY3ZDcwODIyYmIwMTA4N2UxMDAxYWUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhiZGQxYTFmY2NmODE2NGEyMmNlYzdhMzYzOTU0OWIwODU3NTAwYjgwYjRmZDY5ZDRkMGE5ZmNjZDVmOGNhNiJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:47:03.026Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

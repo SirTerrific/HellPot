@@ -14,10 +14,10 @@ sources:
     resource: repo://internal/http/robots.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-10-04T19:20:53.104Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # Journalisation et format des logs
@@ -38,7 +38,7 @@ Deux modes :
 - **Répertoire** : `logger.directory`, ou à défaut `$HOME/.local/share/HellPot/logs`. Il est créé avec les droits `0750`. L'image Docker utilise `/logs/`.
 - **Nom** : `HellPot.log`, ou avec `use_date_filename` `HellPot_<date>.log`, où la date est le format RFC822 de l'heure de **démarrage** dont les espaces deviennent `_` et les `:` deviennent `-`, par exemple `HellPot_03_Oct_26_20-56_EDT.log`. Le nom est fixé une fois : un processus de longue durée écrit toujours dans le même fichier, et chaque redémarrage en crée un nouveau.
 - **Fuseau** : celui du processus, donc la variable `TZ` en conteneur. Il apparaît dans le nom du fichier et dans le champ `time` de chaque ligne.
-- Si le fichier ne peut pas être créé, le processus s'arrête immédiatement (« cannot create log file »).
+- Si le fichier ne peut pas être créé (dossier en lecture seule ou appartenant à un autre utilisateur), HellPot affiche « WARNING: cannot create log file, logging to console only » et continue sans fichier : la ligne de démarrage `caller: "logger"` indique alors `(console only)` et les logs ne sont visibles que sur la console (`docker logs`).
 
 ## Catalogue des messages
 

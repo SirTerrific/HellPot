@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fd2bb6baa34bed83755b2e0e76328ad635956ff74ae0e60878bb0865160e7be6",
+  "pageVersion": "sha256:f325d724d3d146180a97916d9afd19d5a2052cf5a0c1ea0a8e2a6951ce5c71d5",
   "claims": [
     {
       "id": "claim_df5fd5fa72934fe89f65aa887c6d5545",
@@ -14,21 +14,21 @@
     },
     {
       "id": "claim_73192f91922749239174a12f326a11c2",
-      "statement": "Le fork garantit que les clés et valeurs par défaut de configuration, la structure des logs, le comportement HTTP (sauf le mode socket Unix, corrigé) et la disposition de l'image Docker (/app, /config, /logs, port 8080, entrypoint, utilisateur) restent inchangés.",
+      "statement": "Le fork garantit que les clés et valeurs par défaut de configuration, la structure des logs, le comportement HTTP (sauf le mode socket Unix, corrigé) et la disposition de l'image Docker (/app, /config, /logs, port 8080, entrypoint) restent inchangés ; l'utilisateur de l'image est désormais non-root.",
       "evidence": [
         {
           "resource": "repo://CHANGELOG.md#L9-L9",
-          "version": "repo-lines-v1:sha256:194f3bcbe43e7004d9e5bf6defe62d6c940dbe53aa961b50b1674d84abf9956d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk0ZjNiY2JlNDNlNzAwNGQ5ZTViZjZkZWZlNjJkNmM5NDBkYmU1M2FhOTYxYjUwYjE2NzRkODRhYmY5OTU2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk0ZjNiY2JlNDNlNzAwNGQ5ZTViZjZkZWZlNjJkNmM5NDBkYmU1M2FhOTYxYjUwYjE2NzRkODRhYmY5OTU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNmOGU3YjQ1N2E4YjUwYzU2ZWQ1NzMwMTA1MDQ0NjkyN2NkNDFiMDE2NGNkOGQ4MmFhYTg0MjVmZDExNjA2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFiODEzOGY1YWEwOGExOTE1NjRhZTAzYjg3OWU5ZjI0MGQ0YWZhM2MxNzk4NDZiZjM0YjI5ZjU5Zjc0OTYxYSJ9"
+          "version": "repo-lines-v1:sha256:25686e2d8287828b7e7d48a0c520232d473a312892086f28910c022ef73dec10:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU2ODZlMmQ4Mjg3ODI4YjdlN2Q0OGEwYzUyMDIzMmQ0NzNhMzEyODkyMDg2ZjI4OTEwYzAyMmVmNzNkZWMxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU2ODZlMmQ4Mjg3ODI4YjdlN2Q0OGEwYzUyMDIzMmQ0NzNhMzEyODkyMDg2ZjI4OTEwYzAyMmVmNzNkZWMxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNmOGU3YjQ1N2E4YjUwYzU2ZWQ1NzMwMTA1MDQ0NjkyN2NkNDFiMDE2NGNkOGQ4MmFhYTg0MjVmZDExNjA2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFiODEzOGY1YWEwOGExOTE1NjRhZTAzYjg3OWU5ZjI0MGQ0YWZhM2MxNzk4NDZiZjM0YjI5ZjU5Zjc0OTYxYSJ9"
         }
       ]
     },
     {
       "id": "claim_74d2ccf827c84371927d0d35c6c7a423",
-      "statement": "L'image d'exécution est distroless/static-debian13 avec le binaire en /app, la config embarquée en /config, le port 8080 exposé et l'entrypoint '/app -c /config'.",
+      "statement": "L'image d'exécution est distroless/static-debian13:nonroot (utilisateur 65532) avec le binaire en /app, la config embarquée en /config, un dossier /logs appartenant à cet utilisateur, le port 8080 exposé et l'entrypoint '/app -c /config'.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L22-L28",
-          "version": "repo-lines-v1:sha256:ebf3198ee9b9b9bbd049409ffadab9816787fd33499fe308e0b020b7da9a6382:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJhMTc5NGI5NDgwZTE3MmU0ZGQyMjk0NjFiMDk0NjJkZjU4NDUwMzJiNGJiNzU1ZDNiZmQxNzU0MjgzNWIwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJmOGNjZWQ3ZWFmNWVjMjZkY2YyNjJlMjhjOTE1ODVkOWZiYTdlNDI2OTc4NWYxNWQ3ZjdhYTgwNmYzZTg0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjljMTNjNGMyMjIzOTViMWM3MTYyZDkyNWEzMzJiNGUzYjZlNjY3N2QxZjU2NTNkYWU4ZDYzODg4NDhkNTM0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://Dockerfile#L22-L30",
+          "version": "repo-lines-v1:sha256:a58a0eb89aa86f413015757be1b1529c9aacad35a614d06f70cdcf5bc9ee3a66:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEwNTA0MzY2ODAyNmE1ODUyNzM0MDM1MTMzODU1ZDNkMDYwNGYyOTc3ZDgzNWFhNWM0MjZlNzQ0NWVjZDk1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDgxNjJmNjViYTA3ZGE4NjFlODVmNmI4ODhlOTEzOGJlY2UxNWZiNmFlZjAzOWE0MmNmYjJkMGZhYzRiYTgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTJmOGNjZWQ3ZWFmNWVjMjZkY2YyNjJlMjhjOTE1ODVkOWZiYTdlNDI2OTc4NWYxNWQ3ZjdhYTgwNmYzZTg0MCJ9"
         }
       ]
     },
@@ -43,26 +43,16 @@
       ]
     },
     {
-      "id": "claim_b33b9528d32e460aa7ec10072c272ca5",
-      "statement": "Le module Go s'appelle github.com/SirTerrific/HellPot et la directive go est 1.26.0.",
-      "evidence": [
-        {
-          "resource": "repo://go.mod#L1-L3",
-          "version": "repo-lines-v1:sha256:abf102e8ca8f5b2b093ff54d6590c66ebbf87892313c786e3fbbd8031f90f759:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRmYjU2NzgyMWI0NTdmYzJlNmIzMGY2YzNhZTBmMTE4NzY1NDVhMmYzM2Y3ZWJiMTdmZDg3NWRiZGVhY2I0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODEwYzcwNGYyZjdmZTA5NTdkNGQzMTllMzU3NDJmYzFmOGQyNDcwNGM0ODJjNWU0N2RjMDFkMGI0M2YyMTUyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNiNGM5NDQyODQzYjExZGI2Y2NkNzUzNGFmYzZkYjA4YzEzNjk2ODY4NGUyOGNmOWMxZDA3YzQwMjc3NjZhYSJ9"
-        }
-      ]
-    },
-    {
       "id": "claim_71eddaf49181487fb4a55357fe8dd69a",
       "statement": "performance.max_conns_per_ip est une clé ajoutée par le fork dont la valeur par défaut est 10, la valeur qui était codée en dur.",
       "evidence": [
         {
-          "resource": "repo://internal/config/defaults.go#L46-L50",
+          "resource": "repo://internal/config/defaults.go#L42-L46",
           "version": "repo-lines-v1:sha256:f587781f3716d8a412fc2f89fba4f540c76e3869b0ab1841d8b19096d686c24d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmYWU2Zjg2YzFhYjk3ZTMxYTNlZmRkZDY2YTlhODMyYThkYjUyNGY2MDQxZjdkY2MwZmM2ZTQ5MTg5MTUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1MDMyNDk2MjU2NTY4NWE1OWMzOTc1ZTFhNTQyNGE4MTc1YmE0MGY3ZGZhM2EwOTY1NzkxOWIyMWNkOTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M5ZDE2NzQwZWQ0MDg1OWMxYzJmOTk2NzIzMTVjMDczMWI2ZDFjZTk3ZmQ3YTEwMDJhODQzN2ViMzg1ZGQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkM2ZlMzMzODY0MWJlN2Q4ZWMyYTEyMjNkZWRhZDU5N2ZiYTNiNDJiMjU5ZDRkODQyYjcyN2U2YmZlMzE3MCJ9"
         },
         {
-          "resource": "repo://internal/config/globals.go#L80-L82",
-          "version": "repo-lines-v1:sha256:bc8428df069ffb2056c1928633e09909588801bb760e589d2d6391fe1451f87d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA4MjAwN2EzZWE1YmY0YjgxZTBhYTJiYjk5ZDc1YWRmY2QxN2U1ODRhZTEzYzU2NTJlNDZlOWZhN2ZlNTc2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlZTdiNDVhZTQwYTI0ZDFkNTBmOTYyZmZiODdjNGE5YzNhZTI3Nzg2YTczNmZiMTFjYmVlZjE0MWIyMjdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg2NTlkNTVhNzk5OThkMDI5NDE3YTA1ZTA3OTRmZmZiNGJhODYzMDdlMzUxOTBlMjRkNjJmOTU4YjQ4MDhjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQzYjA4M2QyNWU3YjY3MmI0MGM3NjkxMGQxYjg1NTliNDMwM2YwN2E3OTIzNjBhMTQ2NDk1MzM5OGU0MjFjZCJ9"
+          "resource": "repo://internal/config/globals.go#L76-L82",
+          "version": "repo-lines-v1:sha256:454333466eae71436d398af1eb654777d7ce9a14fad78bff65f864d2fae4c01c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQyOGIxZWMyN2M3ZjgzOTdkNzM0MGRmMDJmNjg4YmEyYWE5YTRiNmYwYThkMjQ0YjZhZjliNjRjMDQxMzIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlZTdiNDVhZTQwYTI0ZDFkNTBmOTYyZmZiODdjNGE5YzNhZTI3Nzg2YTczNmZiMTFjYmVlZjE0MWIyMjdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJlODMwODZiYzM2NjJkOTAyNWViMTQzM2VhM2E4YmZmODhjMzY0ZDYyYjAyMGZkYzVjMmIwZjkzZGNkNmU2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQzYjA4M2QyNWU3YjY3MmI0MGM3NjkxMGQxYjg1NTliNDMwM2YwN2E3OTIzNjBhMTQ2NDk1MzM5OGU0MjFjZCJ9"
         }
       ]
     },
@@ -81,8 +71,8 @@
       "statement": "Le mode socket Unix, qui utilisait un serveur fasthttp par défaut ignorant les réglages configurés, utilise désormais le serveur configuré : changement de comportement volontaire qui ne concerne que les utilisateurs de use_unix_socket.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L29-L31",
-          "version": "repo-lines-v1:sha256:4137d22044f6d72d474b388770702d5057c4cc864fa41bc20073a9c3d436560c:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJmZDI1MjE1ODc2OGY3ZGQ2M2E5ZWZhNmZmMjllODk0NzhhMDkyZGRjNWQ4ZTY3NWMyOGMyZTUwZTEwODAxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyZDU4NzRiNGRkNWY4OWY3ZmRlMTUwM2E5MmJiYzkyM2M2MTk3MmM4ZmU1NmVhNDI5NjJiMjg4NGRmZTRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJkOTUwMWFlYTkwM2U5NTI4NzgwNDdlM2Y1OTc2ZTM4OTEzN2M0MzY5MDczYjhkYjVlOWI0NTdjYTQ0NmQzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY0OTQ1MTNlNTE3MjIwNDAzNmM2OGZiODcyYTE1NThmNzk5OWY5MzI2ZTA5YmIzMDQxYTRhM2JiMzNmYWJhNCJ9"
+          "resource": "repo://CHANGELOG.md#L34-L34",
+          "version": "repo-lines-v1:sha256:572d5874b4dd5f89f7fde1503a92bbc923c61972c8fe56ea42962b2884dfe4aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyZDU4NzRiNGRkNWY4OWY3ZmRlMTUwM2E5MmJiYzkyM2M2MTk3MmM4ZmU1NmVhNDI5NjJiMjg4NGRmZTRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyZDU4NzRiNGRkNWY4OWY3ZmRlMTUwM2E5MmJiYzkyM2M2MTk3MmM4ZmU1NmVhNDI5NjJiMjg4NGRmZTRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU4NDhjNzEzYmZjMTZlNzEyODEyMDcxNTZiYzliNDI1NTU2MGZlNDk0ZjBlMTg4NjM1NTAyODIwOTc3NmU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0NWRiNzhlZDlkY2ExY2Q4NTA4YzI3YWQ1YzUxNDM3N2Y0YTNiYTAyMjY3NjkwMTkxMTJmMzViNzAwNDllZiJ9"
         },
         {
           "resource": "repo://internal/http/router_unix.go#L40-L40",
@@ -102,7 +92,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:47:03.026Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

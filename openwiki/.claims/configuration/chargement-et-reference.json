@@ -1,54 +1,50 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd877a704264baae6ea69c58bdbeb41a98daa0caf755388e522c3dbcbc15a335",
+  "pageVersion": "sha256:1130bc203c51f3bd1c67deee3e6decf87d9d2c53b02627373ac8204edffcc711",
   "claims": [
     {
       "id": "claim_4a77ed6d1067482fa4a1727298d84d35",
-      "statement": "Sans -c, Init applique les valeurs par défaut puis choisit le fichier : /etc/HellPot/config.toml s'il existe (jamais sous Windows), sinon config.toml du répertoire de configuration utilisateur, avec repli sur ./config.toml seulement si aucun répertoire utilisateur n'est déterminable ; un fichier absent ou illisible provoque l'écriture d'un nouveau fichier de config à partir des valeurs par défaut.",
+      "statement": "Sans -c, Init applique les valeurs par défaut puis choisit le fichier : /etc/HellPot/config.toml (jamais sous Windows), sinon config.toml du répertoire de configuration utilisateur, avec repli sur ./config.toml seulement si aucun répertoire n'est déterminable ; un fichier absent provoque l'écriture d'un nouveau fichier à partir des valeurs par défaut, mais un fichier existant illisible (erreur de syntaxe) arrête HellPot avec le code 1 sans être écrasé.",
       "evidence": [
         {
           "resource": "repo://internal/config/config.go#L48-L80",
           "version": "repo-lines-v1:sha256:836a1d40e0a2a47b87fffa20809cd0e7fcfd3ee5f7ff9f46313598780f307fcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0M2YwZDRmYjdjNWRhYzM0NTVjMGFiNmM0MGU5YzczM2I4ZTZhNDhiY2ExMDNiNTFlZGMyM2U2NDljYjg2YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZWMwNjIwOWMyODZmYzBkNGI3Njk5NmJmMjBhZThjMWJjMDUwMTRlNjRkYTY1NDBhMjdkOTVhNjQwMTBkZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MTA0ZDc3MjIyZGVjNTQxYTExOWI4NjM2OGU3MmQ1ODYxYzhiMjg2NGEwZjA3ZDRhNDgzOTRhYjY2NmQ2NzIifQ"
         },
         {
-          "resource": "repo://internal/config/config.go#L91-L137",
-          "version": "repo-lines-v1:sha256:33109d7db248dfa5e450ad7c1c931fa7c493c72340089b4d43602f51d94a35b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMmZjNWQ2ZGU4MzM3Y2RlNjg1MGJiOWNhYjgzYzk4ZDJkNjliZDQzY2EwNDkyMmE5NmQwY2ZiYmY5ZGM2N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ZDQ1ZTc3ODU5NmM0ZjExYzlmYjg1OTc0ZGE0ZGRmN2U1MDhmMmI4MzlkNjdkNzA0MzQwMzJkNzE3MWYzMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODFkOTExMzM5NDlmMWU0ZDQ2Y2IwZTliNjgzNTgyYzI2YmE0ZWNhMzkwYTQzZGU4Yjk1NGRiNDdiMzdmZTYifQ"
+          "resource": "repo://internal/config/config.go#L83-L149",
+          "version": "repo-lines-v1:sha256:3c23c55e8860b49545631a8b337cbfa467a1561aa9474e923b217a10c47d8f39:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTJiZGRkOTIxYzcyODNjYjcxNDI4NGI2MGRhYTJjM2I0ZDY2ZWIzYzYyNTMyYWVkYzk5OGRlYWRmZjI1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2RiYjczZDc1ZDRhMjc1YTFiZDAzYzcxODk4OWYyYWM4ZjhiNDg1ZTUzMjczZTViNjBjODI2NzUzNGZkOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYzMyNGJjZmQ3NzNjMjU3NGI3NTdmMDE1NTMyZTZiNzMxNjlhNjkwNGMyOTQ2MDVlM2IzMmZkNGZlYjBjY2UifQ"
         }
       ]
     },
     {
       "id": "claim_5148014ec1824f7aa5a89ec31db97d90",
-      "statement": "Avec -c, le fichier est chargé immédiatement puis Init retourne sans appeler setDefaults : les clés absentes prennent leur valeur zéro, et un -c sans fichier ou un fichier illisible est fatal ; -c peut être répété et les fichiers sont fusionnés dans l'ordre.",
+      "statement": "Avec -c, les valeurs par défaut sont appliquées d'abord, puis le fichier est chargé immédiatement par argParse et Init retourne après associateExportedVariables ; un -c sans fichier ou illisible est fatal ; -c peut être répété et les fichiers sont fusionnés dans l'ordre.",
       "evidence": [
         {
           "resource": "repo://internal/config/arguments.go#L18-L37",
-          "version": "repo-lines-v1:sha256:ab8312d4aaef1936e7114e66d5f692ba9a44dd5a269c52d0990f218e0dd75c44:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZTkzMjlhYTZlN2RmYmZlNDNkZTkyZGZlNWY3ODhmNjBiZGU4MTg3YzdmMmUyYTEzYjFmNzAyYzQ5NDQ1MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxYmYyOTZmZTk5NjUzY2IyMmJjZTRhYzU5MjA1N2EyMmY1YzVhMGY2MzNmNGU1ZjAyOTZjYzk1OTRlMjI2MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:57ae1333ee665b53e47b64bb95fa2ce0e2a79fb515bd17be4835d13ece7f07c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZTkzMjlhYTZlN2RmYmZlNDNkZTkyZGZlNWY3ODhmNjBiZGU4MTg3YzdmMmUyYTEzYjFmNzAyYzQ5NDQ1MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxYmYyOTZmZTk5NjUzY2IyMmJjZTRhYzU5MjA1N2EyMmY1YzVhMGY2MzNmNGU1ZjAyOTZjYzk1OTRlMjI2MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://internal/config/config.go#L146-L155",
-          "version": "repo-lines-v1:sha256:875a4dc446bc32ebd7a7849b00d6c6c8d93c3e84bb09379279ba7e692efb2099:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMWMxOWQ2Nzg5ZTBiZDU4ZDU3YjA3MjBjYTg5ZmI0ODcyNGUwMWI3YzdmNzc4NzY0ZDAzNTUxM2ZhODExZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMWNmZTJkZTgyYjQ1YTZkYjY3NWYyODUwM2I4YTg1N2IyMDNjMDk3M2RkMmViYmE3ZDhiZjdlNDJmZWYzN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWJjMmJhMWY1MDA0Mzk3YzMyY2UyZmM5YmRmMDQ3OGNlMDU4MTAzYzU3ZmQ4OTA3NTJlZjJlYTE3M2Y1NWQifQ"
+          "resource": "repo://internal/config/config.go#L151-L160",
+          "version": "repo-lines-v1:sha256:875a4dc446bc32ebd7a7849b00d6c6c8d93c3e84bb09379279ba7e692efb2099:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMWMxOWQ2Nzg5ZTBiZDU4ZDU3YjA3MjBjYTg5ZmI0ODcyNGUwMWI3YzdmNzc4NzY0ZDAzNTUxM2ZhODExZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMWNmZTJkZTgyYjQ1YTZkYjY3NWYyODUwM2I4YTg1N2IyMDNjMDk3M2RkMmViYmE3ZDhiZjdlNDJmZWYzN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiYWNmNzNiMzkwN2RkNjViNDkxMWI0YjE4MzQxZTYyYjU3NDFkZWRjNDkxNzc5MDdhYjZmYzkzODc4ZjMxMDcifQ"
         },
         {
-          "resource": "repo://internal/config/config.go#L83-L89",
-          "version": "repo-lines-v1:sha256:41459e89df65c4c7aea915739f7037845d44f5faa2683298a392f5a4c5f28f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlMmJkZGQ5MjFjNzI4M2NiNzE0Mjg0YjYwZGFhMmMzYjRkNjZlYjNjNjI1MzJhZWRjOTk4ZGVhZGZmMjU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTEzZGJiNzNkNzVkNGEyNzVhMWJkMDNjNzE4OTg5ZjJhYzhmOGI0ODVlNTMyNzNlNWI2MGM4MjY3NTM0ZmQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIyODE0NWEzNDg3ZTA1MDBhZDVhOWIzYWM5YTY2Mjc0N2YyMTc2YzIyMmVkMmE3ZjJkY2U0NGZlNzljZGVmNCJ9"
+          "resource": "repo://internal/config/config.go#L83-L94",
+          "version": "repo-lines-v1:sha256:a8445f27f88f936eb901ba2104e6bf97416025fbdfaae7dd6e1a34082f604e5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZTJiZGRkOTIxYzcyODNjYjcxNDI4NGI2MGRhYTJjM2I0ZDY2ZWIzYzYyNTMyYWVkYzk5OGRlYWRmZjI1OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2RiYjczZDc1ZDRhMjc1YTFiZDAzYzcxODk4OWYyYWM4ZjhiNDg1ZTUzMjczZTViNjBjODI2NzUzNGZkOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMmJmNzU1YzU4OWJhMjk4ZmVhNmNkMDIzMTZkNzMyNWUzM2ZjZjNjZjMyOWE0YzI4OWIxMDMxNmNhZGY0MWUifQ"
         }
       ]
     },
     {
       "id": "claim_c624a160ac8d46ef9c1afad8c8c770ee",
-      "statement": "--genconfig n'agit que dans setDefaults, donc il est ignoré quand -c est utilisé ; sans -c il écrit les valeurs par défaut dans ./config.toml avec les droits 0600 puis quitte avec le code 0.",
+      "statement": "--genconfig est traité dans Init après argParse : il écrit la configuration courante dans ./config.toml avec les droits 0600 puis quitte avec le code 0.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L86-L89",
-          "version": "repo-lines-v1:sha256:17fc9f8acf51fe62c02bf39b9659f53f94160fc24bebe4f0b15ee33f8af67667:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkwYmFkY2E3NmNlMjIwYTZiYTZlZTZiN2UzNmQ3ZGIxYTIwNzVkMDczNWQzMGM1MGU0MWU5MDU5MjAzODM0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmUwN2Q4OTFhNmYwNzk4NThlYjJiMWYzZjkxNjdiZTUwNzBhMzYxZjc1NGFiMzI1YjRjNzA4M2NmNzgxZjI1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIyODE0NWEzNDg3ZTA1MDBhZDVhOWIzYWM5YTY2Mjc0N2YyMTc2YzIyMmVkMmE3ZjJkY2U0NGZlNzljZGVmNCJ9"
+          "resource": "repo://internal/config/config.go#L83-L89",
+          "version": "repo-lines-v1:sha256:2148de5836abe4f9f7a673eb88f5b1390d83352119273f631172b86dae5caec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlMmJkZGQ5MjFjNzI4M2NiNzE0Mjg0YjYwZGFhMmMzYjRkNjZlYjNjNjI1MzJhZWRjOTk4ZGVhZGZmMjU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTEzZGJiNzNkNzVkNGEyNzVhMWJkMDNjNzE4OTg5ZjJhYzhmOGI0ODVlNTMyNzNlNWI2MGM4MjY3NTM0ZmQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjNTI4NzFmN2M5NGRiMzBiZGY1ZjE4Y2RiMmM2MTY2MWFhMDRhYzA5MWQ3NGM4NjY5MTg2YzBiMTVmY2RjOSJ9"
         },
         {
-          "resource": "repo://internal/config/defaults.go#L103-L105",
-          "version": "repo-lines-v1:sha256:34ec5365a072db2891fb54cf0830911de3e2125fcd9ee5c96ed5f19ae84b9b42:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk1MGVlYjJkYWQ1NDI1MDI1ZTk2MGIyYzZhMzM0MWJmZWRkYTAzODhhMzYyNWE2ZTEwNTc4YTdjNjkwZDBjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJmMmZmNWZlZWM2MGY1ODdjOGZhZTRlODdmODA5YTY2MWNmZmVkNmI0N2FhZTVmNmQ2YTI2NTNhYTg5NTJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
-        },
-        {
-          "resource": "repo://internal/config/defaults.go#L56-L77",
-          "version": "repo-lines-v1:sha256:7422962ea29b5e71db2e233f6830ee3087f97f8e14d4e4c3b9b28429e046dbab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYmE4ZGQ3YTU2MGQ5OTdjODRjYTZhMTNmYWJmMGQ5NWM3NmI4ZTMyOWUzODM3NTlmMTdiZTAzNDhlYzEyMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ZTA1ZGIwOWQwZWU3ODMwODc1NmQzMzBjMDRhOTkxYzQzMzA3MzBkMWNiZDQ3MTE1NjlkNDA5OGJkNDFkZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjMGE1YmVhNjY1MWY4NDI3NjhjOGIyNTNmZWFlNmNhZDJjYzEzNzFjYTVjNDExYWM0MzYyMDc0YmZlNDRjMzAifQ"
+          "resource": "repo://internal/config/defaults.go#L52-L73",
+          "version": "repo-lines-v1:sha256:7422962ea29b5e71db2e233f6830ee3087f97f8e14d4e4c3b9b28429e046dbab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYmE4ZGQ3YTU2MGQ5OTdjODRjYTZhMTNmYWJmMGQ5NWM3NmI4ZTMyOWUzODM3NTlmMTdiZTAzNDhlYzEyMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0ZTA1ZGIwOWQwZWU3ODMwODc1NmQzMzBjMDRhOTkxYzQzMzA3MzBkMWNiZDQ3MTE1NjlkNDA5OGJkNDFkZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZTFjOWM4YjYzNjA3YTY5NWYxNTYzZTFjMjEzYWZlZTViMzAzYWRiZjZmOTM3ZTJjOWIyYTBhMGQ1ZTViMmUifQ"
         }
       ]
     },
@@ -57,12 +53,8 @@
       "statement": "performance.max_conns_per_ip garde la valeur 10 quand la clé est absente, car MaxConnsPerIP est initialisée à 10 et n'est écrasée que si la clé existe, même avec -c.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L214-L217",
+          "resource": "repo://internal/config/config.go#L234-L237",
           "version": "repo-lines-v1:sha256:d14225f81ce36e04b2f164508f1302bafec386d7647906480a5f66a06b58dad2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJiMGQ0NmEwNWNlY2U4MjdjNjY3NjQ2Njg2YmYyMTE3MGZmMTRiOTViNzk3MDI4OTQxYzQzOGQ0ZjU3NWViMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc4YWNjNWEzMmNlMWZmMjAwNGZiNDEwOGE5MmZiM2RhNWUzMzM1N2E4NGRlOGJkMmM3ODk4YTliOTAxOWE0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNjYmZhMjlhZTgzYWI4OTZhZmY0YmNkZGUxZGI2NWVhZDE0NThjOTFhNjc3MzdlMzJkN2IzZjk2YjBjYWUyOCJ9"
-        },
-        {
-          "resource": "repo://internal/config/globals.go#L80-L82",
-          "version": "repo-lines-v1:sha256:bc8428df069ffb2056c1928633e09909588801bb760e589d2d6391fe1451f87d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA4MjAwN2EzZWE1YmY0YjgxZTBhYTJiYjk5ZDc1YWRmY2QxN2U1ODRhZTEzYzU2NTJlNDZlOWZhN2ZlNTc2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZlZTdiNDVhZTQwYTI0ZDFkNTBmOTYyZmZiODdjNGE5YzNhZTI3Nzg2YTczNmZiMTFjYmVlZjE0MWIyMjdjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg2NTlkNTVhNzk5OThkMDI5NDE3YTA1ZTA3OTRmZmZiNGJhODYzMDdlMzUxOTBlMjRkNjJmOTU4YjQ4MDhjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQzYjA4M2QyNWU3YjY3MmI0MGM3NjkxMGQxYjg1NTliNDMwM2YwN2E3OTIzNjBhMTQ2NDk1MzM5OGU0MjFjZCJ9"
         }
       ]
     },
@@ -71,8 +63,8 @@
       "statement": "Les variables d'environnement HELLPOT_* sont chargées après le fichier dans les deux modes : le préfixe est retiré, le nom est mis en minuscules, '_' devient '.' et '__' devient '_'.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L202-L212",
-          "version": "repo-lines-v1:sha256:103fb7c2c59458d04c1bc9a9f7b5307a69b6a51bf0e7c96781799bdb3af90e75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjZmZmVhODIxOWM4ZjFhNGNiM2UyMzU1ZWY1Y2Y2Zjc1ZmNmMDQ1MWI1MDY3YmVkNmYyMjFlZDNhNDE2YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMTc5ZjRmMTE0MWQ3NWFhMDk3YTQ0NWIwYjlkM2UyYTgzOWFiOGExYmM2MTUzZmUwOGMxMzlkNGRmNWE3YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNDAxMzljODQwMjI0YTBhNDljYzQwYTRjMzYzZjY5YjZkMDA0MjI4YzlkOWEwYjQ4OTMyMDliN2Y0YzQyNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNjNiOWViMzljMTVhZTQ1YzJjM2NhMjhkM2IwNDE4MTBjZjQ1ZmQ2YjQ3NDQwYTAwNzEyMDVmZGZmZjY1NzkifQ"
+          "resource": "repo://internal/config/config.go#L218-L230",
+          "version": "repo-lines-v1:sha256:5178ece562b7fa50220d0f617db9441032bbc5c699272a9923d7e2ebbb52eae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjZmZmVhODIxOWM4ZjFhNGNiM2UyMzU1ZWY1Y2Y2Zjc1ZmNmMDQ1MWI1MDY3YmVkNmYyMjFlZDNhNDE2YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YzFhMDUxYTQwZDI1MGMyNzRhY2ZhZDk1YzYxOTU0ZjJjNzM0OWI0ZDM0YjZhOWNhZDg0Mzg2ZmZiMzUzYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNDAxMzljODQwMjI0YTBhNDljYzQwYTRjMzYzZjY5YjZkMDA0MjI4YzlkOWEwYjQ4OTMyMDliN2Y0YzQyNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3OGFjYzVhMzJjZTFmZjIwMDRmYjQxMDhhOTJmYjNkYTVlMzMzNTdhODRkZThiZDJjNzg5OGE5YjkwMTlhNDAifQ"
         }
       ]
     },
@@ -81,22 +73,18 @@
       "statement": "Les clés sont copiées dans des variables globales par processOpts.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L157-L200",
-          "version": "repo-lines-v1:sha256:1460ed807de4480429135804c6de6ddcf78105086de0dab2f3cf086bb74bd73b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDk0ZjA0ZTM1NzExNDQ4MjUxYTJiZjZhMWZhZWQ3MzU3NWNiODY5YmQ3NmQ2MmE2YmI1NDMzM2YyOTgwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYThmZDI5NzBlMWYwYTAyNmUwODAxMDBmODQ3ZGVkNjk3ZDRmYzRiNDk2NDIyNmYxODJmMjBlNTNkYmY5OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYjNiOGRiNjZmOWY2YTk4ZTkwNzU1Njg5M2Q4YmFkYjZkYmRlMTU2ZmU1MjI5MmZkMDA2YzBkOTY5M2UzZjYifQ"
+          "resource": "repo://internal/config/config.go#L174-L216",
+          "version": "repo-lines-v1:sha256:dc0cb7dd22d5ea7a0312c104e63e398bdddd89ee8afab82053231ea564a00e20:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDk0ZjA0ZTM1NzExNDQ4MjUxYTJiZjZhMWZhZWQ3MzU3NWNiODY5YmQ3NmQ2MmE2YmI1NDMzM2YyOTgwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MTU1NjkyMzJkMTgyYWM0MWU0YTY0MWJhOTUwODIxNTEyYjM5NjJiNDE4Y2JiYjE1YTE0ODk1YmEzZDEwMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTk5ZTU0N2E2MDcwZjE4N2E1NDI1NWRiOTUyNDFhYWQ4ODI3MWZhMGRjODMwZjRlMGE5YzIzMjY1YmRkOTAifQ"
         }
       ]
     },
     {
       "id": "claim_9b01403163ae4979b361ca2a8689f4d2",
-      "statement": "unix_socket_path et unix_socket_permissions ne sont lus que si use_unix_socket est vrai ; les permissions sont interprétées en octal et une valeur invalide est ignorée sans message, laissant la permission à 0.",
+      "statement": "unix_socket_path et unix_socket_permissions ne sont lus que si use_unix_socket est vrai ; les permissions sont interprétées en octal et une valeur invalide arrête HellPot avec un message et le code 1.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L223-L229",
-          "version": "repo-lines-v1:sha256:9a428a6c3bec2868113a8f4d1c5159f2b9f9bd422194a1a3fec77ab9b479c0bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRhOTc2ZWVjZTc5OWExZTAwNTM2ZWE0NGFhNjlmMDI4NTBlOTQ0OWM3MjAxY2RkNzU2NzZkOTgwMzBjZWY3OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmViN2UxMjk1NDhjNDNkNWMyZTYzZTFkNjJlOGNjZWEwY2FmM2YxODI4N2NlNDU2Mzg3NGQyNjI3NjA2YjZlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUyNDJhOWE4ZDQ1MjMyZGFlOTM1NTQzYTY0N2JhNTc0MjdlNGY5YmJlMzgwZjNlNTQ4NDE4NWRlMGFjZjc3OSJ9"
-        },
-        {
-          "resource": "repo://internal/config/globals.go#L67-L68",
-          "version": "repo-lines-v1:sha256:779e01e0eff211b74a1324747ed17b986498da2470d2c27dff9530e028441a5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQwZWM2NzM2NjFiNzNiZTdhMGNkZWE3YTMxNDk2ZmM3NzVmZDZlYjIwNDU0MjQ0YjgyMTYyZTJkM2FiOWU2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZmYjQ5NmVhYzExODBkMjI3NjM0Yzc5MjFkMjhiNmFhZWY4NGI5ODIwYjJjYWZmZDUyZTFjNWZiMTE0ZDg1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmEwMzc0ZjE1MmUyODEyZWY1NmJjZTIwZTYwZTY3ZmMxM2U5NWEyZWY3OTIxZjE1M2Y2MzY0ODY2MzU3MDBhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZkNzM3OTNmZTkxYjZmMTk4MmRmNTJhMDZmMzM0ZmUwOTkyZDRkZmU1MWRkYjIzN2Q2NmUyZDlhYjU2YzU3YiJ9"
+          "resource": "repo://internal/config/config.go#L242-L251",
+          "version": "repo-lines-v1:sha256:c2379451e2b4af126c45ae75c65109465397f7b3a0224ec393258dc7d1186bb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMGM3Yzk3OTZkZDUzOTE0ZTdhMjllOTAwOTc3YzkwZmM5Y2NiNTE1NzI2MmI5MDBjYWQ0MTQ3OTYzNzk4M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkifQ"
         }
       ]
     },
@@ -105,14 +93,14 @@
       "statement": "Les valeurs par défaut intégrées sont : debug actif, trace inactif, use_date_filename actif, docker_logging inactif, console_time_format Kitchen, écoute 127.0.0.1:8080, real_ip_header X-Real-IP, socket Unix désactivé, catchall inactif, makerobots actif, paths wp-login.php et wp-login, liste noire Cloudflare-Traffic-Manager, restrict_concurrency inactif, max_workers 256, max_conns_per_ip 10, server_name nginx.",
       "evidence": [
         {
-          "resource": "repo://internal/config/defaults.go#L17-L54",
-          "version": "repo-lines-v1:sha256:b2c99728798b5421e7ad42650c417a8a93a53f31e3bb6982f33621738bfccf00:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZTRiZmZkZGZhMTgxYTNhODFlOWU2MzEzY2M4NWVlNTgzMzRmZjBhZjBiNWUwOWFhZWJlZDQ4MzA3YTRkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNWUyMzhkNTM2ZDIzNjgzYjA3NWU0YTg2YWQ0ZTRiYzQ1YjE1OGEzMjc5MDdjMWY3Y2IxNTY5ODg2NWJhMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYTI2NjhiNDRjNDI5YjAzNjVlMjQ2YTUxZjExN2Y3ZDUwMzM3YmQxMDZiNmNlNmU2MzI3MjZhODE0M2U1MTEifQ"
+          "resource": "repo://internal/config/defaults.go#L13-L50",
+          "version": "repo-lines-v1:sha256:fc52085597bad49054e5ea6d08cf0c04e04e44b81f277b02a494c6699e7c95ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZTRiZmZkZGZhMTgxYTNhODFlOWU2MzEzY2M4NWVlNTgzMzRmZjBhZjBiNWUwOWFhZWJlZDQ4MzA3YTRkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZTZkNTQ2MzkwMGFiZTIwNjQ2OTJjNTlmZDVjZGI2NjczMTYzNGQ0N2M4NzA2ZGFmMzhmZDIzNDc5Y2ZjMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjYTI2NjhiNDRjNDI5YjAzNjVlMjQ2YTUxZjExN2Y3ZDUwMzM3YmQxMDZiNmNlNmU2MzI3MjZhODE0M2U1MTEifQ"
         }
       ]
     },
     {
       "id": "claim_7b3b5cb353504eafb41431eaa3f60bac",
-      "statement": "docker_config.toml est chargé via -c donc sans valeurs par défaut ; il fixe server_name nginx, écoute 0.0.0.0:8080, real_ip_header X-Real-IP, liste noire Cloudflare-Traffic-Manager et curl, catchall actif, debug et trace à false, logs dans /logs/, nocolor actif et use_date_filename actif.",
+      "statement": "docker_config.toml est chargé via -c par-dessus les valeurs par défaut ; il fixe server_name nginx, écoute 0.0.0.0:8080, real_ip_header X-Real-IP, liste noire Cloudflare-Traffic-Manager et curl, catchall actif, debug et trace à false, logs dans /logs/, nocolor actif et use_date_filename actif.",
       "evidence": [
         {
           "resource": "repo://docker_config.toml#L1-L18",
@@ -122,25 +110,15 @@
     },
     {
       "id": "claim_1ecc68fa17d24b9c83a1786a8ed4571a",
-      "statement": "argParse active les booléens --debug/-v, --trace/-vv, --nocolor, --banner et --genconfig, charge un fichier avec -c/--config et affiche l'aide avec -h ; --help n'est pas reconnu alors que le texte d'aide le liste.",
+      "statement": "argParse active les booléens --debug/-v, --trace/-vv, --nocolor, --banner et --genconfig, charge un fichier avec -c/--config et affiche l'aide avec -h ou --help, tous deux reconnus.",
       "evidence": [
         {
           "resource": "repo://internal/config/arguments.go#L12-L37",
-          "version": "repo-lines-v1:sha256:e3293f1cef52254aa3fc4572ab5f1fcf6038bee8c1643c04102aee8ca0deb30d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmY2NmMmYzZGY2NTBhZDZiNjZmY2UwYTlkMTAzZTQyYmU1NjA5NDUyYTE4NjQzN2JmODY0NjcyMzMxNTVlNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMzc5YWYyYzYxNWRlNDdiODViZTM2MDUxMGI1MDNjNzk2NTYyOWIxNjU1Njg1OTdmZDRiYTFlNmE4NDhkYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:f730e48faf9127e561c5ac2ac3c82fd9ee9c66d13d0b8fbcdc3057e52bfda093:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmY2NmMmYzZGY2NTBhZDZiNjZmY2UwYTlkMTAzZTQyYmU1NjA5NDUyYTE4NjQzN2JmODY0NjcyMzMxNTVlNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMzc5YWYyYzYxNWRlNDdiODViZTM2MDUxMGI1MDNjNzk2NTYyOWIxNjU1Njg1OTdmZDRiYTFlNmE4NDhkYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://internal/config/help.go#L20-L26",
-          "version": "repo-lines-v1:sha256:93f432ece9f017a1b0648c0a5e165a0dfa776a6526e6d6b1a38a3005072be173:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQ5ODJlZTg5YjlmNTIzOGNmNDRjZDIxNGIyNjRlNzVlYWIyYTYzYjA2MjBkMjMyODkxMGNjY2MwNWY3NmY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM3N2UwN2U2NzAyMGY4NTFhMzVjZDQ5MjZkZmVmZTQ2NmMyZTAwZWIxOWM0YWNhYmIwNzgzYTVmZmI1MWNmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI1ZWFlY2VjMzU5YTdmZTJlZjc2OWI1ZDFkODFkZGEwODFkMzEzNGU5ZTFlMTkwNTFmM2NmZThmZWM3YTMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFjMzFkMGViMzhjNDc1MjQ0YTQ0ZGU2NWIyODE1MjM1ZjFiNTYyNWYxOTE3NjZlZGYxOTkxNWU0ODU3M2E0NSJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_a90d6f434c004ebfbf001ffe6ae18738",
-      "statement": "L'aide (-h) ne s'affiche que si la sortie standard est un terminal ; sinon le processus sort avec le code 1.",
-      "evidence": [
-        {
-          "resource": "repo://internal/config/help.go#L64-L67",
-          "version": "repo-lines-v1:sha256:d4f4c7b9d1cc93542c5fd557ba0927c01fac7adc5fceb8d8a51e92937eecf6c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2QyNDFjNzAwNmRkZTMzMjUyMWE3NzhhMmIzNDcxZjVhNmM2YWRkNjVhZGNkZjU2MTY0NmJkNjNkZjMwODdlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE0MDEzOWM4NDAyMjRhMGE0OWNjNDBhNGMzNjNmNjliNmQwMDQyMjhjOWQ5YTBiNDg5MzIwOWI3ZjRjNDI2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlmNWZmZmMwZjRiNDViN2QyZjE1MDkzYzJhMDY0MDQ4YWY0YmYwNDliNmM0NTg3ODk3NDc5ZTAzZDRkNjY3NSJ9"
+          "resource": "repo://internal/config/help.go#L8-L21",
+          "version": "repo-lines-v1:sha256:025254fc3b5fcad6bf851142e83231c979158e5ff3b404c036c2918fbbec4451:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNGM3NzdmYTU5NGEyYjM1YzhiY2NmNjRmYWI4MjkwNjJiZmUwNjYxNThiNjA5NWE4MzVmNWJiMmM0N2NhOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMDE4NTljMzhmZjJjNzM2MWJmM2JiNDg4NDNiMzhjZjRmMjBiN2UyMjY4YzA1YThjMDEyYWM2NmRjYTc0MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -149,8 +127,8 @@
       "statement": "Les options debug et trace ne font que relever le niveau global de zerolog (debug ou trace) et ne l'abaissent jamais ; sans elles le niveau global n'est pas modifié, ce qui explique que les lignes debug et trace apparaissent même avec debug = false.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L233-L240",
-          "version": "repo-lines-v1:sha256:21571cb3b16c42d6c68144b9defeaf3a28bccd4b88761a0861ab3be419ab0244:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3ZGZiMWEwM2ExZmQ0NjMyYTg1NzJmYjdjYjM3Yjk5YjA2OTcyOTQyMjU3NTI5YzU4ZDAwZDMwZTY5YWJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUyNDJhOWE4ZDQ1MjMyZGFlOTM1NTQzYTY0N2JhNTc0MjdlNGY5YmJlMzgwZjNlNTQ4NDE4NWRlMGFjZjc3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTIyZmFhNTM1YmQyZWEzZDUyZTc0MWVkNDU0NDM1YjdmZTQ5ZTgzNTg2ZTk0M2Q5OGQ4MmJiZmIyNGQxZjVjNSJ9"
+          "resource": "repo://internal/config/config.go#L255-L263",
+          "version": "repo-lines-v1:sha256:39ff17ebcf8523ae980fa7a6d48ab42063eb720ba0b0a0005c77ee6b70f3f743:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3ZGZiMWEwM2ExZmQ0NjMyYTg1NzJmYjdjYjM3Yjk5YjA2OTcyOTQyMjU3NTI5YzU4ZDAwZDMwZTY5YWJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIyZmFhNTM1YmQyZWEzZDUyZTc0MWVkNDU0NDM1YjdmZTQ5ZTgzNTg2ZTk0M2Q5OGQ4MmJiZmIyNGQxZjVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUyNDJhOWE4ZDQ1MjMyZGFlOTM1NTQzYTY0N2JhNTc0MjdlNGY5YmJlMzgwZjNlNTQ4NDE4NWRlMGFjZjc3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -159,14 +137,38 @@
       "statement": "Le test TestMaxConnsPerIPFromEnv fixe HELLPOT_PERFORMANCE_MAX__CONNS__PER__IP=100, appelle associateExportedVariables et vérifie que MaxConnsPerIP vaut 100 ; le déploiement Docker derrière un reverse proxy en dépend, sinon la limite retombe à 10.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config_test.go#L5-L13",
-          "version": "repo-lines-v1:sha256:bdc8bc5b6a1a1a4d93da9eacc1f905359f81920c29ec6b4d58f14c96446e8f28:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODliZTA5MGMwM2Y4Y2ZhYTEwZmYzZTA0Zjc5OGM4MmRiZGM3YmMyYjMwMDQ1ZTY5MzYxM2EzY2NlMzNiOWYwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdmZThlMWE1YjEzNDYxYjkzNTBjN2M1ZjlhYWQxNWJkZTBjMDQ2ZWJlOWQ2MTZiMjY2NDM3ZmFhYzkyZGEyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://internal/config/config_test.go#L79-L85",
+          "version": "repo-lines-v1:sha256:5e4942a51707bfc11f8f167233714d2b809c0d7a7d1ada16006023c51a0a7666:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQzZWJiZThmMmM2N2M0YTQyZTJiMzQzNzY4MmFlMmZjYzliODVkYmU1MmRmNzI3OGJlZmYyNWI3NWRkMjM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMyNjE1YzBhZTA4ZWUzNzcwMTIxNmQwMzE0ZGY0Mjg0ZmU3ODU2NTE4NWY4MTdiNDFkMTMyYmRiNzdjNzI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVmYWI0YmJjYTU0MmUzNWMzYmNhOWViYjMyMmU1MjE5MGY5YzgwYjQxNjNlYWE0ZjhiZWU5NWY4ZTAwOThiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4aa6da905613476dbe1ed2429bacb6d6",
+      "statement": "Les options de liste (http.router.paths, http.uagent_string_blacklist) sont débarrassées de leurs espaces et de leurs éléments vides par cleanList.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L163-L172",
+          "version": "repo-lines-v1:sha256:db16e4cb9071b4a36786c1d1450d1b90e34cbe1b37365bcc77049e2319940e2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMjdjMjM5MjhhOTlhNDNmZGI0MmRiOGRjNThmZjAyY2Y1Yjg2YTdiYzdkZGJlZGZjYTVmY2VlZjUyOGY0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZTgxYzkwMjdmZWY1NDJiYThiYmZlNGM0ZjYyZjI4ZGU0OGQ5Y2E0M2EwZWE0MjA5M2U0ZGM1M2QxMTk4NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWJjMmJhMWY1MDA0Mzk3YzMyY2UyZmM5YmRmMDQ3OGNlMDU4MTAzYzU3ZmQ4OTA3NTJlZjJlYTE3M2Y1NWQifQ"
+        },
+        {
+          "resource": "repo://internal/config/config.go#L174-L216",
+          "version": "repo-lines-v1:sha256:dc0cb7dd22d5ea7a0312c104e63e398bdddd89ee8afab82053231ea564a00e20:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDk0ZjA0ZTM1NzExNDQ4MjUxYTJiZjZhMWZhZWQ3MzU3NWNiODY5YmQ3NmQ2MmE2YmI1NDMzM2YyOTgwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MTU1NjkyMzJkMTgyYWM0MWU0YTY0MWJhOTUwODIxNTEyYjM5NjJiNDE4Y2JiYjE1YTE0ODk1YmEzZDEwMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTk5ZTU0N2E2MDcwZjE4N2E1NDI1NWRiOTUyNDFhYWQ4ODI3MWZhMGRjODMwZjRlMGE5YzIzMjY1YmRkOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e2e8b4b9e1447f28d05e18c794aa860",
+      "statement": "-h/--help affiche l'aide fixe puis quitte avec le code 0, même si la sortie n'est pas un terminal.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/help.go#L8-L21",
+          "version": "repo-lines-v1:sha256:025254fc3b5fcad6bf851142e83231c979158e5ff3b404c036c2918fbbec4451:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNGM3NzdmYTU5NGEyYjM1YzhiY2NmNjRmYWI4MjkwNjJiZmUwNjYxNThiNjA5NWE4MzVmNWJiMmM0N2NhOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMDE4NTljMzhmZjJjNzM2MWJmM2JiNDg4NDNiMzhjZjRmMjBiN2UyMjY4YzA1YThjMDEyYWM2NmRjYTc0MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:47:03.026Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

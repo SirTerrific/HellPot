@@ -13,10 +13,10 @@ sources:
     resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
-generated: { by: "claude-code", at: "2026-10-04T02:02:24.687Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:58:43.186Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 
@@ -26,9 +26,9 @@ HellPot est un honeypot HTTP « sans fin » : un client qui visite un chemin pi�
 
 ## Le lancer
 
-- **Docker** (recommandé) : `docker pull ghcr.io/sirterrific/hellpot:latest`, puis `docker run -d -p 8080:8080 -v ./logs:/logs ghcr.io/sirterrific/hellpot:latest`. L'image écoute sur le port 8080, lit sa configuration dans `/config` et écrit ses logs dans `/logs`. Détails : [Image Docker](operations/docker-et-publication.md).
+- **Docker** (recommandé) : `docker pull ghcr.io/sirterrific/hellpot:latest`, puis `docker run -d -p 8080:8080 -v ./logs:/logs ghcr.io/sirterrific/hellpot:latest`. L'image écoute sur le port 8080, lit sa configuration dans `/config` et écrit ses logs dans `/logs` ; il s'exécute en non-root (`65532`) : un dossier de l'hôte monté sur `/logs` doit lui appartenir. Détails : [Image Docker](operations/docker-et-publication.md).
 - **Binaire** : télécharger une release GitHub, ou compiler avec Go 1.26 ou plus récent (`make`). Sans option, il crée sa configuration par défaut dans le répertoire de configuration de l'utilisateur et écoute sur `127.0.0.1:8080`.
-- **Fichier de configuration** : `./HellPot --genconfig` écrit `config.toml` ; `./HellPot -c config.toml` le charge. Attention : avec `-c`, les valeurs par défaut ne s'appliquent plus. Voir [Chargement de la configuration](configuration/chargement-et-reference.md).
+- **Fichier de configuration** : `./HellPot --genconfig` écrit `config.toml` ; `./HellPot -c config.toml` le charge. Avec `-c`, les valeurs par défaut s'appliquent d'abord et le fichier les remplace. Voir [Chargement de la configuration](configuration/chargement-et-reference.md).
 
 Le point d'entrée du programme est [HellPot.go](../cmd/HellPot/HellPot.go) : il initialise la configuration, le logger et la bannière, puis lance le serveur HTTP et attend un signal d'arrêt.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:54bfba203f2e5c53940029baccb84c8c5c2fa770fd646ffc90c64ce8a69bdafd",
+  "pageVersion": "sha256:0607762bca46d79af83fcfb3b35802d4337c94f2b983e17d65f4b9902f42c1d4",
   "claims": [
     {
       "id": "claim_35cad7ba347e4a2f871fb3357f0455a8",
@@ -38,15 +38,15 @@
     },
     {
       "id": "claim_e69cae7a9fec40a5a11b6a2eef619511",
-      "statement": "Avec docker_logging le logger écrit uniquement sur la sortie standard sans couleur ; sinon il ouvre un fichier de log et la console reçoit aussi une version lisible.",
+      "statement": "Avec docker_logging le logger écrit uniquement sur la sortie standard sans couleur ; sinon il ouvre un fichier de log (en cas d'échec, il avertit et journalise sur la console seule) et la console reçoit aussi une version lisible.",
       "evidence": [
         {
           "resource": "repo://cmd/HellPot/HellPot.go#L30-L37",
           "version": "repo-lines-v1:sha256:b623f91b23d06621b3486fd4b232c634bd3263c5a9feaf034458d1bccebbd048:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZhMWUwZGMzMTUxMjlkMGVkNWFjZWJkNzQwMDE4Yzg1ODYyMTBmMGZiZmQ1M2QxYmE1Nzk2MTRhOWY4ZDhkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE3MWZmMzlhZjllM2M3OGM3ZGE2NjU0ZjFjMTJhM2JlZGRhZjY4ZmFmM2I1NWM5Zjk1NWJjZWM0ZjY0M2Y4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzExZTkyYzgzY2U3ZmFiOTQyNGI5N2JjMTRjZDMyODgwMTVhMzE5YTU3Mjc1YTMzZmU0NjlkNzc4MzYwNjNhYiJ9"
         },
         {
-          "resource": "repo://internal/config/logger.go#L32-L65",
-          "version": "repo-lines-v1:sha256:68fea916f727456c6f2b9919645f1033a181179d7d6089fdfed4beeda41a5c9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1Y2U2MzI5ODJlNzg5ZjNhMjI5MDdjZjVkYjAzY2MzYmViYzE4MTA2NTAwY2U3N2Y2YzgzYzA1YTg5ZGMyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MDI4MTlhNjM3NjI0OTkxODA4YTY5NzhmNTkxOWEyNTBlNGYwY2U1MDM0ZTg5MTBjNWU2Yjc5NzcwNTc5M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZGRkZDhmNTg4MzI5MDdkNGQwZmM5YmEyNDE3Mzg5MDUwZTE3MTcyODkzMGE1ZWNjZDkwODZiZGNjOWI5NmUifQ"
+          "resource": "repo://internal/config/logger.go#L32-L68",
+          "version": "repo-lines-v1:sha256:f80ff28923d248c1791d8ac49e3996cd0c8697f2dbfd81d9ea87ac199ea5390c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1Y2U2MzI5ODJlNzg5ZjNhMjI5MDdjZjVkYjAzY2MzYmViYzE4MTA2NTAwY2U3N2Y2YzgzYzA1YTg5ZGMyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MDI4MTlhNjM3NjI0OTkxODA4YTY5NzhmNTkxOWEyNTBlNGYwY2U1MDM0ZTg5MTBjNWU2Yjc5NzcwNTc5M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkOTlhNjE2Y2U5YTI5NjNkMGUwNjc3Y2E4MzkxZDI3MjYxYjY4MDZkOTcwODMzMWM0ZGEzODhmNDEwMDRhY2EifQ"
         }
       ]
     },
@@ -55,12 +55,12 @@
       "statement": "Les packages ne se passent pas la configuration en paramètre : ils lisent des variables globales du package config, remplies pendant config.Init() par processOpts.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L157-L200",
-          "version": "repo-lines-v1:sha256:1460ed807de4480429135804c6de6ddcf78105086de0dab2f3cf086bb74bd73b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDk0ZjA0ZTM1NzExNDQ4MjUxYTJiZjZhMWZhZWQ3MzU3NWNiODY5YmQ3NmQ2MmE2YmI1NDMzM2YyOTgwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYThmZDI5NzBlMWYwYTAyNmUwODAxMDBmODQ3ZGVkNjk3ZDRmYzRiNDk2NDIyNmYxODJmMjBlNTNkYmY5OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjYjNiOGRiNjZmOWY2YTk4ZTkwNzU1Njg5M2Q4YmFkYjZkYmRlMTU2ZmU1MjI5MmZkMDA2YzBkOTY5M2UzZjYifQ"
+          "resource": "repo://internal/config/config.go#L174-L216",
+          "version": "repo-lines-v1:sha256:dc0cb7dd22d5ea7a0312c104e63e398bdddd89ee8afab82053231ea564a00e20:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDk0ZjA0ZTM1NzExNDQ4MjUxYTJiZjZhMWZhZWQ3MzU3NWNiODY5YmQ3NmQ2MmE2YmI1NDMzM2YyOTgwNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4MTU1NjkyMzJkMTgyYWM0MWU0YTY0MWJhOTUwODIxNTEyYjM5NjJiNDE4Y2JiYjE1YTE0ODk1YmEzZDEwMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MTk5ZTU0N2E2MDcwZjE4N2E1NDI1NWRiOTUyNDFhYWQ4ODI3MWZhMGRjODMwZjRlMGE5YzIzMjY1YmRkOTAifQ"
         },
         {
           "resource": "repo://internal/config/config.go#L83-L89",
-          "version": "repo-lines-v1:sha256:41459e89df65c4c7aea915739f7037845d44f5faa2683298a392f5a4c5f28f5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlMmJkZGQ5MjFjNzI4M2NiNzE0Mjg0YjYwZGFhMmMzYjRkNjZlYjNjNjI1MzJhZWRjOTk4ZGVhZGZmMjU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTEzZGJiNzNkNzVkNGEyNzVhMWJkMDNjNzE4OTg5ZjJhYzhmOGI0ODVlNTMyNzNlNWI2MGM4MjY3NTM0ZmQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIyODE0NWEzNDg3ZTA1MDBhZDVhOWIzYWM5YTY2Mjc0N2YyMTc2YzIyMmVkMmE3ZjJkY2U0NGZlNzljZGVmNCJ9"
+          "version": "repo-lines-v1:sha256:2148de5836abe4f9f7a673eb88f5b1390d83352119273f631172b86dae5caec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlMmJkZGQ5MjFjNzI4M2NiNzE0Mjg0YjYwZGFhMmMzYjRkNjZlYjNjNjI1MzJhZWRjOTk4ZGVhZGZmMjU4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkMTRhYjBhYTUxZjEzMGYxZTc2ZTIwYmEyMGU0ZDczN2RiMDYyNmU1NjZmOGI1MGE4YjBjOTQwYTE2OTc5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTEzZGJiNzNkNzVkNGEyNzVhMWJkMDNjNzE4OTg5ZjJhYzhmOGI0ODVlNTMyNzNlNWI2MGM4MjY3NTM0ZmQ5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJjNTI4NzFmN2M5NGRiMzBiZGY1ZjE4Y2RiMmM2MTY2MWFhMDRhYzA5MWQ3NGM4NjY5MTg2YzBiMTVmY2RjOSJ9"
         }
       ]
     },
@@ -69,7 +69,7 @@
       "statement": "http et heffalump obtiennent un pointeur vers la variable globale du logger via GetLogger ; StartLogger affecte cette variable plus tard, donc les pointeurs déjà pris voient la valeur à jour.",
       "evidence": [
         {
-          "resource": "repo://internal/config/logger.go#L63-L71",
+          "resource": "repo://internal/config/logger.go#L65-L73",
           "version": "repo-lines-v1:sha256:90c56760f45a1e167175ecc630665a1eaacf66d9137bf0b2ac38302a22c6e97b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTc3ZGM5ODI5ZGYxMzdmMWEzNDU3OTYzNzg2OTZjMDkxZTMyMjI5NDZiY2ExZjcxMjk3NmNhZDA0Zjg4YWUwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIyZmFhNTM1YmQyZWEzZDUyZTc0MWVkNDU0NDM1YjdmZTQ5ZTgzNTg2ZTk0M2Q5OGQ4MmJiZmIyNGQxZjVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYzNjIwODI1YjdmOTMwNDk2NDE5MDAzMGExOWM1MGVjYWFhMjcwNTY0MjRhMGQ1MDllNWU0ZDY1OGRlNjhkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -89,7 +89,7 @@
       "statement": "Sous Windows ou avec nocolor, la bannière est une simple ligne 'HellPot <version>' ; sinon c'est une bannière ANSI décompressée depuis une chaîne embarquée dont les couleurs sont tirées avec crypto/rand.",
       "evidence": [
         {
-          "resource": "repo://internal/extra/banner.go#L67-L99",
+          "resource": "repo://internal/extra/banner.go#L66-L98",
           "version": "repo-lines-v1:sha256:68ac9c7a271d7a77b790eaf67176935f936be7e1f23a3da99865f5349719d676:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDc0YzhlNjc3OGMwM2NmYjQ5N2JiZTJmZDE0OWE4ODQxZGY3MjVjZGVhM2E5YzExZjA4YjJkZTZhOGVkMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOGU2OGEzNTZmNjQyMmZhZjQ5NGE4NzdlYWI2NmUyNDZlZTZhNjg3OTNiZTM2OTY2NzhhNzk4MjI3MTNmMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5Mjc2OGZiMTEyODJhMjU2ZjFmNjY2MGUzYWM0MTE5M2UzMDZiYmNjNzQ0NjcxZjljZGQyMmZkODFlM2RlOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
@@ -99,18 +99,18 @@
       "statement": "Le tirage aléatoire de la bannière (rc) calcule l'indice en uint32 (ru() % uint32(len(s))), ce qui évite un indice négatif et la panique au démarrage sur les builds 32 bits (386).",
       "evidence": [
         {
-          "resource": "repo://internal/extra/banner.go#L19-L21",
+          "resource": "repo://internal/extra/banner.go#L18-L20",
           "version": "repo-lines-v1:sha256:0a17748b4f76e7ba59594ff510bdac97c7ee05b3f01fad8b8259b5935c0f9bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2ZDYyYjUzM2U4MDM1MWNmNmY3YjI5MjI1ODU4MzkwMDA2YzliNDllZDA1YjI0MTk5YmE2MzdhYTk4Y2EwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGIxZjA3ZGU1YzA4ZDRlYjkzY2M2MTc4ZjE0ODliY2FmYzgyMDFmNzMzZDFjYTAyNTdjNjcxNmQwYWQxMmQ5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE1MTg4NTkwZmNmNjNmYWYxNDM2OTcxMDI4YmQwMmI2NjkzNzRjZjhlZDQzOGQyZDNhYThkNTY4NGUwMGM2YyJ9"
         },
         {
-          "resource": "repo://internal/extra/banner.go#L67-L73",
+          "resource": "repo://internal/extra/banner.go#L66-L72",
           "version": "repo-lines-v1:sha256:13e83e72febbba0694c00f2ed4b76c69b71f08434f9997dbbfb2f85f4e952d45:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFkNzRjOGU2Nzc4YzAzY2ZiNDk3YmJlMmZkMTQ5YTg4NDFkZjcyNWNkZWEzYTljMTFmMDhiMmRlNmE4ZWQwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyNzY4ZmIxMTI4MmEyNTZmMWY2NjYwZTNhYzQxMTkzZTMwNmJiY2M3NDQ2NzFmOWNkZDIyZmQ4MWUzZGU5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVlNDlkMDA5NTE0NjM3ZTgwNDM0ZDJkMjFmZjU2ZDAwNDc2NGE3NzViZGFkM2FlNmNkYWQxZjJhMzIwYTBkOSJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:47:03.026Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

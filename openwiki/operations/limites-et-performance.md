@@ -18,8 +18,8 @@ sources:
     resource: repo://internal/http/router.go
 generated: { by: "claude-code", at: "2026-10-04T19:20:53.104Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # Limites de connexions et performance

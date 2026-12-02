@@ -14,14 +14,12 @@ sources:
     resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
-  - id: openwiki-source-f715782272efaf73ca0c929d
-    resource: repo://internal/config/globals.go
   - id: openwiki-source-cd862ac729c594a324d155a6
     resource: repo://internal/config/help.go
-generated: { by: "claude-code", at: "2026-10-27T17:47:03.026Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # Chargement de la configuration, options et variables d'environnement
@@ -70,10 +68,10 @@ Un test (`TestMaxConnsPerIPFromEnv`, [config_test.go](../../internal/config/conf
 
 ## Correspondance clé vers variable globale
 
-`processOpts` copie chaque clé dans une variable : `http.bind_addr` (`HTTPBind`), `http.bind_port` (`HTTPPort`), `http.real_ip_header` (`HeaderName`), `logger.directory` (`logDir`), `logger.console_time_format` (`ConsoleTimeFormat`), `deception.server_name` (`FakeServerName`), `http.router.paths` (`Paths`), `http.uagent_string_blacklist` (`UseragentBlacklistMatchers`), `http.use_unix_socket`, `logger.debug`, `logger.trace`, `logger.nocolor`, `logger.docker_logging`, `http.router.makerobots`, `http.router.catchall`, `performance.restrict_concurrency`, `performance.max_workers`. Cas particuliers traités après :
+`processOpts` copie chaque clé dans une variable : `http.bind_addr` (`HTTPBind`), `http.bind_port` (`HTTPPort`), `http.real_ip_header` (`HeaderName`), `logger.console_time_format` (`ConsoleTimeFormat`), `deception.server_name` (`FakeServerName`), `http.router.paths` (`Paths`), `http.uagent_string_blacklist` (`UseragentBlacklistMatchers`), `http.use_unix_socket`, `logger.debug`, `logger.trace`, `logger.nocolor`, `logger.docker_logging`, `http.router.makerobots`, `http.router.catchall`, `performance.restrict_concurrency`, `performance.max_workers`. Cas particuliers traités après :
 
 - `max_conns_per_ip` : voir ci-dessus.
-- Socket Unix : `unix_socket_path` et `unix_socket_permissions` ne sont lus que si `use_unix_socket` est vrai. Les permissions sont interprétées en **octal** ; une valeur invalide est ignorée sans message et laisse la permission à 0, ce qui rendrait le socket inutilisable.
+- Socket Unix : `unix_socket_path` et `unix_socket_permissions` ne sont lus que si `use_unix_socket` est vrai. Les permissions sont interprétées en **octal** ; une valeur invalide (par exemple `0o666`) est une erreur fatale : HellPot affiche le message et quitte avec le code 1. `logger.directory` n'est lu que par `prepLogDir`, au démarrage du logger.
 
 ## Valeurs par défaut
 
@@ -88,5 +86,5 @@ Sans `-c` : debug actif, trace inactif, `use_date_filename` actif, `docker_loggi
 `argParse` parcourt tous les arguments : `--debug` ou `-v`, `--trace` ou `-vv`, `--nocolor`, `--banner`, `--genconfig` activent un booléen ; `-c` ou `--config` charge un fichier ; `-h` ou `--help` affiche l'aide (texte fixe dans `help.go`, avec la version réelle) puis quitte avec le code 0, même si la sortie n'est pas un terminal.
 
 - `--genconfig` écrit `./config.toml` (droits `0600`), puis le processus quitte avec le code 0.
-- Les variables d'environnement `HELLPOT_HTTP_ROUTER_PATHS` et `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST` sont lues comme des listes séparées par des virgules.
+- Les variables d'environnement `HELLPOT_HTTP_ROUTER_PATHS` et `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST` sont lues comme des listes séparées par des virgules. Les éléments sont débarrassés de leurs espaces et les éléments vides sont supprimés (`curl,` donne `["curl"]`), pour ces deux listes quelle que soit leur source : un élément vide dans la liste noire de User-Agent correspondrait à toutes les requêtes.
 - `-v` et `-vv` (ou les clés `debug` et `trace`) règlent le niveau global de zerolog sur debug ou trace, et ne le baissent jamais. Sans eux, le niveau global n'est pas modifié : c'est pourquoi les lignes debug et trace apparaissent même avec `debug = false`. Voir [Journalisation](../operations/journalisation.md).

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4a2bce4d4cf488d1fe178976496341e61a7eda42f3c0159394158e8abaf7bf8c",
+  "pageVersion": "sha256:d4099d0d85e68bbfdb385fe67aaf8ae367777f7cafaa146ba071def0794e973b",
   "claims": [
     {
       "id": "claim_843ed922f38340149e99324726fe458c",
       "statement": "Le workflow Vibe Check s'exécute sur tout push et sur les pull requests vers main, utilise la dernière version stable de Go (go-version: stable) et enchaîne go vet, gosec, go test -race, go build puis govulncheck.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/go.yml#L13-L16",
-          "version": "repo-lines-v1:sha256:ca3322aa9fd6e859f5d5775a12fd3a60cc7eab60f0d5673f402bf442dd5f1cac:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYwZjZlOTQ1YTZlMGZkYWEyNWViZWRmMTJiYWFlOTQwZjhhMjhlYWE0MTkwMDI2Y2MzMmYxMzA2YTdkYWZmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE3MGE5ODMyODk2OGU1Yzc0MzEwYjY3OWUzMDYxNzVmMDEzZGNjMWVjOTMwMzNmM2JhMGQ4YzFjYjg5YjAyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZkZjI4MmI0ZmNiYjAyODExMzI5MTA5MzMxZDc5YTNiMThkMTRkMzgyMTgwYzk0NjVmOGY5OTdhZGEzNjJiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA2ZDg3MDIwMDExMTYxZDE5ZTk1MjE0NTc4NTI0ZWZiZDQ5MGVhNjZlYWEwYWM4Y2MzM2EzYTlkMDc0ZTA3YSJ9"
+          "resource": "repo://.github/workflows/go.yml#L1-L32",
+          "version": "repo-lines-v1:sha256:f5f03ed8749cb5cb2b4fd582560570ca3de6994bfb7c56e3167ce597a0ab894c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NDg0NmIyYmEyYmYwMzBhODc2MTRhMDQ1ZmMzYzE2ZWU4YWQzNTNiZGE0MjdkNzFkMzhjMzg5YjBjY2YxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NzEwZGM4ZWQyMDQ5ZjEzYmZiZWM1ODUxYTM5OGUwOTU5YmJiZjdhZThlZjBjZDBmNGFiYTZiYzg1NzQyN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/go.yml#L3-L32",
-          "version": "repo-lines-v1:sha256:7b73cd1e6680ef36bbf1866b78855aa1a6f66f6276a1366c9279f7b01b58a480:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NzEwZGM4ZWQyMDQ5ZjEzYmZiZWM1ODUxYTM5OGUwOTU5YmJiZjdhZThlZjBjZDBmNGFiYTZiYzg1NzQyN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMzg5YjkwOTMyZTQyNWE3ODFlNDAwMWVkZGQyZTUwODIxZjYyN2YyMDAzNGU2NjAyMzdiZDJmNzI2YjljYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/go.yml#L12-L17",
+          "version": "repo-lines-v1:sha256:4ab1f9e2eaee23b10d5eb26eedff7836a422787f1476068551a3e8772375b682:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYzMGZkYzQ4MGQ1ZjE5ZTAzZTgzNjA1NTg4OGZlMDJlYWRkMjFiMjMzODg2YTlmYTJmMGU3ZjdiNzZlMzRmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMwYmMwMjQwODk0NDM0MTAwOGFkY2IwNjFkNTRhNDZjZmIxMGI1MDIzM2NjM2Y2OGI4MDE0MDcwNDk2NTBjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE3NTMxZTA5ZDJhNmIyODk5ZTM4MDk5NzZiYzBkYzkyOTJjYTRhZDBkNmQ4MTliZjQxZWNiZmM2ZTM4NTA0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGNjZDY1ZDM4NDgxYmIzZjBkNjc1ZDM0ZDlhMmIzY2JmOWI0NTQwZjY0MTUyZTk2ZmRmODkyMDgwZmJkNzFiZSJ9"
         }
       ]
     },
@@ -21,12 +21,12 @@
       "statement": "gosec et govulncheck sont installés avec @latest à chaque exécution et ne sont donc pas épinglés.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/go.yml#L22-L22",
-          "version": "repo-lines-v1:sha256:7f1451dc1cd182c66cc88dceab70e1ac2333b9c8663b2616c43c48b639058443:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YxNDUxZGMxY2QxODJjNjZjYzg4ZGNlYWI3MGUxYWMyMzMzYjljODY2M2IyNjE2YzQzYzQ4YjYzOTA1ODQ0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YxNDUxZGMxY2QxODJjNjZjYzg4ZGNlYWI3MGUxYWMyMzMzYjljODY2M2IyNjE2YzQzYzQ4YjYzOTA1ODQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGMzMmI0ODcwYTA0Yjg1NDdjZDgyYThiYTY0MTkzM2MzNjQ0OTFiZWM3NjQ0NWNiYmI0MDg2ZGQ0MTE4ODViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhiN2Q3ZTRkMGRhZjBkMjkwNjE0ZjU0NGM2NTU1YjRmZjZkZGFkZDJhMjk4YTJhZmIwZjhhMzVkODlmY2NjZSJ9"
+          "resource": "repo://.github/workflows/go.yml#L21-L23",
+          "version": "repo-lines-v1:sha256:d9cf2ac565049bf2b185da01c58601a13f49a4696f5f593b725c9c3cbe71caca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkyMmQ3OGI0ODk2NTkyZmY3ZGUyMTQ4NjBjODFjMGJlN2U5YjgxNTEwOTg5NTI4NDA5Zjc2ZGM5NGU2ZDViOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM0MmIzYmJiMWNiZmFiNjUyNzZmYmNkNDVjZjZhZmU5YjZhYTZhODQ5ZTY3MTA1NDM0NGY4OWE5Yjc1Yjk4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjZDY1ZDM4NDgxYmIzZjBkNjc1ZDM0ZDlhMmIzY2JmOWI0NTQwZjY0MTUyZTk2ZmRmODkyMDgwZmJkNzFiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWEwODIxODg3MmZhYzEyYjJmYmVlOTRjNDViMTQyMWZlMjE4YzJjYzdjNjhlZmM0ZDNlNWNkZjViNWU0N2YwNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/go.yml#L31-L31",
-          "version": "repo-lines-v1:sha256:e5535e687ab714d37e03a381ff9d639d9af2db13aadfef8b281f2d1340dce04e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1MzVlNjg3YWI3MTRkMzdlMDNhMzgxZmY5ZDYzOWQ5YWYyZGIxM2FhZGZlZjhiMjgxZjJkMTM0MGRjZTA0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1MzVlNjg3YWI3MTRkMzdlMDNhMzgxZmY5ZDYzOWQ5YWYyZGIxM2FhZGZlZjhiMjgxZjJkMTM0MGRjZTA0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA5OGY0MWM0MzliN2VkODU5Yjg1MjE4M2VhZWRlNjdhMjI5MWJjZDM4ZGZiM2JiZWZmZDk4YzM4NjI2MTk5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg3MTBkYzhlZDIwNDlmMTNiZmJlYzU4NTFhMzk4ZTA5NTliYmJmN2FlOGVmMGNkMGY0YWJhNmJjODU3NDI3ZCJ9"
+          "resource": "repo://.github/workflows/go.yml#L29-L31",
+          "version": "repo-lines-v1:sha256:f94867f37d668594cb7fc568da1d4c17eb8eb7812a256f3da010231f56654f98:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNlOGI4MmUzODA1YTNhMTgwMDNmMmZlNDVkNGY1ZGJiNDdhZmRlOGMyZGRmNTU5Y2VkMmI0ZmRjNGY0MDYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU1MzVlNjg3YWI3MTRkMzdlMDNhMzgxZmY5ZDYzOWQ5YWYyZGIxM2FhZGZlZjhiMjgxZjJkMTM0MGRjZTA0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTkyNWE5YTNkOGU1NjExNDMyMDhjMzIxYTZkY2U0N2E1NDAwOWU1M2FjY2Y0OTMxNjYzMzk4YjY4YWU3ODQ1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg3MTBkYzhlZDIwNDlmMTNiZmJlYzU4NTFhMzk4ZTA5NTliYmJmN2FlOGVmMGNkMGY0YWJhNmJjODU3NDI3ZCJ9"
         }
       ]
     },
@@ -35,8 +35,8 @@
       "statement": "Le workflow Docker se déclenche sur push vers main, tag v*, pull request vers main, manuellement et chaque lundi à 06:00 UTC.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/docker.yml#L3-L11",
-          "version": "repo-lines-v1:sha256:350e3b98cdf2930c57ecd44594278667efcb381a63050d391aaf3d692433d0d8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E5NzE1NWQ3MjA2MWUxNGI5OGVlMjBmN2U1ZDk5ZDFlZDc3Mjc4ZGQ3YThmNjVjZjRiMTdmNmVkNjdkY2ZlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNkOGMyYjRjY2I0ZjFiNTIyYmViOGMyM2ZhMjRjMjhkYmQwNjFjYjhiMGYxZDIwYTg5YmNlNTM0M2E4YTlmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+          "resource": "repo://.github/workflows/docker.yml#L2-L12",
+          "version": "repo-lines-v1:sha256:7df16b0d61f4556ef6fecf8535255921188eb9731085587d2efb555dd752be3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjM2EyZWUyMzZiYTc3NTVjNjBmN2NjYjRmZjZhYzliOGMyYTVjNTY2ZWUxMWE4NjA5NzZiNmI1MjQwNWI1NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhN2RhM2EyZmQ1NTBkYWRlNTdkZTdlNTI2NWYxZWZjYWJhZWVmMmI5ZTMwYWMxMWI0NWY3ZjY0Zjc5NWEyYTgifQ"
         }
       ]
     },
@@ -45,8 +45,8 @@
       "statement": "Dependabot propose des mises à jour groupées : modules Go et GitHub Actions chaque jour, images de base Docker chaque semaine.",
       "evidence": [
         {
-          "resource": "repo://.github/dependabot.yml#L8-L29",
-          "version": "repo-lines-v1:sha256:e902dc5fcb705325bcccef913b0e116107fd190418e5b2f71ff136c8c47dc1b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ODkyZDdiMDAwYzdkNzliM2UwNzY0NDFkN2IyZDBjNTIwZTA4YjE2M2IyOGZhMGNlNDIwN2MxYTgwZWUwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMWI2OWViNDM2Nzg4NDg1YmViZDYyMTBmMmE2ZWU2YmNiYTk3OGVlZmExMTBjZGJjYTZmZmE4NjZkZWFkMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MzlmMDdmYTQyMzM5NTczYTFmNDU2ZTkzYzczMDljNjU3NTAzZWIzM2JhZGY3MjBjZjhjNDg0Y2FjYWY3MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/dependabot.yml#L1-L29",
+          "version": "repo-lines-v1:sha256:573490731bafc1651a47caa08c54c8b58237a8ab805878333a6d3f604603ff65:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZjU0OThlYzVhMTY1NGQ4M2I5ZTc2YzJkMjU0M2NjZGFlMmI3ODMxMDdjZWI2MjRjODQ0YzM1Y2EwZTk4YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMWI2OWViNDM2Nzg4NDg1YmViZDYyMTBmMmE2ZWU2YmNiYTk3OGVlZmExMTBjZGJjYTZmZmE4NjZkZWFkMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -55,8 +55,8 @@
       "statement": "Le programme retire le premier caractère de la version fournie par le linker, donc un tag doit commencer par un caractère de préfixe tel que v ; le Makefile build prend le dernier tag git trié par version.",
       "evidence": [
         {
-          "resource": "repo://Makefile#L10-L11",
-          "version": "repo-lines-v1:sha256:9d2f7c2c3dbb1c14923e9df1bfd4e7188671c2447b4a093f40b8371abf4eaa32:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0ZmZmNWYxM2RhNGU1YjM4NWIxM2VlMDRhMmI3ZjkwZDE4YmU2NDMzNDdlYWE5Y2I5NzRiNzI2ZTBjMTdkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2OGE1MDI5Y2E2MDRmMzI0OTljYTBlNjcwZjM1ZmFkNTRjNmVmNDYwYzExMzYzMTA0YzZiYWY1MTI2MWI0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTUwZGIyNWU0MzMzZmZiOWExZGIwMjljZjVhZjFjMDE5MGI2MjY3ODNjMjk0MjNmMjRlOTE1ZWI3MGNlYjBmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://Makefile#L9-L11",
+          "version": "repo-lines-v1:sha256:666c38fbb90d9ded531b81cf0acd682c283ff6e429af37d9d43d0796c8073b33:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgwODNmYTk0MDMzYmM3NjdlOGQxNDA0OWI0YWVmYjJkOTMwYmFkMTg5N2ZhN2I4MDAzNTI0NmY2MDRlY2Y3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk2OGE1MDI5Y2E2MDRmMzI0OTljYTBlNjcwZjM1ZmFkNTRjNmVmNDYwYzExMzYzMTA0YzZiYWY1MTI2MWI0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzU5YTU3ZmFmM2I5YmEwMzU4MmFhZjFhMDRlYjFlMTY3ZDVmNDVlMmYyNDBiYzljZjI5MTgyNTJiZjY2OTdhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
           "resource": "repo://cmd/HellPot/HellPot.go#L20-L23",
@@ -69,8 +69,8 @@
       "statement": "L'IP cliente est lue dans l'en-tête configuré par real_ip_header sans vérification de son origine, donc un client peut falsifier le REMOTE_ADDR journalisé si HellPot est exposé directement.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L22-L26",
-          "version": "repo-lines-v1:sha256:2095e23585bba2b1e504118814d357d56c562b7b9a38d9290794397edfbcfecc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ3NTdjYTAyYWRlNmFlYjBkNTE3M2VmNGFjZTRiZDY3ZmJmNDU5NDMyZmYzYzIxMGFiYzMyMDRmODExMzk4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgwMjc1MTQ0MThlMGUwMGI3Yjc2NTVjNTAzMGE5OTMxZjRiMmFjMTI5MmRiOGI2ZGRlNDdjZjJjNWI0NGM1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQzZDRhYmVhMDE3NDM4ZWYyOGRkOTUyNGQ1ZjUwMTRiNzc5MDY5N2ZhMmExYjdiMzU5OWUyNDExNGYyYWZlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgyMWE4YWY2MzE4NTg5NWQxNWNiZjUxYzJkMzUzMWNiNmEwNzJjMmY1YWUxMjQ1MTAxNzVjYjVjNmFkMTQyMSJ9"
+          "resource": "repo://internal/http/router.go#L21-L27",
+          "version": "repo-lines-v1:sha256:157cc556b3b4fc9a7e71a96f742ac5a053a42e253341e056f45c884f1f68f144:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmOTAyYWM2NjQyNTAwMmFjYmNmZDAzYWYyMzFmYWU1YjllZmJmZTFmNjA0OTYwMjkxNjdhODdlOTQyNmYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmU3YjM3MTY5YWUzNzBiMmIzNDUyZjNjOTJjNWI4NGZhNThkOTg0OTA3NTQwNGJkYjc4NWVlN2M3NDMyYjgwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlmYjkzY2U2MzVmMTkyYjM4NjY0MTlmYjZjODY4MzVmN2I4ZmYzODRkMThkZjYzMjc4YWZhOTUyMmIwOWNhZSJ9"
         }
       ]
     },
@@ -79,8 +79,8 @@
       "statement": "Le workflow Build and Release se déclenche uniquement à la création d'une release (plus de déclenchement manuel), compile sans CGO des binaires linux, windows, darwin et freebsd en 386, amd64 et arm64 (sauf darwin/386 et windows/arm64) avec somme SHA-256, et injecte le nom du tag dans main.version.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-command.yml#L3-L40",
-          "version": "repo-lines-v1:sha256:ffa7a01a3e1cf04b53b180a940edc5ef7635fb1228348cef0347e91535f90bfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYTllMzM5ODNiNmE5MGI1Y2Q2OTdiZGIxODlkNGIxYjU4ODFjNWIxMzUyYzZjZjNiOWE5OGE2MDVhZjA4OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MjZlZTRjNjljYWY5OTNlMzFjMjhmOTEyOGRiMjAwMjI4ZTY2MzdiMjU4NzlkMWNmMTBiN2M3MTIwZGUzNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/release-command.yml#L1-L40",
+          "version": "repo-lines-v1:sha256:70596bb4ce88e54e37dd9cb3d013c8c606b1de108f4325c3e23fdbf3d6f2bbfe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4N2I4MjcyZDFhYmZkODNjZjNjNWIzNWJiYzlmYjg2MGE2MjBlZjY0MjQxNDhlMGIwZWUxZWEzZWEwM2I0YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYTllMzM5ODNiNmE5MGI1Y2Q2OTdiZGIxODlkNGIxYjU4ODFjNWIxMzUyYzZjZjNiOWE5OGE2MDVhZjA4OTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -89,8 +89,8 @@
       "statement": "L'action go-release-action est épinglée au commit 481a2c1a0f1be199722e3e9b74d7199acafc30a8 (v1.53) ; le paramètre goversion est commenté, donc l'action choisit sa version de Go par défaut.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/release-command.yml#L24-L29",
-          "version": "repo-lines-v1:sha256:9bd93d87f13ccac89c5c7dd98901ce98a17adc4a39a8f2307d13b731c5f324ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZjNzU0NmVkZTZiMDZkY2E5ZDM4ZTM3OGQzYzgwZDQ0NmU5ZjI5NWYyNmNkYjY3MTQ2OGQ5YmRkMzQyMzY3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1NjczMDc5MDUwMzExOWE0YmYxMDNjNGUzNWIwYzYwYjNiMWViNGMxMmQ2MWViMGRiNDgxZmVmODFmMmQ2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQyZmJiZWU0OTFjOWQ1MjE5ZDk5M2M1NWQ1MzFiYmUyN2RhMzY0NmNhZDUxYzlmYThlODBiMTVmMDNiZDZhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmQ5YWMyNzRlNjI5ZGRjMGMwOTYzN2Q0OTFjNzgwYzFlM2ZmNDRiYTRlOGRkZjg3MmNiNzlkMTgzNGVjNjdjYiJ9"
+          "resource": "repo://.github/workflows/release-command.yml#L22-L30",
+          "version": "repo-lines-v1:sha256:7a7588f6962bf18b71f0fee56c783e48ae5a3b6828a2eabef8dd718f78d12a71:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg5OTkxMTAzZjZiYTg4OGUzZGU3NjUxYzVhMzA1Yzc3ZTU1NDc2NzczYWJhODM5NTkxZWNjNWJkMGYyYWIxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM4NTJlNGYxY2ViZDNkODg5MzUzOGE4YjE3NjM1ZjViZjk4YzcxNGFkMWFkNGNjYzViYjA2ZTNlZDYwODRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ0ZTEyNzk4ZDUzOGVjZDJjMDI0YTY0M2JjOTY5NjViZGJmYzJkNDEwYTcyMGUzNzBmMmM5OTIzNzI4MDMxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdjZmE5ZjU0YTU2MTBkZTcwZmE4NmJjMTE0Y2NiMzEyY2Y5NTVkNTM5NjRiNTU3MDZhZjFmOTEzYWFiY2M4YiJ9"
         }
       ]
     },
@@ -99,14 +99,14 @@
       "statement": "La ligne de tirage aléatoire de la bannière porte un commentaire #nosec G115 expliquant que la liste de mots est courte et fixe.",
       "evidence": [
         {
-          "resource": "repo://internal/extra/banner.go#L19-L21",
-          "version": "repo-lines-v1:sha256:0a17748b4f76e7ba59594ff510bdac97c7ee05b3f01fad8b8259b5935c0f9bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2ZDYyYjUzM2U4MDM1MWNmNmY3YjI5MjI1ODU4MzkwMDA2YzliNDllZDA1YjI0MTk5YmE2MzdhYTk4Y2EwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGIxZjA3ZGU1YzA4ZDRlYjkzY2M2MTc4ZjE0ODliY2FmYzgyMDFmNzMzZDFjYTAyNTdjNjcxNmQwYWQxMmQ5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE1MTg4NTkwZmNmNjNmYWYxNDM2OTcxMDI4YmQwMmI2NjkzNzRjZjhlZDQzOGQyZDNhYThkNTY4NGUwMGM2YyJ9"
+          "resource": "repo://internal/extra/banner.go#L18-L22",
+          "version": "repo-lines-v1:sha256:5d10a9f30edd0666f9b32ec95499e8c738228a6bd9a8b838b194b602a395c37d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2ZDYyYjUzM2U4MDM1MWNmNmY3YjI5MjI1ODU4MzkwMDA2YzliNDllZDA1YjI0MTk5YmE2MzdhYTk4Y2EwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkMGMxYmFlMGNhNGQ3NWZmMDhkMzRkZTNhNGNlMjlmOTU5ZmIxMTJmN2JiMTc5ZGExM2UxODlkOWNlZDFiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGIxZjA3ZGU1YzA4ZDRlYjkzY2M2MTc4ZjE0ODliY2FmYzgyMDFmNzMzZDFjYTAyNTdjNjcxNmQwYWQxMmQ5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmEwMmMyNjg2MTdmMDI0ODI1Y2E1NTIyZWUxMDIzYmJmNGY2YjJjNzY3Y2UxZTMzZGU3NTQ3OGM0MjBlMjEyNCJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:47:03.026Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T04:26:17.856Z"
   }
 }

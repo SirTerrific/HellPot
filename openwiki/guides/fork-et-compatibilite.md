@@ -8,8 +8,6 @@ sources:
     resource: repo://CHANGELOG.md
   - id: openwiki-source-bb1ebe868e35e9e500714501
     resource: repo://Dockerfile
-  - id: openwiki-source-7bd911fdd3026b7b031a01e3
-    resource: repo://go.mod
   - id: openwiki-source-6225717d77c0df8b3a43d4df
     resource: repo://heffalump/heffalump.go
   - id: openwiki-source-871a8611f939f64b133e20a8
@@ -18,10 +16,10 @@ sources:
     resource: repo://internal/config/globals.go
   - id: openwiki-source-fd1f4e266c537f5376b692a9
     resource: repo://internal/http/router_unix.go
-generated: { by: "claude-code", at: "2026-10-27T17:47:03.026Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # Fork et garanties de compatibilité
@@ -35,13 +33,14 @@ Le fork vise un remplacement direct. Ces éléments doivent rester identiques, e
 - **Clés de configuration et valeurs par défaut** : `defOpts` dans [defaults.go](../../internal/config/defaults.go). Une nouvelle clé doit avoir une valeur par défaut qui reproduit l'ancien comportement. Exemple : `performance.max_conns_per_ip` vaut 10, la valeur qui était codée en dur. Voir [Chargement de la configuration](../configuration/chargement-et-reference.md).
 - **Structure des logs** : clés JSON, niveaux, messages et ordre des champs. Catalogue dans [Journalisation](../operations/journalisation.md).
 - **Comportement HTTP** : routes, `robots.txt`, liste noire, en-tête `Server` (à l'exception du mode socket Unix, corrigé : voir ci-dessous). Voir [Serveur HTTP](../architecture/serveur-http-et-routage.md).
-- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. Voir [Image Docker](../operations/docker-et-publication.md).
+- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. L'utilisateur de l'image est maintenant non-root (`65532`) : un dossier de l'hôte monté sur `/logs` doit lui appartenir, sinon HellPot journalise sur la console seule. Voir [Image Docker](../operations/docker-et-publication.md).
 
 ## Ce qui a changé par rapport à l'upstream
 
 - Dépendances Go mises à jour (fasthttp, zerolog, koanf, `x/sys`, `x/term`) ; la directive `go` passe à 1.26.0, exigée par ces dépendances.
 - Module renommé en `github.com/SirTerrific/HellPot` : le chemin d'installation `go install` change, le binaire non.
 - Dockerfile : image de build Go 1.27, image d'exécution `distroless/static-debian13`, compilation croisée native pour amd64 et arm64, argument de build `VERSION`.
+- Corrections de comportement : éléments de liste vides ou avec espaces nettoyés (un `curl,` ne coupe plus tous les visiteurs), flux Markov continu (un seul en-tête HTML), permissions de socket invalides fatales. Dépendance `git.tcp.direct/kayos/common` remplacée par `internal/unpack`.
 - Publication de l'image sur `ghcr.io/sirterrific/hellpot` par GitHub Actions ; suppression des workflows qui visaient le dépôt et le Docker Hub de l'upstream.
 - Nouveau paramètre optionnel `performance.max_conns_per_ip`.
 - Corrections : le mode socket Unix utilise désormais le serveur configuré (en-tête `Server`, délais, GET seulement) au lieu d'un serveur fasthttp par défaut — seul changement de comportement volontaire, qui ne concerne que les utilisateurs de `use_unix_socket` ; `robots.txt` n'utilise plus une chaîne de format non constante ; le pool de buffers inutilisé de `heffalump` est supprimé, ainsi que le paramètre `buffsize` de `NewHeffalump` (changement de signature de l'API Go du package, sans effet sur le binaire, la configuration ni la sortie).

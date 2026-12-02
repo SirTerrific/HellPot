@@ -4,8 +4,8 @@ title: Moteur de chaînes de Markov (heffalump)
 description: Comment le package heffalump fabrique le flux de texte infini envoyé aux robots, de la décompression du texte source à l'écriture dans la réponse HTTP, et comment il s'arrête quand le client part.
 tags: [heffalump, markov, streaming, tarpit]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 sources:
   - id: openwiki-source-a97afb7f0fe6ba7d781c5467
     resource: repo://heffalump/heffalump_test.go
@@ -15,7 +15,7 @@ sources:
     resource: repo://heffalump/markov.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-10-04T02:02:24.687Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 ---
 
 # Moteur de chaînes de Markov (heffalump)
@@ -24,7 +24,7 @@ Le package `heffalump` produit le contenu du piège : un flux de texte pseudo-al
 
 ## Initialisation : table construite une fois au démarrage
 
-Au chargement du package, `init()` décompresse le texte source embarqué (`srcGz`, dans `src.go`) avec `squish.UnpackStr`, puis construit `DefaultMarkovMap` et `DefaultHeffalump`. Le processus **panique** si la décompression échoue ou si le texte obtenu est vide : il n'y a pas de mode dégradé. La table est donc entièrement en mémoire avant que le serveur n'écoute, et elle est ensuite en lecture seule.
+Au chargement du package, `init()` décompresse le texte source embarqué (`srcGz`, dans `src.go`) avec `unpack.Str` (`internal/unpack` : base64 puis gzip de la bibliothèque standard), puis construit `DefaultMarkovMap` et `DefaultHeffalump`. Le processus **panique** si la décompression échoue ou si le texte obtenu est vide : il n'y a pas de mode dégradé. La table est donc entièrement en mémoire avant que le serveur n'écoute, et elle est ensuite en lecture seule.
 
 Le texte source est *La Naissance de la tragédie* de Nietzsche (en anglais), comme l'indique le [README](../../README.md).
 
@@ -37,15 +37,15 @@ Le texte source est *La Naissance de la tragédie* de Nietzsche (en anglais), co
 ## Génération
 
 - `Get(w1, w2)` choisit un suffixe au hasard parmi ceux de la paire, avec `math/rand`. Ce n'est pas un générateur cryptographique, ce qui est assumé (commentaire `#nosec` pour gosec G404). Si la paire est inconnue, il renvoie la chaîne vide.
-- `Read(p)` implémente `io.Reader` : il enchaîne les appels à `Get`, copie chaque mot suivi d'un saut de ligne dans `p`, et s'arrête quand le mot suivant ne tiendrait plus. Il ne renvoie **jamais** d'erreur ni `io.EOF` : la source est inépuisable.
+- `Read(p)` implémente `io.Reader` : il enchaîne les appels à `Get`, copie chaque mot suivi d'un saut de ligne dans `p`, et remplit toujours `p` entièrement : le dernier mot est coupé s'il ne tient pas. Une lecture de 0 octet ferait abandonner `bufio` avec `io.ErrNoProgress` après 100 essais, et le flux repartirait de zéro (nouvel en-tête HTML) environ tous les 4 Ko. Il ne renvoie **jamais** d'erreur ni `io.EOF` : la source est inépuisable.
 
 Quand la chaîne atteint la fin du texte, `Get` renvoie des chaînes vides. D'après le code, l'état redevient alors `("", "")`, c'est-à-dire la paire de départ, et la génération reprend depuis le début du texte.
 
 ## Écriture dans la réponse : `WriteHell`
 
-`WriteHell(bw *bufio.Writer)` écrit d'abord l'en-tête `<html>\n<body>\n`, puis appelle `io.Copy(bw, h.mm)`. Comme `MarkovMap.Read` ne finit jamais, cet appel ne rend la main que lorsqu'une **écriture échoue**, c'est-à-dire en pratique quand le client s'est déconnecté. Il renvoie alors le nombre d'octets écrits et une erreur `nil` : l'erreur de copie est volontairement ignorée.
+`WriteHell(bw *bufio.Writer)` écrit d'abord l'en-tête `<html>\n<body>\n`, puis appelle `io.Copy(bw, h.mm)`. Comme `MarkovMap.Read` ne finit jamais, cet appel ne rend la main que lorsqu'une **écriture échoue**, c'est-à-dire en pratique quand le client s'est déconnecté. Il renvoie alors le nombre d'octets écrits et l'erreur de `io.Copy` (le flux est donc continu, avec un seul en-tête HTML, et la boucle du routeur s'arrête sur cette erreur).
 
-La fin du flux est détectée un cran plus loin. La boucle du routeur rappelle `WriteHell` tant qu'il ne renvoie pas d'erreur ; à l'appel suivant, l'écriture de l'en-tête échoue (le `bufio.Writer` conserve son erreur), `WriteHell` renvoie cette erreur, et la boucle s'arrête en journalisant `END_ON_ERR` puis `FINISH`. Voir [Journalisation](../operations/journalisation.md).
+La fin du flux est signalée par l'erreur renvoyée par `WriteHell` : la boucle du routeur rappelle `WriteHell` tant qu'il ne renvoie pas d'erreur, et s'arrête sur la première en journalisant `END_ON_ERR` puis `FINISH`. Si le client part avant l'écriture complète de l'en-tête, l'erreur vient de l'écriture de l'en-tête (le `bufio.Writer` conserve son erreur). Voir [Journalisation](../operations/journalisation.md).
 
 Une panique survenue pendant l'écriture est interceptée par un `recover` : elle est journalisée au niveau `error` avec le message `panic recovered!`, et ne fait pas tomber le processus.
 

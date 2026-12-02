@@ -20,10 +20,10 @@ sources:
     resource: repo://internal/http/router.go
   - id: openwiki-source-012f2c78e3b1446dfc35803f
     resource: repo://Makefile
-generated: { by: "claude-code", at: "2026-10-27T17:47:03.026Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # CI, sécurité et releases
@@ -65,5 +65,5 @@ La version affichée par `--banner` est donc le tag sans son premier caractère 
 ## Limites de confiance
 
 - **`X-Real-IP` est cru tel quel.** HellPot lit l'IP du client dans l'en-tête configuré par `real_ip_header` sans en vérifier l'origine. Exposé directement sur Internet, un client peut donc falsifier le `REMOTE_ADDR` journalisé. Le service doit être derrière un reverse proxy qui écrase cet en-tête, ou sur un réseau interne. Voir [Serveur HTTP](../architecture/serveur-http-et-routage.md).
-- L'image s'exécute en root mais n'a besoin d'aucune capability ni d'un système de fichiers inscriptible hors `/logs`.
+- L'image s'exécute avec l'utilisateur non-root `65532` (`distroless:nonroot`) et n'a besoin d'aucune capability ni d'un système de fichiers inscriptible hors `/logs`.
 - Le dépôt n'a pas de fichier `SECURITY.md` : les vulnérabilités connues des dépendances sont détectées automatiquement par `govulncheck`.

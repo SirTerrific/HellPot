@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/http/router_windows.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-10-04T19:20:53.104Z" }
+generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:47:03.026Z
+  - by: openwiki/0.9.0
+    at: 2026-12-02T04:26:17.856Z
 ---
 
 # Serveur HTTP, routage et piège
@@ -50,7 +50,7 @@ Le handler `hellPot` enchaîne :
 
 ## Paramètres du serveur fasthttp
 
-`getSrv` construit un `fasthttp.Server` avec : l'en-tête `Server` pris dans `deception.server_name`, un `ReadTimeout` de 5 s, un corps de requête limité à 1 Mio, `DisableKeepalive` (une seule requête par connexion), `GetOnly`, `CloseOnShutdown`, `MaxConnsPerIP` pris dans `performance.max_conns_per_ip`, et `Concurrency` égale à `max_workers` seulement si `restrict_concurrency` est actif (sinon `fasthttp.DefaultConcurrency`). Le détail des effets sur la charge est dans [Limites de connexions et performance](../operations/limites-et-performance.md).
+`getSrv` construit un `fasthttp.Server` avec : l'en-tête `Server` pris dans `deception.server_name`, un `ReadTimeout` de 5 s, un corps de requête limité à 1 Mio, `DisableKeepalive` (une seule requête par connexion), `GetOnly`, `MaxConnsPerIP` pris dans `performance.max_conns_per_ip`, et `Concurrency` égale à `max_workers` seulement si `restrict_concurrency` est actif (sinon `fasthttp.DefaultConcurrency`). Le détail des effets sur la charge est dans [Limites de connexions et performance](../operations/limites-et-performance.md).
 
 ## Écoute : TCP ou socket Unix
 
