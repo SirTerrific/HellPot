@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1130bc203c51f3bd1c67deee3e6decf87d9d2c53b02627373ac8204edffcc711",
+  "pageVersion": "sha256:2e91a0866c59d726140c546665a15cdfa99d5566f4c99da9a5e54b0938d09c31",
   "claims": [
     {
       "id": "claim_4a77ed6d1067482fa4a1727298d84d35",
@@ -124,11 +124,15 @@
     },
     {
       "id": "claim_a65fa045995a4fa6bfff596fcee45efb",
-      "statement": "Les options debug et trace ne font que relever le niveau global de zerolog (debug ou trace) et ne l'abaissent jamais ; sans elles le niveau global n'est pas modifié, ce qui explique que les lignes debug et trace apparaissent même avec debug = false.",
+      "statement": "À la fin de associateExportedVariables, le niveau global de zerolog est fixé à info, puis à debug avec debug ou -v et à trace avec trace ou -vv ; avec debug = false et trace = false les lignes debug et trace ne sont pas écrites.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L255-L263",
-          "version": "repo-lines-v1:sha256:39ff17ebcf8523ae980fa7a6d48ab42063eb720ba0b0a0005c77ee6b70f3f743:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU3ZGZiMWEwM2ExZmQ0NjMyYTg1NzJmYjdjYjM3Yjk5YjA2OTcyOTQyMjU3NTI5YzU4ZDAwZDMwZTY5YWJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIyZmFhNTM1YmQyZWEzZDUyZTc0MWVkNDU0NDM1YjdmZTQ5ZTgzNTg2ZTk0M2Q5OGQ4MmJiZmIyNGQxZjVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUyNDJhOWE4ZDQ1MjMyZGFlOTM1NTQzYTY0N2JhNTc0MjdlNGY5YmJlMzgwZjNlNTQ4NDE4NWRlMGFjZjc3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://internal/config/arguments.go#L13-L13",
+          "version": "repo-lines-v1:sha256:1ac6ce7024cdf85865f4d74a6d6a7373d9f9204fed6f725da129a0bd800f4513:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdlMzEzZTQwMzUyYTc5ZTNhNTAzYTI0YTZmYzA3NjBmMjk3ODlmMzBlM2Q2ODRhZjY5YmI2NmI1YzdjNDYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ4OWJmZmQ3MTEzMTdhYmE0OTQxYWJiMmI2N2ViM2RkMWM0ZjIxNjM4OWJlMTE3YTJhNjUxZTYzMzBlZGZiNCJ9"
+        },
+        {
+          "resource": "repo://internal/config/config.go#L255-L264",
+          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
         }
       ]
     },
@@ -137,7 +141,7 @@
       "statement": "Le test TestMaxConnsPerIPFromEnv fixe HELLPOT_PERFORMANCE_MAX__CONNS__PER__IP=100, appelle associateExportedVariables et vérifie que MaxConnsPerIP vaut 100 ; le déploiement Docker derrière un reverse proxy en dépend, sinon la limite retombe à 10.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config_test.go#L79-L85",
+          "resource": "repo://internal/config/config_test.go#L81-L87",
           "version": "repo-lines-v1:sha256:5e4942a51707bfc11f8f167233714d2b809c0d7a7d1ada16006023c51a0a7666:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQzZWJiZThmMmM2N2M0YTQyZTJiMzQzNzY4MmFlMmZjYzliODVkYmU1MmRmNzI3OGJlZmYyNWI3NWRkMjM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMyNjE1YzBhZTA4ZWUzNzcwMTIxNmQwMzE0ZGY0Mjg0ZmU3ODU2NTE4NWY4MTdiNDFkMTMyYmRiNzdjNzI5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTVmYWI0YmJjYTU0MmUzNWMzYmNhOWViYjMyMmU1MjE5MGY5YzgwYjQxNjNlYWE0ZjhiZWU5NWY4ZTAwOThiMSJ9"
         }
       ]
@@ -169,6 +173,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T04:26:17.856Z"
+    "at": "2026-12-03T18:30:19.123Z"
   }
 }

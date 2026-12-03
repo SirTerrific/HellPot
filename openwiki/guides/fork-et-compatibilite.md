@@ -10,16 +10,20 @@ sources:
     resource: repo://Dockerfile
   - id: openwiki-source-6225717d77c0df8b3a43d4df
     resource: repo://heffalump/heffalump.go
+  - id: openwiki-source-a8910515ddd14810ad43f5c1
+    resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
   - id: openwiki-source-f715782272efaf73ca0c929d
     resource: repo://internal/config/globals.go
+  - id: openwiki-source-3a557b8dd2f728f27245ccf2
+    resource: repo://internal/config/privdrop_linux.go
   - id: openwiki-source-fd1f4e266c537f5376b692a9
     resource: repo://internal/http/router_unix.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-03T18:26:47.539Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:26:47.539Z
 ---
 
 # Fork et garanties de compatibilité
@@ -33,7 +37,7 @@ Le fork vise un remplacement direct. Ces éléments doivent rester identiques, e
 - **Clés de configuration et valeurs par défaut** : `defOpts` dans [defaults.go](../../internal/config/defaults.go). Une nouvelle clé doit avoir une valeur par défaut qui reproduit l'ancien comportement. Exemple : `performance.max_conns_per_ip` vaut 10, la valeur qui était codée en dur. Voir [Chargement de la configuration](../configuration/chargement-et-reference.md).
 - **Structure des logs** : clés JSON, niveaux, messages et ordre des champs. Catalogue dans [Journalisation](../operations/journalisation.md).
 - **Comportement HTTP** : routes, `robots.txt`, liste noire, en-tête `Server` (à l'exception du mode socket Unix, corrigé : voir ci-dessous). Voir [Serveur HTTP](../architecture/serveur-http-et-routage.md).
-- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. L'utilisateur de l'image est maintenant non-root (`65532`) : un dossier de l'hôte monté sur `/logs` doit lui appartenir, sinon HellPot journalise sur la console seule. Voir [Image Docker](../operations/docker-et-publication.md).
+- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. HellPot tourne maintenant sous l'utilisateur non-root `65532` : l'image démarre en root, donne `/logs` et ses fichiers à `PUID`:`PGID` (`65532` par défaut), puis passe sous cet utilisateur. Un dossier de l'hôte monté sur `/logs` et appartenant à root fonctionne donc sans `chown`. Avec `cap_drop: [ALL]`, il faut ajouter `cap_add: [CHOWN, SETUID, SETGID]`. Voir [Image Docker](../operations/docker-et-publication.md).
 
 ## Ce qui a changé par rapport à l'upstream
 
@@ -50,9 +54,13 @@ Le fork vise un remplacement direct. Ces éléments doivent rester identiques, e
 
 Deux messages de niveau debug ou trace changent, parce que leur texte vient de la bibliothèque fasthttp mise à jour et non de HellPot : `END_ON_ERR` rapporte `fasthttputil: connection closed` (avant : `connection closed`) et la ligne de requête non-GET devient `fasthttp: non-get request received`. Tous les champs et messages propres à HellPot sont inchangés. Un filtre Splunk ou SCOM basé sur le texte de ces deux messages devrait être revu.
 
-## Particularités de l'upstream conservées volontairement
+## Niveaux de log
 
-Ce comportement existait déjà et n'a pas été modifié, pour ne pas changer la sortie existante : les lignes debug et trace écrites même avec `debug = false`. Il est expliqué sur la page de son sujet. Corrigés dans le fork : fichier de config illisible écrasé par les valeurs par défaut, valeurs par défaut absentes avec `-c`, listes vides par variable d'environnement, `--help` ignoré.
+Dans l'upstream, les lignes debug et trace étaient écrites même avec `debug = false` et `trace = false`, car le niveau global ne pouvait que monter. Le fork corrige ce comportement : sans `debug` ni `trace`, le niveau est info. Les installations qui avaient ces deux paramètres à `false` écrivent donc moins de lignes, y compris les messages debug de fasthttp (refus HTTP 429). Voir [Journalisation](../operations/journalisation.md).
+
+## Autres corrections de l'upstream
+
+Corrigés dans le fork : fichier de config illisible écrasé par les valeurs par défaut, valeurs par défaut absentes avec `-c`, listes vides par variable d'environnement, `--help` ignoré.
 
 ## Migrer d'une image construite localement vers GHCR
 

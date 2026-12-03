@@ -6,18 +6,24 @@ tags: [logs, zerolog, json, observabilite, compatibilite]
 sources:
   - id: openwiki-source-c34322bad84de7b6c0a25de1
     resource: repo://cmd/HellPot/HellPot.go
+  - id: openwiki-source-bb1ebe868e35e9e500714501
+    resource: repo://Dockerfile
+  - id: openwiki-source-499d45fbdac8421cc7917be2
+    resource: repo://internal/config/arguments.go
   - id: openwiki-source-a8910515ddd14810ad43f5c1
     resource: repo://internal/config/config.go
   - id: openwiki-source-091ee1219a9d0c94513b0e00
     resource: repo://internal/config/logger.go
+  - id: openwiki-source-3a557b8dd2f728f27245ccf2
+    resource: repo://internal/config/privdrop_linux.go
   - id: openwiki-source-a9ca8194716b05765ae68c77
     resource: repo://internal/http/robots.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-03T18:26:47.539Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:26:47.539Z
 ---
 
 # Journalisation et format des logs
@@ -39,6 +45,7 @@ Deux modes :
 - **Nom** : `HellPot.log`, ou avec `use_date_filename` `HellPot_<date>.log`, où la date est le format RFC822 de l'heure de **démarrage** dont les espaces deviennent `_` et les `:` deviennent `-`, par exemple `HellPot_03_Oct_26_20-56_EDT.log`. Le nom est fixé une fois : un processus de longue durée écrit toujours dans le même fichier, et chaque redémarrage en crée un nouveau.
 - **Fuseau** : celui du processus, donc la variable `TZ` en conteneur. Il apparaît dans le nom du fichier et dans le champ `time` de chaque ligne.
 - Si le fichier ne peut pas être créé (dossier en lecture seule ou appartenant à un autre utilisateur), HellPot affiche « WARNING: cannot create log file, logging to console only » et continue sans fichier : la ligne de démarrage `caller: "logger"` indique alors `(console only)` et les logs ne sont visibles que sur la console (`docker logs`).
+- **Propriétaire (Linux, image Docker)** : juste avant d'ouvrir le fichier, un processus root dont la variable `PUID` est définie donne le répertoire et les fichiers qu'il contient à `PUID`:`PGID`, puis passe sous cet utilisateur. L'image définit `PUID=65532` et `PGID=65532`, donc un dossier de l'hôte appartenant à root reçoit quand même les logs. En cas d'échec (capabilities `CHOWN`, `SETUID` ou `SETGID` retirées), HellPot affiche un avertissement `WARNING: cannot give ... to PUID` ou `WARNING: cannot switch to PUID, still running as root` et continue. Voir [Image Docker](docker-et-publication.md).
 
 ## Catalogue des messages
 
@@ -68,9 +75,9 @@ Une ligne JSON a toujours `level`, ses champs propres, `time`, puis `message`. L
 
 Les messages internes de fasthttp passent par le même logger (`Logger: log` dans la configuration du serveur) et sortent au niveau **debug**, avec le texte de la bibliothèque comme `message` : par exemple `error when serving connection ...` ou `The number of connections from <ip> exceeds MaxConnsPerIP=<n>`, ce dernier signalant un client refusé en HTTP 429. Voir [Limites de connexions et performance](limites-et-performance.md). Le texte de ces messages vient de fasthttp et peut changer d'une version à l'autre de la bibliothèque.
 
-## Niveaux : debug et trace ne filtrent rien
+## Niveaux : debug et trace
 
-Les options `debug` et `trace` ne font que **relever** le niveau global de zerolog ; sans elles, le niveau global n'est pas touché et les lignes debug et trace sont écrites quand même. C'est pourquoi une configuration avec `debug = false` et `trace = false` produit tout de même des lignes `TRC` et `DBG`. Ce comportement vient du projet d'origine et est conservé pour que le contenu des logs reste identique. Voir [Chargement de la configuration](../configuration/chargement-et-reference.md).
+Le niveau global de zerolog est fixé à la fin de `config.Init()` : **info** par défaut, **debug** avec `debug = true` (ou `-v`/`--debug`), **trace** avec `trace = true` (ou `-vv`/`--trace`), qui l'emporte. Avec `debug = false` et `trace = false`, seules les lignes info, warn, error et fatal sont écrites : ni les lignes `DBG`/`TRC` du catalogue, ni les messages de fasthttp (dont les refus HTTP 429). Dans le projet d'origine ces options ne pouvaient que relever le niveau, et les lignes debug et trace étaient écrites même à `false` ; le fork a corrigé ce comportement. Voir [Chargement de la configuration](../configuration/chargement-et-reference.md).
 
 ## Exemple
 

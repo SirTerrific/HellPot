@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/config/defaults.go
   - id: openwiki-source-cd862ac729c594a324d155a6
     resource: repo://internal/config/help.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-03T18:30:19.123Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:30:19.123Z
 ---
 
 # Chargement de la configuration, options et variables d'environnement
@@ -87,4 +87,4 @@ Sans `-c` : debug actif, trace inactif, `use_date_filename` actif, `docker_loggi
 
 - `--genconfig` écrit `./config.toml` (droits `0600`), puis le processus quitte avec le code 0.
 - Les variables d'environnement `HELLPOT_HTTP_ROUTER_PATHS` et `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST` sont lues comme des listes séparées par des virgules. Les éléments sont débarrassés de leurs espaces et les éléments vides sont supprimés (`curl,` donne `["curl"]`), pour ces deux listes quelle que soit leur source : un élément vide dans la liste noire de User-Agent correspondrait à toutes les requêtes.
-- `-v` et `-vv` (ou les clés `debug` et `trace`) règlent le niveau global de zerolog sur debug ou trace, et ne le baissent jamais. Sans eux, le niveau global n'est pas modifié : c'est pourquoi les lignes debug et trace apparaissent même avec `debug = false`. Voir [Journalisation](../operations/journalisation.md).
+- Le niveau global de zerolog est fixé à la fin de `associateExportedVariables`, appelée par `config.Init()` : info par défaut, debug avec `-v` (ou la clé `debug`), trace avec `-vv` (ou la clé `trace`), qui l'emporte. Avec `debug = false` et `trace = false`, les lignes debug et trace ne sont donc pas écrites. Voir [Journalisation](../operations/journalisation.md).

@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/http/router_unix.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-10-04T19:20:53.104Z" }
+generated: { by: "claude-code", at: "2026-12-03T18:30:19.123Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:30:19.123Z
 ---
 
 # Limites de connexions et performance
@@ -43,7 +43,7 @@ Aucun `WriteTimeout` ni `IdleTimeout` n'est défini : un client qui lit très le
 
 ## La limite par IP derrière un reverse proxy
 
-`MaxConnsPerIP` compte les connexions par **adresse TCP du pair**, pas par la valeur de l'en-tête `real_ip_header`. Derrière un reverse proxy (nginx, Nginx Proxy Manager...), tous les bots arrivent avec l'IP du proxy : la limite par défaut de 10 plafonne alors **toute l'instance** à 10 bots piégés en même temps, et les suivants reçoivent 429 au lieu d'être piégés. Chaque refus laisse une ligne de niveau debug `The number of connections from <ip> exceeds MaxConnsPerIP=<n>` : compter ces lignes dans les logs indique si la limite était atteinte. Voir [Journalisation](journalisation.md).
+`MaxConnsPerIP` compte les connexions par **adresse TCP du pair**, pas par la valeur de l'en-tête `real_ip_header`. Derrière un reverse proxy (nginx, Nginx Proxy Manager...), tous les bots arrivent avec l'IP du proxy : la limite par défaut de 10 plafonne alors **toute l'instance** à 10 bots piégés en même temps, et les suivants reçoivent 429 au lieu d'être piégés. Chaque refus laisse une ligne de niveau debug `The number of connections from <ip> exceeds MaxConnsPerIP=<n>`, écrite seulement si `debug` (ou `trace`) est activé : avec `debug = true`, compter ces lignes dans les logs indique si la limite était atteinte. Voir [Journalisation](journalisation.md).
 
 Jusqu'à ce fork la valeur était codée en dur à 10. Elle est maintenant configurable (`performance.max_conns_per_ip`, variable `HELLPOT_PERFORMANCE_MAX__CONNS__PER__IP`), avec la même valeur par défaut, y compris avec `-c` quand la clé est absente. Une valeur de quelques dizaines à centaines convient derrière un proxy ; `0` supprime toute limite. En mode socket Unix la limite par IP ne s'applique pas : fasthttp ne compte que les connexions qui ont une adresse TCP, et un socket Unix n'en a pas. Les autres réglages (délais, taille de requête, GET seulement) s'y appliquent, voir [Serveur HTTP](../architecture/serveur-http-et-routage.md).
 

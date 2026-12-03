@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fdddf0922c64977cb4ffbf88fc4f7974fd82d27980dd2bddfae065c5a2d841cb",
+  "pageVersion": "sha256:507d02b26ebaabd519e0b0f4c70b002ee9ae9e6fff4501cf9bb0c0d315634d8f",
   "claims": [
     {
       "id": "claim_41af01437dbc424cb775d3281f0701e7",
@@ -11,8 +11,8 @@
           "version": "repo-lines-v1:sha256:564cab87456a12e3267c1c1f0d55cc045ccb47651f8630b95c35c82304522f0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNzNiZWViZjhmZjJkNzRmZGFiNjAzODhlMzlkN2MwYzhkYmFiODM1NDY1NjFlOWEzZTNhMWNjZGVlOGNkOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZjJhZDg2Y2Y1NDkwYzFmNGUxNmM2NTUyYTY0ZDVhZWNlODJhNDFiZjMxMWVmMDNmZDhjMjViNjZkNmNiYjgifQ"
         },
         {
-          "resource": "repo://internal/config/logger.go#L31-L68",
-          "version": "repo-lines-v1:sha256:177f2e8e50ad9deb289ba38bb4651a637d28e3f1279d4fc55d54839246888068:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMDczNTM3Nzc3MzNkMmFhZWRkOWYwZjI2MmQ2ZTg4NjUxMWNiZWQyNGEwZTMyOTVkODgyNGUyODliZWE5YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMWVjOGI2ZGQ3Zjk3NWU4MjhmYzIwNTgwNTI5ZGI0YjExM2ExZTVmMDQwN2JjYWE2ZGJlMWFhOTAwZjM4ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkOTlhNjE2Y2U5YTI5NjNkMGUwNjc3Y2E4MzkxZDI3MjYxYjY4MDZkOTcwODMzMWM0ZGEzODhmNDEwMDRhY2EifQ"
+          "resource": "repo://internal/config/logger.go#L32-L69",
+          "version": "repo-lines-v1:sha256:a493ef54b2e752085b6693760a6ca5572d67f37f219bf0de5e0a7b6001aa6d35:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYjhiZDlmMDBmYTA4YzYyY2RiMjVmZmE1Y2I4MGRjNzUwMWExZGQ4MTJiMDJhNmRkMGNjNjBmNDEyMGIxNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZDRjODI3ZTQ1YjliOGZhMjI4NTVkYjc0ZjkxYTA4ZDA2NDg5ZTcyYjU2YzY5MDA1ZWE3MTZkMjc5NWIyZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMjM3MjU3YTk3MTY3OGRmOGM5NDhhNjA0NmFmNDFlYTE0NTdkOTY2MmI1YmYzOTQ2ZGZiMTU3NTgwNTg0YzIifQ"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "Le répertoire des logs est logger.directory ou à défaut $HOME/.local/share/HellPot/logs, créé avec les droits 0750.",
       "evidence": [
         {
-          "resource": "repo://internal/config/logger.go#L21-L29",
-          "version": "repo-lines-v1:sha256:d302e3187b9ef44b564e0894d1f961979a7aa1d1cbd8915526c3b1176879dd6d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTE4NDBkZmQ5YzlhMDkzZmQ1OWU2NDZiNjg3ZWRhNWE2YWZmMWJhOGVjOGUzYjA1ZDFjZjhjMTI5MTNmYWVhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTk0ZWQzNjdkZjBiZTdkY2RlODVjZmI4YjIwMDQwODc2ZTdiYWU0ZDg4ZmIwM2QxMmQ3YmZmYjhhYzQ1Mjk3OSJ9"
+          "resource": "repo://internal/config/logger.go#L22-L28",
+          "version": "repo-lines-v1:sha256:55b46d1b0c7563c9214c837d7262aded0a974077edaf5c89070125dbd0bc9f89:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmYjEyMjdkMGZhYjc5MmY0OGJlMjBmYjY2ODdlYjU0OGFmMTRmNDI3NDY4MmI0NWY4OWE0YjkyYjU4NmMxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZiYjA1OTJkN2IxZWJkZjcwYjU5NTg5NjgwNWEyOTFiNGMxZTI3ZjY4NzZiMGMwZmVhYWYyMTk4OGM3MmE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzRkNGM4MjdlNDViOWI4ZmEyMjg1NWRiNzRmOTFhMDhkMDY0ODllNzJiNTZjNjkwMDVlYTcxNmQyNzk1YjJlOSJ9"
         }
       ]
     },
@@ -31,8 +31,8 @@
       "statement": "Avec use_date_filename le nom du fichier est HellPot_<date>.log où la date est le format RFC822 de l'heure de démarrage avec espaces remplacés par _ et : par - ; le nom est fixé une fois au démarrage.",
       "evidence": [
         {
-          "resource": "repo://internal/config/logger.go#L32-L49",
-          "version": "repo-lines-v1:sha256:de48c97e145fbd6f653871440f72596ec832e66d67fcda466f209f57ee840135:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1Y2U2MzI5ODJlNzg5ZjNhMjI5MDdjZjVkYjAzY2MzYmViYzE4MTA2NTAwY2U3N2Y2YzgzYzA1YTg5ZGMyNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMWQ4ODVkOTcwNDk0OTBhNzc3NTRlNGI3OGZjZmZjMzQ2ZWY4MjBhNWNiODA3NTYwOTdlNWM4NmFmNDhjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3MDI4MTlhNjM3NjI0OTkxODA4YTY5NzhmNTkxOWEyNTBlNGYwY2U1MDM0ZTg5MTBjNWU2Yjc5NzcwNTc5M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNmNiMDUxNjJlN2NjZGY3ODNjMTU1N2ZlNDM4YzNjMGI2MmI5NjU3YTQzYmI2NjhhNWY2NzA2NDI2NGE0MzEifQ"
+          "resource": "repo://internal/config/logger.go#L33-L50",
+          "version": "repo-lines-v1:sha256:caf2525a15d5efb731ee888ad2e9af20e8f7d4d3a74621c5c3ccadbccd8764c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2Njc2NjQ4ZDQyNzM0MmZiOTc3NTA3ZjViNzM2N2QzYTc2YjI0OGJmOWQ1OTUzMTU4Y2I0YTQ1MjE1ODk2YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTc0M2I5MzM4Mjg5NTU1MzEyMmVkMDFjOTNkOGUzMTg5NjM1NTQ1MmYwMGMwZTI0NzlkZTk3ODM3NzEwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZGI1MzI0YmRkNTQ3NTA5NDUyZDE2ZjY5MWNmMWM2ODc1NDdlNzQzNzVhZmY3M2M2MmU0NTcxY2ViZWU3NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNzhkODg0NmM1YmRmOWE0MjBmZGJlNGQyMjE1ZWY1Mzc1MWQzNDE3MTY0NGNiZGZjNDEyZjcxNmY5YWZmYTkifQ"
         }
       ]
     },
@@ -41,8 +41,8 @@
       "statement": "Si le fichier de log ne peut pas être créé, le processus affiche un avertissement 'cannot create log file, logging to console only', fixe CurrentLogFile à '(console only)' et continue sans fichier.",
       "evidence": [
         {
-          "resource": "repo://internal/config/logger.go#L49-L58",
-          "version": "repo-lines-v1:sha256:00f2f8f80bd88ce1ba58656d1297c8b117f8d7b29a7819c181edfff1f321456f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMWQ4ODVkOTcwNDk0OTBhNzc3NTRlNGI3OGZjZmZjMzQ2ZWY4MjBhNWNiODA3NTYwOTdlNWM4NmFmNDhjMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiNTkyYjE5YzNlODViYTE1YjJjYTQ5MmI1NzZiMTdjMWQ3N2Y1OGNiNTNkMDUxZGQ1ZGYwZWM5ZTc4ZWQwODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNjA5MzUwYTMwOGZjY2E3M2QxNWZlMTE0MDY4MWE5MDNmMDAzMGM0ZDNkNjY3MzJkZjAzMTFjMmRmZjcyNjMifQ"
+          "resource": "repo://internal/config/logger.go#L50-L58",
+          "version": "repo-lines-v1:sha256:9687be2f28adf41870ad065ce926246b4525ace376082ce3b1d0f5e9e0f58d8c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ExNzQzYjkzMzgyODk1NTUzMTIyZWQwMWM5M2Q4ZTMxODk2MzU1NDUyZjAwYzBlMjQ3OWRlOTc4Mzc3MTAyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlZmM0OTQxOGQyNmRjZjEyOWIyMmE2YWEyMTEwOGNlZWMzNzY3N2EzMmQwOGU5ZDVmZWUzNWRkYTY2YmI5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU3ZDFiMTVkM2U2NmQ1MDRmNDUxNDI5MzQ0M2FkNTAwMWNiYzg5MzhjYWE0NTY1YzE2MDZlYjA2NDBjYTQ5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI2ODk3OThlNWIyMWYzMmE2MDQ0NWNhMmY2MzBlZDE3Yjk0YzFjY2I3MGZiYTNlZmIyM2RkMWVmZDhiMmI1MCJ9"
         }
       ]
     },
@@ -110,11 +110,15 @@
     },
     {
       "id": "claim_2784c6ffaf2f4f429f2e72d987968801",
-      "statement": "Les options debug et trace ne font que relever le niveau global de zerolog, donc les lignes debug et trace sont écrites même avec debug = false et trace = false ; ce comportement vient de l'upstream et est conservé.",
+      "statement": "Le niveau global de zerolog vaut info par défaut, debug avec debug (ou --debug/-v) et trace avec trace (ou --trace/-vv) ; avec debug = false et trace = false les lignes debug et trace ne sont plus écrites, contrairement à l'upstream.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L253-L263",
-          "version": "repo-lines-v1:sha256:11124698e8acfccfbc2c074f7d47d1ea81b835272953c988d1717c0a9d40902d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNmU4M2VjYmViNTJiNDU3MjljNzM0ODI4ZjY4MTA2ZTc2ZmY4MjZlM2Q1NzYwMTIxZGM4YWMyODJiNDg1N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NTUxNjM5YmVhZGQwNjBiOWIzM2VkNDFkNGQ4MWFhODExMjM1YmE2M2E1MGJlNzBiNzAzNjA3NjYwMTBiMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://internal/config/arguments.go#L13-L13",
+          "version": "repo-lines-v1:sha256:1ac6ce7024cdf85865f4d74a6d6a7373d9f9204fed6f725da129a0bd800f4513:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdlMzEzZTQwMzUyYTc5ZTNhNTAzYTI0YTZmYzA3NjBmMjk3ODlmMzBlM2Q2ODRhZjY5YmI2NmI1YzdjNDYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ4OWJmZmQ3MTEzMTdhYmE0OTQxYWJiMmI2N2ViM2RkMWM0ZjIxNjM4OWJlMTE3YTJhNjUxZTYzMzBlZGZiNCJ9"
+        },
+        {
+          "resource": "repo://internal/config/config.go#L255-L264",
+          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
         }
       ]
     },
@@ -127,10 +131,28 @@
           "version": "repo-lines-v1:sha256:157cc556b3b4fc9a7e71a96f742ac5a053a42e253341e056f45c884f1f68f144:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdmOTAyYWM2NjQyNTAwMmFjYmNmZDAzYWYyMzFmYWU1YjllZmJmZTFmNjA0OTYwMjkxNjdhODdlOTQyNmYyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmU3YjM3MTY5YWUzNzBiMmIzNDUyZjNjOTJjNWI4NGZhNThkOTg0OTA3NTQwNGJkYjc4NWVlN2M3NDMyYjgwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTlmYjkzY2U2MzVmMTkyYjM4NjY0MTlmYjZjODY4MzVmN2I4ZmYzODRkMThkZjYzMjc4YWZhOTUyMmIwOWNhZSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_9314eaa7e8f2432590a66e68a2ce0e40",
+      "statement": "Avant d'ouvrir le fichier de log, un processus root avec PUID défini donne le répertoire de logs et ses fichiers à PUID:PGID puis passe sous cet utilisateur ; en cas d'échec il affiche un avertissement et continue.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L32-L33",
+          "version": "repo-lines-v1:sha256:707cf9dc2a4904459f0103522319adc25a0515a2c47e133ed92bbc50b6d1052b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRlZTcwZDA0MjM5OTk2NWU4NDYzYjRjOTZiNzhkZDExNTJiNDdjZmM1ZWU4MDg1ZTYxYWY3ODA5ODJlMjUxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM5YzY3OWNmZGVmMzQ2NjRjY2YxZjBkNTQ2ZjUxMjNlNDBiZTQ5MTdlOTljODM1NjNjOTg2ZjYzMDRhN2I0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM5NWU4NmIyNjcxNjNjNTQ2YWM5OGJmMGNjYWUzOGYwMjU4YWYzMGUzYWEyMzVjNDQ5NTIyNTVlYzM1M2NlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBlNzhiNjZiODJhODQxZDlkNzIzYzgzMGQzMDJmYTM4MzlmODg0ZDFlMWVmOTQ1N2VkNGI2Y2IzOWM3MjNmYSJ9"
+        },
+        {
+          "resource": "repo://internal/config/logger.go#L47-L50",
+          "version": "repo-lines-v1:sha256:91f7e00c74224b55e53f66819accba5a4f5cf9201f3da42ccfec2494a1a59488:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBkNzMyMjk1YWI0MzlkYWEwOTViOTE4M2NjNzRlNmI0ZjVkNmI4ZGRkNmMzNTQwMzBhMzExMmU3MmIzMmIxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ExNzQzYjkzMzgyODk1NTUzMTIyZWQwMWM5M2Q4ZTMxODk2MzU1NDUyZjAwYzBlMjQ3OWRlOTc4Mzc3MTAyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM1N2QyNTcxYzZkMWJiNTZjYjE3NjBhYjVhNzk2NzYxMjkyNTQ3ZjIwMGE3ZWI3ZDdlOGU0NWE4YTNkZmNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM3OGQ4ODQ2YzViZGY5YTQyMGZkYmU0ZDIyMTVlZjUzNzUxZDM0MTcxNjQ0Y2JkZmM0MTJmNzE2ZjlhZmZhOSJ9"
+        },
+        {
+          "resource": "repo://internal/config/privdrop_linux.go#L14-L45",
+          "version": "repo-lines-v1:sha256:3434b7199a1420b536334e2cdcbad1d17165bd61af398ce905366a28e3c93347:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNmMTMyY2E1ZTJmZGIxMTMxNjE5ZDAwNWJjOGNmNmU1ZmIwMjAzMjVlOGQwYTI2NGNiY2MzMTA3YWE5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T04:26:17.856Z"
+    "at": "2026-12-03T18:26:47.539Z"
   }
 }

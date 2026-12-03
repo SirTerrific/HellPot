@@ -13,10 +13,12 @@ sources:
     resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+  - id: openwiki-source-3a557b8dd2f728f27245ccf2
+    resource: repo://internal/config/privdrop_linux.go
+generated: { by: "claude-code", at: "2026-12-03T18:26:47.539Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:26:47.539Z
 ---
 
 
@@ -26,7 +28,7 @@ HellPot est un honeypot HTTP « sans fin » : un client qui visite un chemin pi�
 
 ## Le lancer
 
-- **Docker** (recommandé) : `docker pull ghcr.io/sirterrific/hellpot:latest`, puis `docker run -d -p 8080:8080 -v ./logs:/logs ghcr.io/sirterrific/hellpot:latest`. L'image écoute sur le port 8080, lit sa configuration dans `/config` et écrit ses logs dans `/logs` ; il s'exécute en non-root (`65532`) : un dossier de l'hôte monté sur `/logs` doit lui appartenir. Détails : [Image Docker](operations/docker-et-publication.md).
+- **Docker** (recommandé) : `docker pull ghcr.io/sirterrific/hellpot:latest`, puis `docker run -d -p 8080:8080 -v ./logs:/logs ghcr.io/sirterrific/hellpot:latest`. L'image écoute sur le port 8080, lit sa configuration dans `/config` et écrit ses logs dans `/logs` . Le processus démarre en root, donne `/logs` à `PUID`:`PGID` (`65532` par défaut) puis passe sous cet utilisateur : un dossier `./logs` de l'hôte appartenant à root convient sans `chown`. Détails : [Image Docker](operations/docker-et-publication.md).
 - **Binaire** : télécharger une release GitHub, ou compiler avec Go 1.26 ou plus récent (`make`). Sans option, il crée sa configuration par défaut dans le répertoire de configuration de l'utilisateur et écoute sur `127.0.0.1:8080`.
 - **Fichier de configuration** : `./HellPot --genconfig` écrit `config.toml` ; `./HellPot -c config.toml` le charge. Avec `-c`, les valeurs par défaut s'appliquent d'abord et le fichier les remplace. Voir [Chargement de la configuration](configuration/chargement-et-reference.md).
 
@@ -49,7 +51,8 @@ Le point d'entrée du programme est [HellPot.go](../cmd/HellPot/HellPot.go) : il
 ## Pièges fréquents
 
 - Derrière un reverse proxy, la limite par défaut de 10 connexions par IP plafonne toute l'instance : relever `performance.max_conns_per_ip`.
-- `debug = false` ne supprime pas les lignes debug et trace des logs.
+- Avec `debug = false`, les messages debug de fasthttp (dont les refus HTTP 429) ne sont plus écrits : activer `debug` pour diagnostiquer la limite de connexions.
+- Avec `cap_drop: [ALL]`, ajouter `cap_add: [CHOWN, SETUID, SETGID]`, sinon HellPot reste root et peut ne pas pouvoir écrire dans `/logs`.
 - Un fichier de configuration illisible arrête HellPot avec une erreur : il n'est jamais écrasé. Avec `-c`, les valeurs par défaut s'appliquent d'abord.
 - `X-Real-IP` est cru tel quel : ne pas exposer HellPot directement sur Internet si l'IP journalisée doit être fiable.
 - Les fichiers `README.md` (anglais) et `README.fr.md` (français) à la racine documentent l'usage ; [CHANGELOG.md](../CHANGELOG.md) liste les changements du fork.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:69d3939ff2613696731e78b2af8a37721d8a99f3e042f8d1edbd98d58d942b1f",
+  "pageVersion": "sha256:6aa5492bde81abc8426e1474f068aa4c5eb9feda43fe22e9b541e1ef6cf0655c",
   "claims": [
     {
       "id": "claim_f038abc51fc64e0d8998d4367860ce4f",
@@ -67,10 +67,24 @@
           "version": "repo-lines-v1:sha256:b9566d9c98fb107a0331c13a4ad15eeeb666b3ded426ce0fb40905eaa16e8f19:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThlNTY4Nzk1MjU3MTMwZmI5Y2I3ZWJiNTZkMGJkMTY1NGRhZTg2ZjY3ZDcwODIyYmIwMTA4N2UxMDAxYWUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhiZGQxYTFmY2NmODE2NGEyMmNlYzdhMzYzOTU0OWIwODU3NTAwYjgwYjRmZDY5ZDRkMGE5ZmNjZDVmOGNhNiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_8ba08dcbe7b649ae82fe4e4fef63c253",
+      "statement": "Les refus HTTP 429 dus à MaxConnsPerIP sont journalisés au niveau debug par fasthttp, donc visibles seulement avec debug ou trace activé.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/config.go#L255-L264",
+          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+        },
+        {
+          "resource": "repo://internal/http/router.go#L1-L20",
+          "version": "repo-lines-v1:sha256:f46cad17b7fbd308f862940149c2b4276fd0fd18f936a588c78c059badb06679:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOWNiMDY2ZTE2ODQxZjg3MmM4ZDgwNjdhNzRiMDkxYzI0MzBhM2QxZWNhOTM2NWFlYTZkOGIzNmI0MGU3ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMDg5MDUwMTBmYWQ1Y2U2YTg5ODA1NzI4MjYxYzQ5MTZhYTc1NThlNzU3Zjg5Yjg2YzhiNTc0NzllY2U1YmYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T04:26:17.856Z"
+    "at": "2026-12-03T18:30:19.123Z"
   }
 }

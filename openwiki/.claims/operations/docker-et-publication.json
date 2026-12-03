@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3e88758e2a30be39f9dee24b622fbc9c741eb83495fafef182031eaf0501c05a",
+  "pageVersion": "sha256:216c0ddb785a58376edc27796b513eac0c93ddb9537fead22aac707dc5b34aeb",
   "claims": [
     {
       "id": "claim_01958c7290e64bb497f55cacd7c7c360",
       "statement": "Le build exécute go vet et go test avant de compiler : un test qui échoue fait échouer la construction de l'image.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L6-L11",
-          "version": "repo-lines-v1:sha256:7d2ac6bceb063ef1f946cfae896d5a1f49f7ab5dcf5cdb4310772a810b92e3c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWM2N2NmMTEzMmYxNmI3ZjQ0YWI3OTYxOGU1ZjY1YTk4YzEyNGRhMmIwMDQ1NTZlODFiNjY4MmQ2MjNmZDU4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZlY2YxYjBlODI5MWU5YTAwNjhlYTdhZDQ3MWNkMTNjNDI5NzVhYzUyOTFhYWFmM2Q2NjAzYmQ5YzYwZjk4MiJ9"
+          "resource": "repo://Dockerfile#L9-L10",
+          "version": "repo-lines-v1:sha256:256c80aab3794bb76aca998004dd2c687abf4bad63b1ebded1399e8b1b37134a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU5OWYzNDg2Nzc3NmUxYzU5MWFiZTUyZWU2NGM0NDZjNTQ2M2U3MTIzYTM4ZTQxMWViNjQ5ZjNmYzk1ZjhjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEwMWU2MzUwNjJiYWFkNGI2ZjYyZWNiMzU0ODY4YzljNDFiMzU2M2JjZDg3YjFiN2IxZjM0NjgxNzM2ZTA5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTdiNzA5NjhlMDc2M2E2NDkwODk5Nzc4MDAzMTZmMmM2ZGVlZGNjZjlmNWIxZGEyNzY0ODJjMDcyMmM5M2JkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmVmZTIzODc4Y2I2NTFiNDUzNTQ5OGQ1ZmRlNDA4YzQxZTgwNjU1ODhkNGE5Y2I5MmY4NGJkMDMzYmJjMjYyZSJ9"
         }
       ]
     },
@@ -17,22 +17,26 @@
       "statement": "La compilation est croisée nativement (build sur $BUILDPLATFORM avec GOOS et GOARCH issus de TARGETOS et TARGETARCH, CGO désactivé), sans émulation pour arm64 ; la version injectée est l'argument VERSION ou à défaut le dernier tag git du contexte.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L1-L2",
-          "version": "repo-lines-v1:sha256:afa2adb6242ad15b59fde46993927201290f9dc3a867ead47165596069729c09:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkwZTE1MTNjMDVjOWRiOGUzODg2M2EzODFhNDQ0ZjhiOTljNzU5YjExODlhOTQwMjY5NzlmODQzNDMxYmRhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UzNjg2NGFkYzUxNTcxMDExOTE4YzVkMWZiZmI0NjNiODI5OTgxYjZkZjg5ZDllZThmODQ2YmU5MTIyMmM3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWM2N2NmMTEzMmYxNmI3ZjQ0YWI3OTYxOGU1ZjY1YTk4YzEyNGRhMmIwMDQ1NTZlODFiNjY4MmQ2MjNmZDU4YSJ9"
+          "resource": "repo://Dockerfile#L1-L1",
+          "version": "repo-lines-v1:sha256:eaab1f99d1f64b16de2bf24cabad30834ea6ee49b35a065366dc0cd4f2742492:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFhYjFmOTlkMWY2NGIxNmRlMmJmMjRjYWJhZDMwODM0ZWE2ZWU0OWIzNWEwNjUzNjZkYzBjZDRmMjc0MjQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFhYjFmOTlkMWY2NGIxNmRlMmJmMjRjYWJhZDMwODM0ZWE2ZWU0OWIzNWEwNjUzNjZkYzBjZDRmMjc0MjQ5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNjNGVhMmY0YzU1M2E1NTI5MWFiYzJiZjhhZTAzZDQ3MmNkZGVmMDQxYTFlMzI3N2FjNzk0OGJlMGQyMzYyOCJ9"
         },
         {
           "resource": "repo://Dockerfile#L12-L19",
-          "version": "repo-lines-v1:sha256:570c9c4b9ac4982457f54ac8d28715344193dd25b7b11c0d5fde816c4abcaf88:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlhODU5OTM3YTMyMDgxNTQ4NjgzZmQ5YThhODA3NGI1ZTBhM2FmNjc0NWMzM2FlMGQzNGVmYmE5MmExYTZkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTczMjMyNWVhMzAxMDdmNWNkY2EyOWM1MTFlNzY5MTg3ZjZmMjVlNmY3OTFmY2RlMTA0ZjdhOTNhOWFiNTU4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWIyNzg2YTMwN2Y5YTVhMmY2YmNiNWIwYzZiMmRiNDQ0ZjhjNjNkNzQxNmI1YTdjZWNmNTkzNTUyMjRkZmRmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWY2ZTMwM2I5Mjk5ODQ4MDhiYjgzY2VmYTJkNDFmMzNmZjJjYWQyNGU3MzEzZmM5ODJiNTI5ZDFiOTgxNWU3MSJ9"
+          "version": "repo-lines-v1:sha256:76970c9f0d261c3a347a2592672aef2a51ec679e2b1285ec74697018176018a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiYTg1NTY1YzZkMmJkOWJjMGQ3NDcwNjE5ODM3YWM0ZWQxZGM2OWI3MThlNzM2OTBjNTJlZjQyZTAzYzdhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcxNjIwOTQyZjdkZTE1NmU0ODFmOWQ1M2JiZDI3YTMyYWM2MGY0YzI3ZDgyZTMzZDIzZTRlZTE1M2JlZTMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIwNzJiZDBiNDhlY2Y2OWMwZGJiZjRlMTMwNzM5OGVjN2U5ZDAyZTIwYmUyZjNiYjZjZjEwOWViM2IyOWU5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQxYjFhZGI0NjYxNTVjZDI1N2ZhODUxMzBkN2IxYTI0ODkzYmRmYWRkMjgwMTE2ZjMxZTliNjM5YzViOTM5ZCJ9"
         }
       ]
     },
     {
       "id": "claim_17fc6ea713034091a225a742fb535e8c",
-      "statement": "L'étape finale est distroless/static-debian13:nonroot : binaire en /app, docker_config.toml en /config, dossier /logs appartenant à l'utilisateur 65532, port 8080 déclaré, entrypoint '/app -c /config' ; le conteneur s'exécute avec l'utilisateur non-root de l'image.",
+      "statement": "L'étape finale est distroless/static-debian13:nonroot : binaire en /app, docker_config.toml en /config, dossier /logs appartenant à l'utilisateur 65532, port 8080 déclaré, USER 0, PUID=65532 PGID=65532 et entrypoint '/app -c /config' ; le processus démarre en root puis passe sous PUID:PGID.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L20-L31",
-          "version": "repo-lines-v1:sha256:6740f1f56b9be36e17ea24267c004b15c8779de49b290cd7f99fc4f904fe2834:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZWU3YmVmYWRhNjNhZGI0MTU4MzEyODNiZGNlNTVjNDE0MzBmYmFkMzI5YjhmZWQwOWQ2MmIwMWE3OTVkYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZjhjY2VkN2VhZjVlYzI2ZGNmMjYyZTI4YzkxNTg1ZDlmYmE3ZTQyNjk3ODVmMTVkN2Y3YWE4MDZmM2U4NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YzA4YTc1NjYwMjI0MmJkYzQxY2I3MDkxMTY3ZTUzNDliMjQxYTI3MGNmZDc4NzkwNWFkODM2MWFkM2Q3NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://Dockerfile#L20-L34",
+          "version": "repo-lines-v1:sha256:c316615df25d76cb440576f96e92a3640a8352e4ba76f12f2f1278d386fca732:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOTYyYmQxOWI1OGU5ZTI4NjZhZGUzMDA3NTc2YTMwYjY5MTUxYmZiMzAwOWI2ZTY2ZWU5OTkxODkwNzc5ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZTc4YjY2YjgyYTg0MWQ5ZDcyM2M4MzBkMzAyZmEzODM5Zjg4NGQxZTFlZjk0NTdlZDRiNmNiMzljNzIzZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDM2MzdkNjljYmY0Y2M4MGM4YTk0ZTdlYThiN2Q1NWZjNTA3M2Q4NDg4N2Y4YzUzMDY2YmU2OTdkNjUzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://internal/config/privdrop_linux.go#L14-L45",
+          "version": "repo-lines-v1:sha256:3434b7199a1420b536334e2cdcbad1d17165bd61af398ce905366a28e3c93347:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNmMTMyY2E1ZTJmZGIxMTMxNjE5ZDAwNWJjOGNmNmU1ZmIwMjAzMjVlOGQwYTI2NGNiY2MzMTA3YWE5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
         }
       ]
     },
@@ -65,8 +69,8 @@
       "statement": "Avec l'entrypoint '/app -c /config', un -c ajouté aux arguments est fusionné par-dessus /config, qui est déjà chargé.",
       "evidence": [
         {
-          "resource": "repo://Dockerfile#L30-L31",
-          "version": "repo-lines-v1:sha256:94351353a27bc02dc22d832ad4bf00a53cf8b35b2b5172c6996f6f4e538c3d5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGEwNTA0MzY2ODAyNmE1ODUyNzM0MDM1MTMzODU1ZDNkMDYwNGYyOTc3ZDgzNWFhNWM0MjZlNzQ0NWVjZDk1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJmOGNjZWQ3ZWFmNWVjMjZkY2YyNjJlMjhjOTE1ODVkOWZiYTdlNDI2OTc4NWYxNWQ3ZjdhYTgwNmYzZTg0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlMTk3NTkyN2UzNmQ4MGYyNjBiYzc4ZDQ2MjRhYjU5YjJhOGVjNTEwYzBkNTc2NGExNzNlOTY5NGY5MjBiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://Dockerfile#L34-L34",
+          "version": "repo-lines-v1:sha256:b0e78b66b82a841d9d723c830d302fa3839f884d1e1ef9457ed4b6cb39c723fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBlNzhiNjZiODJhODQxZDlkNzIzYzgzMGQzMDJmYTM4MzlmODg0ZDFlMWVmOTQ1N2VkNGI2Y2IzOWM3MjNmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBlNzhiNjZiODJhODQxZDlkNzIzYzgzMGQzMDJmYTM4MzlmODg0ZDFlMWVmOTQ1N2VkNGI2Y2IzOWM3MjNmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc2ZTgxY2RmYTJhZDU3YzE2OTEyNDg5OWI2OWNlNzI0YWI2ZGJmM2MwOWJjMzRlYTVkMmEyMTMwNzcwNzhlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
           "resource": "repo://internal/config/arguments.go#L16-L37",
@@ -79,14 +83,38 @@
       "statement": "Le logger crée son fichier de log au démarrage ; s'il n'y parvient pas il affiche un avertissement et journalise sur la console seule (CurrentLogFile vaut '(console only)'), et avec docker_logging il écrit seulement sur la sortie standard.",
       "evidence": [
         {
-          "resource": "repo://internal/config/logger.go#L41-L58",
-          "version": "repo-lines-v1:sha256:ebb34c076f5a49d9a06e4842b686ae7065038f51a3063114a3fd407299560870:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YzdjMDAzNWY3OTM5ZWZlY2Q1MTJlODFmYTg4MWE0MDJiM2U1YmI1NWJhMzMxMDQ4YjI0NDQ0ZDE5M2EwZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYjcwMjU3NTkzZGEwNmY2ODJhM2RkZGE1NGE5ZDI2MGQ0ZmM1MTRmNjQ1MjM3ZjVjYTc0YjA4ZjhkYTYxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNzVmNGFkYWU5ZWM4M2U1NTZkZmNiOTQxNjQxODA0NjVmM2U0Yzk2OGJkMTI3OTY3ZTFkMjlmN2Y3NTljYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNjA5MzUwYTMwOGZjY2E3M2QxNWZlMTE0MDY4MWE5MDNmMDAzMGM0ZDNkNjY3MzJkZjAzMTFjMmRmZjcyNjMifQ"
+          "resource": "repo://internal/config/logger.go#L41-L59",
+          "version": "repo-lines-v1:sha256:d9a84ad695121fdb7d08066cfe48e3b374cb7e00ef1f96dd8a9a75bff840204f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZjBjMTZiMzFiNjEyYjdhNTY0NDZjNDQzNjk2NjQ5YWFkNjJkYWEyZjM2NTU5MzEzY2JkYzA3NzBkMTU3NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMmU4YWMxNjc3YThkMTAzYmE0YTRiNGE1OTJmMTJlZGM5MGMyNzI0MjZhNjNkZTIwN2ZkYTQ3OWQ3ZmQwY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYzQyNWNlZjI5NDRhYzYxYmMwZmMzMjE2MzU3OWU4Mjk2NTgwZTI1MzZmMjRmNmIzOTE1Mzc0MDNmZTQwMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d96cdb6b8a047ab98767bd6dc425a8c",
+      "statement": "dropPrivileges ne fait rien si le processus n'est pas root ou si PUID est absent, invalide ou nul ; PGID prend la valeur de PUID s'il est absent, et les éléments ayant déjà le bon propriétaire ne sont pas modifiés.",
+      "evidence": [
+        {
+          "resource": "repo://internal/config/privdrop_linux.go#L14-L60",
+          "version": "repo-lines-v1:sha256:5b010ed34e6e8ab0b15a7132b5c6683f1f57579d431edccdfe70b285c7c8f12f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNmMTMyY2E1ZTJmZGIxMTMxNjE5ZDAwNWJjOGNmNmU1ZmIwMjAzMjVlOGQwYTI2NGNiY2MzMTA3YWE5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e15e42ea10f14fc285fcaeb2dec5f06b",
+      "statement": "Avec cap_drop ALL, sans CHOWN, SETUID et SETGID HellPot avertit qu'il ne peut pas passer sous PUID et reste root ; le README recommande cap_add [CHOWN, SETUID, SETGID], ou user 65532 avec un chown manuel pour ne jamais démarrer en root.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L142-L147",
+          "version": "repo-lines-v1:sha256:284ab6cb1d04740b64a42b34dfce6aef431c1d70c1f48a8e886321ca7867eaff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFjNWQxYzM2Y2JlNDIzNjczZmVlNzkxY2FiZjZkM2M5MTYxZTU5ZDk1ZWJjZTY1OGQyZDdmN2JlYjQyNDFhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVkM2IzZTVkYTJlMDgyOTZhZWMwYTdhZDg3YjMwODVhODJiOTBiMzZhMzNiYThhMjg0NGUwM2Y5MDUyZGZiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDFmNDk2OGJiODhjNzdhYWRmZjhhZDc1YTM0M2MyYTRiNjQxZTgwNTVjYzEwMTM4YzY1OThkMTU3ZGRjODViMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZmY2Y5MDEwZTE3MjA0OGUyZGUyZjRiMjFlMDZjNWZkMmM5YmU2ZWUwMGQzNWM0YWUwZmY2ZmNiYzBkNzU3NiJ9"
+        },
+        {
+          "resource": "repo://internal/config/privdrop_linux.go#L30-L44",
+          "version": "repo-lines-v1:sha256:b136a4f9742de76c3517ebfee0d0bb32ea4e41f9d5fff9d452b7f5448734ff0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTRkNjFjMWE0Y2VjNzc2YjJiYjk3ZDhhNDA4OWM4MDgyMzYwMmE2NGZiY2E1ZGU3MjJmMTgzYTBiNmQ3YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViMjAxMWRiMDk0YTUxMzQyNTU2NDAyNjk2YzQ0MmYzMTU0NDM2ZGM5Y2U3YWYzNGZjM2MzYjJmOTMxNDRkYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiOTU5YjhkNTBiMGExYmNkM2JkMGY1YjVjODZmNDMzNjIwMDk4MWU2NGJiNmNhY2UyM2U4NzhlYzcwNDgxOTAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T04:26:17.856Z"
+    "at": "2026-12-03T18:26:47.539Z"
   }
 }

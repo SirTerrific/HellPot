@@ -12,10 +12,14 @@ sources:
     resource: repo://internal/config/arguments.go
   - id: openwiki-source-091ee1219a9d0c94513b0e00
     resource: repo://internal/config/logger.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+  - id: openwiki-source-3a557b8dd2f728f27245ccf2
+    resource: repo://internal/config/privdrop_linux.go
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "claude-code", at: "2026-12-03T18:26:47.539Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+    at: 2026-12-03T18:26:47.539Z
 ---
 
 # Image Docker et publication sur GHCR
@@ -33,7 +37,7 @@ Deux étapes ([Dockerfile](../../Dockerfile)).
 3. Compilation avec `CGO_ENABLED=0`, `-trimpath` et `-s -w`, avec `GOOS` et `GOARCH` pris dans les arguments `TARGETOS` et `TARGETARCH` de buildx. La compilation croisée est donc native : l'arm64 est produit sans émulation QEMU.
 4. La version injectée (`-X main.version`) est l'argument de build `VERSION` ; à défaut, le dernier tag git du contexte. Le dépôt n'a pas de `.dockerignore`, donc `.git` fait partie du contexte, ce qui permet à `git tag` de fonctionner, et à Go d'enregistrer le commit pour les builds sans tag. Voir [CI, sécurité et releases](ci-securite-et-releases.md).
 
-**Étape finale** (`gcr.io/distroless/static-debian13:nonroot`) : le binaire est copié en `/app`, [docker_config.toml](../../docker_config.toml) en `/config`, le port 8080 est déclaré et l'entrypoint est `/app -c /config`. Le label `org.opencontainers.image.source` pointe vers ce dépôt. Le conteneur s'exécute avec l'utilisateur non-root `65532` (celui de l'image `nonroot`), et l'image contient un dossier `/logs` vide qui lui appartient (créé dans l'étape de build puis copié avec `--chown`). L'image n'a pas de shell, donc ni `docker exec ... sh` ni healthcheck basé sur des commandes shell.
+**Étape finale** (`gcr.io/distroless/static-debian13:nonroot`) : le binaire est copié en `/app`, [docker_config.toml](../../docker_config.toml) en `/config`, le port 8080 est déclaré et l'entrypoint est `/app -c /config`. Le label `org.opencontainers.image.source` pointe vers ce dépôt. L'image contient un dossier `/logs` vide qui appartient à l'utilisateur `65532` (créé dans l'étape de build puis copié avec `--chown`). Elle déclare `USER 0` et `ENV PUID=65532 PGID=65532` : le processus démarre en root, donne `/logs` et les fichiers qu'il contient à `PUID`:`PGID` (les éléments qui ont déjà ce propriétaire sont laissés tels quels), puis abandonne ses groupes et passe sous cet utilisateur avant d'ouvrir le fichier de log. Ce passage est fait par `dropPrivileges` ([privdrop_linux.go](../../internal/config/privdrop_linux.go)), qui ne fait rien si le processus n'est pas root ou si `PUID` est absent, invalide ou vaut 0 ; `PGID` prend la valeur de `PUID` s'il est absent. L'image n'a pas de shell, donc ni `docker exec ... sh` ni healthcheck basé sur des commandes shell.
 
 ## Configuration embarquée
 
@@ -59,4 +63,4 @@ docker run -d --name hellpot -p 8080:8080 -v ./logs:/logs ghcr.io/sirterrific/he
 
 Derrière un reverse proxy, on utilise `expose` plutôt que `ports` et on relève `HELLPOT_PERFORMANCE_MAX__CONNS__PER__IP` (tous les clients partagent l'IP du proxy) : voir [Limites de connexions et performance](limites-et-performance.md).
 
-Le durcissement `read_only: true`, `cap_drop: [ALL]` et `security_opt: [no-new-privileges:true]` est vérifié avec cette image. Avec `read_only`, un volume monté sur `/logs` est indispensable, sauf si `docker_logging` est activé (logs JSON sur la sortie standard, sans fichier) : le logger crée son fichier au démarrage et, s'il n'y parvient pas (volume absent en `read_only`, dossier de l'hôte appartenant à root), HellPot affiche « WARNING: cannot create log file, logging to console only » et journalise sur la console seule (visible avec `docker logs`). Un dossier de l'hôte monté sur `/logs` doit appartenir à l'utilisateur `65532` (`chown 65532:65532 ./logs`) pour que les fichiers soient écrits. La variable `TZ` règle le fuseau du nom de fichier de log et du champ `time`. Les logs eux-mêmes sont décrits dans [Journalisation](journalisation.md).
+Le durcissement `read_only: true`, `cap_drop: [ALL]`, `cap_add: [CHOWN, SETUID, SETGID]` et `security_opt: [no-new-privileges:true]` est vérifié avec cette image. Avec `cap_drop: [ALL]`, les trois capabilities `CHOWN`, `SETUID` et `SETGID` sont nécessaires au changement de propriétaire et d'utilisateur ; le processus n'en a plus aucune une fois passé sous `PUID`. Sans elles, HellPot affiche « WARNING: cannot switch to PUID, still running as root » et reste root ; si `/logs` appartient alors à un autre utilisateur, il journalise sur la console seule. Pour ne jamais démarrer en root, lancer le conteneur avec `user: "65532"` et faire soi-même `chown 65532:65532 ./logs`. Avec `read_only`, un volume monté sur `/logs` est indispensable, sauf si `docker_logging` est activé (logs JSON sur la sortie standard, sans fichier) : le logger crée son fichier au démarrage et, s'il n'y parvient pas (volume absent en `read_only`, dossier non inscriptible par l'utilisateur effectif), HellPot affiche « WARNING: cannot create log file, logging to console only » et journalise sur la console seule (visible avec `docker logs`). Un dossier de l'hôte monté sur `/logs` et appartenant à root n'a pas besoin de `chown` manuel : il est donné à `PUID` au démarrage. La variable `TZ` règle le fuseau du nom de fichier de log et du champ `time`. Les logs eux-mêmes sont décrits dans [Journalisation](journalisation.md).
