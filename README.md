@@ -2,6 +2,7 @@
   <img src="https://tcp.ac/i/00ctL.gif" alt="HellPot"/>
 
 [![Vibe Check](https://github.com/SirTerrific/HellPot/actions/workflows/go.yml/badge.svg)](https://github.com/SirTerrific/HellPot/actions/workflows/go.yml) [![Docker (GHCR)](https://github.com/SirTerrific/HellPot/actions/workflows/docker.yml/badge.svg)](https://github.com/SirTerrific/HellPot/actions/workflows/docker.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/SirTerrific/HellPot.svg)](https://pkg.go.dev/github.com/SirTerrific/HellPot) [![Go version](https://img.shields.io/github/go-mod/go-version/SirTerrific/HellPot)](go.mod) [![GHCR image](https://img.shields.io/badge/ghcr.io-sirterrific%2Fhellpot-2496ED?logo=docker&logoColor=white)](https://github.com/SirTerrific/HellPot/pkgs/container/hellpot) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
 
 **English** | [Français](README.fr.md)
 
