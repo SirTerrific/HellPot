@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/config/defaults.go
   - id: openwiki-source-cd862ac729c594a324d155a6
     resource: repo://internal/config/help.go
-generated: { by: "claude-code", at: "2026-12-03T18:30:19.123Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-03T18:30:19.123Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 ---
 
 # Chargement de la configuration, options et variables d'environnement
@@ -70,7 +70,8 @@ Un test (`TestMaxConnsPerIPFromEnv`, [config_test.go](../../internal/config/conf
 
 `processOpts` copie chaque clé dans une variable : `http.bind_addr` (`HTTPBind`), `http.bind_port` (`HTTPPort`), `http.real_ip_header` (`HeaderName`), `logger.console_time_format` (`ConsoleTimeFormat`), `deception.server_name` (`FakeServerName`), `http.router.paths` (`Paths`), `http.uagent_string_blacklist` (`UseragentBlacklistMatchers`), `http.use_unix_socket`, `logger.debug`, `logger.trace`, `logger.nocolor`, `logger.docker_logging`, `http.router.makerobots`, `http.router.catchall`, `performance.restrict_concurrency`, `performance.max_workers`. Cas particuliers traités après :
 
-- `max_conns_per_ip` : voir ci-dessus.
+- `max_conns_per_ip` et `max_workers` : la valeur doit être un entier positif ou nul ; sinon HellPot s'arrête avec le code 1 (auparavant, une valeur illisible valait 0).
+- `paths` : le `/` initial de chaque chemin est retiré et les doublons supprimés.
 - Socket Unix : `unix_socket_path` et `unix_socket_permissions` ne sont lus que si `use_unix_socket` est vrai. Les permissions sont interprétées en **octal** ; une valeur invalide (par exemple `0o666`) est une erreur fatale : HellPot affiche le message et quitte avec le code 1. `logger.directory` n'est lu que par `prepLogDir`, au démarrage du logger.
 
 ## Valeurs par défaut
@@ -83,7 +84,7 @@ Sans `-c` : debug actif, trace inactif, `use_date_filename` actif, `docker_loggi
 
 ## Options de ligne de commande
 
-`argParse` parcourt tous les arguments : `--debug` ou `-v`, `--trace` ou `-vv`, `--nocolor`, `--banner`, `--genconfig` activent un booléen ; `-c` ou `--config` charge un fichier ; `-h` ou `--help` affiche l'aide (texte fixe dans `help.go`, avec la version réelle) puis quitte avec le code 0, même si la sortie n'est pas un terminal.
+`argParse` utilise le paquet `flag` de la bibliothèque standard : `-v` ou `--debug`, `-vv` ou `--trace`, `--nocolor`, `--banner`, `--genconfig` activent un booléen ; `-c` ou `--config` (aussi sous la forme `--config=fichier`) charge un fichier ; `-h` ou `--help` affiche l'aide (texte fixe dans `help.go`, avec la version réelle) puis quitte avec le code 0. Une option inconnue ou un argument isolé arrête HellPot avec le code 1.
 
 - `--genconfig` écrit `./config.toml` (droits `0600`), puis le processus quitte avec le code 0.
 - Les variables d'environnement `HELLPOT_HTTP_ROUTER_PATHS` et `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST` sont lues comme des listes séparées par des virgules. Les éléments sont débarrassés de leurs espaces et les éléments vides sont supprimés (`curl,` donne `["curl"]`), pour ces deux listes quelle que soit leur source : un élément vide dans la liste noire de User-Agent correspondrait à toutes les requêtes.

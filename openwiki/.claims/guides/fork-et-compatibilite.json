@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f2585b079af56594fe6c8363054cd106c5e99c8b176a125afebaa9b7ae9e457f",
+  "pageVersion": "sha256:a8c77a24b961bb73acbc0ea7922cedea7f2787f6cf6a00151301f8d56b86ca05",
   "claims": [
     {
       "id": "claim_df5fd5fa72934fe89f65aa887c6d5545",
-      "statement": "Le fork part du commit upstream 0ba62c9 de yunginnanet/HellPot et n'a encore publié aucune version étiquetée : tous les changements sont listés sous Unreleased dans le changelog.",
+      "statement": "Le fork part du commit upstream 0ba62c9 de yunginnanet/HellPot et ses versions, de v1.0.0 à v1.0.6, sont détaillées une par une dans le changelog.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L1-L5",
-          "version": "repo-lines-v1:sha256:6ce659c95c0ef211e62b97c2f1379eaab1441912506076e15fc96faea5e4a53c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U3OWM0Y2FmYjUwNGEyMWY4OTEzZTRlMGU2NmYyZmY3YjExOTJhMTI3YzZmNTY0YWFiMzc5YzhiNWZhOWJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRkN2NjMmZkNmYxNGE4MzJjMTYyMDBhYzdiYzYyNzM5NTI4ZjEwMjZhZDRjODc1ODYwNmMwNGNlZDM0NGZjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNmOGU3YjQ1N2E4YjUwYzU2ZWQ1NzMwMTA1MDQ0NjkyN2NkNDFiMDE2NGNkOGQ4MmFhYTg0MjVmZDExNjA2YSJ9"
+          "resource": "repo://CHANGELOG.md#L1-L14",
+          "version": "repo-lines-v1:sha256:dd101e19a1e9f74bc9b1606c06440254359f46266991e32eecedcc7412950428:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNzljNGNhZmI1MDRhMjFmODkxM2U0ZTBlNjZmMmZmN2IxMTkyYTEyN2M2ZjU2NGFhYjM3OWM4YjVmYTliZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzI0YjRhODVmZmM1NGQyYzIwNjQ5MzczZjlmMDE4YjQ1Mzk5NGY0MTJjOTQzYTYyNDE4NzY3ODJjNWQwZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1ODQ4YzcxM2JmYzE2ZTcxMjgxMjA3MTU2YmM5YjQyNTU1NjBmZTQ5NGYwZTE4ODYzNTUwMjgyMDk3NzZlOTIifQ"
         }
       ]
     },
     {
       "id": "claim_73192f91922749239174a12f326a11c2",
-      "statement": "Le fork garantit que les clés et valeurs par défaut de configuration, la structure des logs, le comportement HTTP (sauf le mode socket Unix, corrigé) et la disposition de l'image Docker (/app, /config, /logs, port 8080, entrypoint) restent inchangés ; l'image tourne désormais en non-root et debug = false / trace = false masquent réellement ces niveaux.",
+      "statement": "Le fork garde les clés et valeurs par défaut de configuration, la structure des logs, le comportement HTTP et la disposition de l'image Docker (/app, /config, /logs, port 8080, entrypoint) identiques à l'upstream, sauf mention contraire dans le changelog.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L9-L9",
-          "version": "repo-lines-v1:sha256:5c30fca4d09784daf0a250072b6cc83f3b4c5a7d540e3ed4486a9e1ffa6d57c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMzMGZjYTRkMDk3ODRkYWYwYTI1MDA3MmI2Y2M4M2YzYjRjNWE3ZDU0MGUzZWQ0NDg2YTllMWZmYTZkNTdjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMzMGZjYTRkMDk3ODRkYWYwYTI1MDA3MmI2Y2M4M2YzYjRjNWE3ZDU0MGUzZWQ0NDg2YTllMWZmYTZkNTdjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNmOGU3YjQ1N2E4YjUwYzU2ZWQ1NzMwMTA1MDQ0NjkyN2NkNDFiMDE2NGNkOGQ4MmFhYTg0MjVmZDExNjA2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFiODEzOGY1YWEwOGExOTE1NjRhZTAzYjg3OWU5ZjI0MGQ0YWZhM2MxNzk4NDZiZjM0YjI5ZjU5Zjc0OTYxYSJ9"
+          "resource": "repo://CHANGELOG.md#L5-L5",
+          "version": "repo-lines-v1:sha256:733a5e12020b1f888d469cd8dc4ee1141c36b15e54303172b3839495b89b51af:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMzYTVlMTIwMjBiMWY4ODhkNDY5Y2Q4ZGM0ZWUxMTQxYzM2YjE1ZTU0MzAzMTcyYjM4Mzk0OTViODliNTFhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMzYTVlMTIwMjBiMWY4ODhkNDY5Y2Q4ZGM0ZWUxMTQxYzM2YjE1ZTU0MzAzMTcyYjM4Mzk0OTViODliNTFhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc2M2JlNzdkZTJlMTU4YzkzYWI1YTFjNjdiYWIzMDBhMDBmMWRkNDkwZmMyNjczZmJjM2I3OGU5ZWFiYzgxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE0ZmJiZTFiN2ZmYTQzMjMxZTIzZWUwYjMwOGUyNTI3ZGFiMzQ1NjE4ZTE4ZmFhYzg1NmEwNjI0OTMzOWRjYyJ9"
         }
       ]
     },
@@ -62,11 +62,11 @@
     },
     {
       "id": "claim_3f7b62393bf14ffb90cc74dfdc20115f",
-      "statement": "Deux messages de log de niveau debug ou trace changent de texte parce qu'ils viennent de fasthttp mis à jour : END_ON_ERR rapporte 'fasthttputil: connection closed' et la ligne non-GET devient 'fasthttp: non-get request received' ; les champs et messages propres à HellPot sont inchangés.",
+      "statement": "Deux messages de log de niveau debug ou trace changent de texte parce qu'ils viennent de fasthttp mis à jour : END_ON_ERR rapporte 'fasthttputil: connection closed' et la ligne non-GET devient 'fasthttp: non-get request received'.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L11-L11",
-          "version": "repo-lines-v1:sha256:b79267f21c3c3af4225ab11cafccc80a0314512663d8e051a46e7a4153422118:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc5MjY3ZjIxYzNjM2FmNDIyNWFiMTFjYWZjY2M4MGEwMzE0NTEyNjYzZDhlMDUxYTQ2ZTdhNDE1MzQyMjExOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjc5MjY3ZjIxYzNjM2FmNDIyNWFiMTFjYWZjY2M4MGEwMzE0NTEyNjYzZDhlMDUxYTQ2ZTdhNDE1MzQyMjExOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRhYWNmZmFjN2Y0MTMxMjRlMTRmZGYxNTQ0Y2ViY2MwOWI0MjYzNTU2YzM3ZTJlN2QyMzI3YjQ4Y2ZjODE2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA4NzdhN2MzODZhOGUwNDhhYTI5MmUxZGE0ODc3OTAxN2U4ZmQyNWI3ZjI3NGI5OTE5ODM1ZmRhOWM2NjA3ZSJ9"
+          "resource": "repo://CHANGELOG.md#L61-L61",
+          "version": "repo-lines-v1:sha256:b5cfd04be585bb884aecb38ef54a6c60d3182adc6e60b6e24d6d85de246cc130:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVjZmQwNGJlNTg1YmI4ODRhZWNiMzhlZjU0YTZjNjBkMzE4MmFkYzZlNjBiNmUyNGQ2ZDg1ZGUyNDZjYzEzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjVjZmQwNGJlNTg1YmI4ODRhZWNiMzhlZjU0YTZjNjBkMzE4MmFkYzZlNjBiNmUyNGQ2ZDg1ZGUyNDZjYzEzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmY4OTYxNzgxZDY4MWExNTFiOWVjODhkMWEzOGYwMTI0ODU3YTE3ZmU2MjdhMGFjMTFhNjY1NzgyNjkwYjgyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYwYjBmMDJhNjBiNTgzMWQzOWQ5MWVlYWQwYjYzZDJkYTVhYmVhNTdiMGNhZWYzMDE1NWFiOGMwZTBhYmM2OSJ9"
         }
       ]
     },
@@ -75,8 +75,8 @@
       "statement": "Le mode socket Unix, qui utilisait un serveur fasthttp par défaut ignorant les réglages configurés, utilise désormais le serveur configuré : changement de comportement volontaire qui ne concerne que les utilisateurs de use_unix_socket.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L35-L35",
-          "version": "repo-lines-v1:sha256:572d5874b4dd5f89f7fde1503a92bbc923c61972c8fe56ea42962b2884dfe4aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyZDU4NzRiNGRkNWY4OWY3ZmRlMTUwM2E5MmJiYzkyM2M2MTk3MmM4ZmU1NmVhNDI5NjJiMjg4NGRmZTRhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyZDU4NzRiNGRkNWY4OWY3ZmRlMTUwM2E5MmJiYzkyM2M2MTk3MmM4ZmU1NmVhNDI5NjJiMjg4NGRmZTRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU4NDhjNzEzYmZjMTZlNzEyODEyMDcxNTZiYzliNDI1NTU2MGZlNDk0ZjBlMTg4NjM1NTAyODIwOTc3NmU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0NWRiNzhlZDlkY2ExY2Q4NTA4YzI3YWQ1YzUxNDM3N2Y0YTNiYTAyMjY3NjkwMTkxMTJmMzViNzAwNDllZiJ9"
+          "resource": "repo://CHANGELOG.md#L64-L64",
+          "version": "repo-lines-v1:sha256:c6883f515957e27af3ebb2d59d995f4369b72120c25c0a6aa616295b730f3689:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY4ODNmNTE1OTU3ZTI3YWYzZWJiMmQ1OWQ5OTVmNDM2OWI3MjEyMGMyNWMwYTZhYTYxNjI5NWI3MzBmMzY4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY4ODNmNTE1OTU3ZTI3YWYzZWJiMmQ1OWQ5OTVmNDM2OWI3MjEyMGMyNWMwYTZhYTYxNjI5NWI3MzBmMzY4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmZmZmNkODY2YmRmMWU1NjIyN2VkYmUxZmY1NzJkM2QyMTRmMzhiNWRkZTJhMjEwZDI2YzlkNjYwY2IzYmZlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q4NTFlNWI3ZWZhNWQzYWQzZGJhMGYwMDJmNzllMjJmMmRhMTc0NjRmZDY4N2I2Yjg2Y2I2N2IwMzgzN2U1NSJ9"
         },
         {
           "resource": "repo://internal/http/router_unix.go#L40-L40",
@@ -89,18 +89,18 @@
       "statement": "NewHeffalump ne prend plus que la table de Markov en paramètre (le paramètre buffsize et le pool de buffers ont été supprimés) : changement de signature de l'API Go du package, sans effet sur la configuration ni la sortie.",
       "evidence": [
         {
-          "resource": "repo://heffalump/heffalump.go#L24-L27",
+          "resource": "repo://heffalump/heffalump.go#L25-L28",
           "version": "repo-lines-v1:sha256:1006a3fc2db124af102728cd421002bae330c5e43d6bbf60dfa973db6c2f8a13:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFhYTNjMDc1NzBmMjA2NTk5ZmU0OTFhYmJiZmYxNjM3ZmRkOGQ4MTdlOGMxYmZkNjViMWE0ZWZkOGQyYWRkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFkMDgyMTQ3Njc4YTRjMzMxYzkwNzM4MmNiOWFlOGZmZjM2NzgyNmVmYzI1NThhOTFkNzMzZmViN2M0NTcyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc0YzkzZTEwYTkyMTMzMWYxMzQ1OTc5ZDg2M2Y3OWUyMmQwYjc5ZmZhNzZmMzg3OTNhNTI4NDlkODZhNjA0ZSJ9"
         }
       ]
     },
     {
       "id": "claim_e51230c5f96a4afc8b1acba066315dc9",
-      "statement": "Au démarrage, un processus root avec PUID défini donne le dossier de logs et ses fichiers à PUID:PGID puis passe sous cet utilisateur ; s'il ne peut pas changer d'utilisateur, il avertit et reste root.",
+      "statement": "Au démarrage, un processus root avec PUID défini donne les fichiers HellPot* du dossier de logs (et le dossier seulement s'il ne contient rien d'autre) à PUID:PGID puis passe sous cet utilisateur ; s'il ne peut pas changer d'utilisateur, il avertit et reste root.",
       "evidence": [
         {
-          "resource": "repo://internal/config/privdrop_linux.go#L14-L45",
-          "version": "repo-lines-v1:sha256:3434b7199a1420b536334e2cdcbad1d17165bd61af398ce905366a28e3c93347:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNmMTMyY2E1ZTJmZGIxMTMxNjE5ZDAwNWJjOGNmNmU1ZmIwMjAzMjVlOGQwYTI2NGNiY2MzMTA3YWE5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
+          "resource": "repo://internal/config/privdrop_linux.go#L15-L71",
+          "version": "repo-lines-v1:sha256:def5e5f5efda49dbd6b6a816618ad1de66d0ba8206eea5acfb7844a1d03025dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOGE4ZjAzOTUyMjRhM2JkZWEyZjY2MzE5YTY2MTE0YjUwNjZhM2RiMWMzNDBkOTRmYzhmYzI0ZDk1ZDY4YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
         }
       ]
     },
@@ -109,18 +109,18 @@
       "statement": "Le fork corrige les niveaux de log : sans debug ni trace, le niveau global est info, donc les lignes debug et trace (y compris les messages debug de fasthttp) ne sont plus écrites.",
       "evidence": [
         {
-          "resource": "repo://CHANGELOG.md#L29-L29",
-          "version": "repo-lines-v1:sha256:8864ff53be82d7caf1a51a632a26b4deda0d287117c13d4f9bf4a9a7eb9e9e4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODg2NGZmNTNiZTgyZDdjYWYxYTUxYTYzMmEyNmI0ZGVkYTBkMjg3MTE3YzEzZDRmOWJmNGE5YTdlYjllOWU0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg2NGZmNTNiZTgyZDdjYWYxYTUxYTYzMmEyNmI0ZGVkYTBkMjg3MTE3YzEzZDRmOWJmNGE5YTdlYjllOWU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM5MTkxMzcyNDdhYmU1ZjE5ZDQ4MTE4YmNiMTVkZjE1ZGIwOTVlOWZhNWMyOWU0ZmQ5ZjczOTZhMGE2ODcyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDgwZjk0MjI2ZDcyMTBkNTQzZWUyZGE4OTYwN2YzYzc2MzFlMjEwOWZiNDRlNGNjMzA0NDFiZjNkMTE1MmVmZSJ9"
+          "resource": "repo://CHANGELOG.md#L27-L27",
+          "version": "repo-lines-v1:sha256:8864ff53be82d7caf1a51a632a26b4deda0d287117c13d4f9bf4a9a7eb9e9e4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODg2NGZmNTNiZTgyZDdjYWYxYTUxYTYzMmEyNmI0ZGVkYTBkMjg3MTE3YzEzZDRmOWJmNGE5YTdlYjllOWU0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg2NGZmNTNiZTgyZDdjYWYxYTUxYTYzMmEyNmI0ZGVkYTBkMjg3MTE3YzEzZDRmOWJmNGE5YTdlYjllOWU0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDM2MjA5NDYyYzBmOTIyZTJmYzBjMDA0ZGE5YjczMzk1MGIyMWNlMThkYzhiNTNiNjczZGZmOTQ2YzBjZmIyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU5NTg4NzY0ZDM4NThhY2M3YjI3MjNmMzQwYzVjYjUyN2Y3MzAzODc3NjYxOTU1OTQ3NjYzNDNhZjlhMDhiMiJ9"
         },
         {
-          "resource": "repo://internal/config/config.go#L255-L264",
-          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+          "resource": "repo://internal/config/config.go#L261-L272",
+          "version": "repo-lines-v1:sha256:a144798d17f772d12051b9af41a10aece5e79b71029b68d1ff72143dfa5472e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjlkODFiNWFjNjVhN2Y3YTYyZTY3NTdjNDllNDI5MTkwZTc0NzIyODk5MzE4MjAyZGViNmE0OGFjMmE3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OTBlNzZkZjk5M2QxMTI0OWUxZTNlMDI5YTZjNzVkYjgyZDAyM2VjNzAzNGYzM2NlNDVlOWU4NWJiZjk5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-03T18:26:47.539Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T17:22:57.739Z"
   }
 }

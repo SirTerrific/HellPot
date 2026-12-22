@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/http/router_unix.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-12-03T18:30:19.123Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-03T18:30:19.123Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 ---
 
 # Limites de connexions et performance
@@ -40,6 +40,14 @@ Tous sont posés par `getSrv` dans [router.go](../../internal/http/router.go) et
 | `GetOnly` | actif | Seul `GET` est accepté |
 
 Aucun `WriteTimeout` ni `IdleTimeout` n'est défini : un client qui lit très lentement reste piégé aussi longtemps qu'il le souhaite, ce qui est le but.
+
+Un `max_conns_per_ip` ou `max_workers` illisible ou négatif arrête HellPot avec le code 1. En TCP, fasthttp écoute en **IPv4 seulement**.
+
+
+
+## Reverse proxy : désactiver la mise en tampon
+
+La réponse ne finit jamais. nginx met en tampon par défaut et écrit ce flux sur disque en consommant du CPU : ajouter `proxy_buffering off;` (avec Nginx Proxy Manager, onglet « Advanced » du proxy host).
 
 ## La limite par IP derrière un reverse proxy
 

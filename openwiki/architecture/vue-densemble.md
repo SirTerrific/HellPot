@@ -18,10 +18,10 @@ sources:
     resource: repo://internal/config/privdrop_other.go
   - id: openwiki-source-f4868503981e3b707b159bb2
     resource: repo://internal/extra/banner.go
-generated: { by: "claude-code", at: "2026-12-03T18:26:47.539Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-03T18:26:47.539Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 ---
 
 # Vue d'ensemble de l'architecture
@@ -47,7 +47,7 @@ Tout le démarrage a lieu dans la fonction `init()` de `cmd/HellPot`, avant `mai
 1. **Version** : si le linker a fourni `main.version`, `config.Version` reçoit cette valeur **sans son premier caractère** (le `v` d'un tag comme `v1.2.3`). Sinon `config` utilise le hash court (7 caractères) du commit lu dans les informations de build, ou `dev`.
 2. **`config.Init()`** : analyse des options de ligne de commande, chargement du fichier, surcharge par variables d'environnement. Détails dans [Chargement de la configuration](../configuration/chargement-et-reference.md).
 3. **`--banner`** : si demandé, affiche la bannière et quitte avec le code 0, sans démarrer de logger.
-4. **Logger** : avec `docker_logging`, les logs JSON vont uniquement sur la sortie standard (couleurs coupées) ; sinon le dossier de logs est créé, puis un fichier de log est ouvert (si l'ouverture échoue, HellPot avertit et journalise sur la console seule) et la console reçoit en plus une version lisible. Juste avant d'ouvrir le fichier, `StartLogger` appelle `dropPrivileges` : sous Linux, un processus root avec `PUID` défini donne le dossier de logs et ses fichiers à `PUID`:`PGID`, puis passe sous cet utilisateur (sur les autres systèmes cette fonction ne fait rien). Voir [Journalisation](../operations/journalisation.md) et [Image Docker](../operations/docker-et-publication.md).
+4. **Logger** : avec `docker_logging`, les logs JSON vont uniquement sur la sortie standard (couleurs coupées) ; sinon le dossier de logs est créé, puis un fichier de log est ouvert (si l'ouverture échoue, HellPot avertit et journalise sur la console seule) et la console reçoit en plus une version lisible. Juste avant d'ouvrir le fichier, `StartLogger` appelle `dropPrivileges` : sous Linux, un processus root avec `PUID` défini donne les fichiers `HellPot*` du dossier de logs à `PUID`:`PGID` (et le dossier lui-même seulement s'il ne contient rien d'autre), puis passe sous cet utilisateur (sur les autres systèmes cette fonction ne fait rien). Voir [Journalisation](../operations/journalisation.md) et [Image Docker](../operations/docker-et-publication.md).
 5. **Bannière** : sous Windows ou avec `nocolor`, une simple ligne `HellPot <version>` ; sinon une bannière ANSI décompressée à partir d'une chaîne embarquée, dont les couleurs sont tirées au hasard avec `crypto/rand`. Le tirage (`rc`) calcule l'indice en `uint32` (`ru() % uint32(len(s))`), pour ne pas produire d'indice négatif sur les builds 32 bits (386), où l'ancien calcul faisait paniquer le démarrage.
 6. **Lignes de démarrage** : le fichier de configuration (`caller: config`), le fichier de log (`caller: logger`), puis les messages `debug enabled` et `trace enabled`, écrits seulement si le niveau correspondant est activé.
 

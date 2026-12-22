@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6aa5492bde81abc8426e1474f068aa4c5eb9feda43fe22e9b541e1ef6cf0655c",
+  "pageVersion": "sha256:7c590dcd08784d88f556d4ee69a7537a4bc449d4106396b07fcd241413edd7af",
   "claims": [
     {
       "id": "claim_f038abc51fc64e0d8998d4367860ce4f",
-      "statement": "La limite de connexions par IP est configurable par performance.max_conns_per_ip (défaut 10, 0 = illimité) et conserve 10 quand la clé est absente, y compris avec -c.",
+      "statement": "La limite de connexions par IP est configurable par performance.max_conns_per_ip (défaut 10, 0 = illimité) ; une valeur illisible ou négative arrête HellPot.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L233-L238",
-          "version": "repo-lines-v1:sha256:682153abafe96f705e64e64277e4fc37ab8ae66d1cdf15108fd3450f95f0664e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ViNzAyNTc1OTNkYTA2ZjY4MmEzZGRkYTU0YTlkMjYwZDRmYzUxNGY2NDUyMzdmNWNhNzRiMDhmOGRhNjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU5ZTNkYjdlZTJmNzZjYWQ0ZTk2NDc0NGFiOGY0MzZjM2ViMzEzMDhmZTIyZjI4ZGZiYTMzODFlZjA1OTBlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYwYzdjOTc5NmRkNTM5MTRlN2EyOWU5MDA5NzdjOTBmYzljY2I1MTU3MjYyYjkwMGNhZDQxNDc5NjM3OTgzZCJ9"
+          "resource": "repo://internal/config/config.go#L170-L177",
+          "version": "repo-lines-v1:sha256:6be2133122ce277508454192d96d1ad97c4a890f9a93d5ebd1edb0433237cb3a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FlODI4ZGM2ZWE1MGRlZmM0OTU0YTVjYWQyOWJjYTdhZmYzMGMwZDY0OWNmNGIyMzlmZTcwNjFkNTE4MjYwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJiZTdlNGUxNDdkZDA3Njc5ZDNjY2FkYzVjMTcwMzVmYzA1ZTIyMTAwYmMyM2ExMTZiZjcyODRiMzJjMDcwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWQwZTE1MWQ3YTdhOWEzMDU4OWUzOGRkZjU4ZWE2YmE0NTZiNGUxMWU5MjNmOTU2NGYyMTk0YTUzY2YzOTdjYSJ9"
+        },
+        {
+          "resource": "repo://internal/config/config.go#L191-L229",
+          "version": "repo-lines-v1:sha256:0916e6d0695c2e679218dec3295dafd6afb5bb69decc7f7701a3f686d1cc1425:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYjEyZjFjNTAzMWNhOTllY2IyYWI3NTEzNzA1NjRiZTgyNzRlZjU1MzZkZjcyMzkwNmRlOTMzZGRkMjU4ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZWRiMmE5YmI5OWM5MDFkNzc2NzY0OTJiM2FjOTRmNzI2YmQzNDc5NGUxMjJiOTVmNjhhNGM5MTgzYjI0YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMzY5YWQ2YjllZTY3ZTJkOWJhOWJkMGFlNDUzN2VhZWNjMGRkYmJiZjE5NTg5M2MxYjA3N2JmY2E2NTQ0MDMifQ"
         },
         {
           "resource": "repo://internal/config/defaults.go#L42-L46",
@@ -25,7 +29,7 @@
       "statement": "Le serveur fixe ReadTimeout à 5 s, MaxRequestBodySize à 1 Mio, DisableKeepalive et GetOnly, et définit MaxConnsPerIP depuis la configuration ; aucun WriteTimeout ni IdleTimeout n'est défini.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L87-L112",
+          "resource": "repo://internal/http/router.go#L80-L105",
           "version": "repo-lines-v1:sha256:ee2e263ddbc1f476633d391f679e09de42172fa522152270e2a6eef096436a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDVmZmNiNWYxMGU1ODZlZGRlMDkwMjkzMTQwZTZjOTQ4YzMyNTllNTQ2ZDVkODQ2YWIxMjNkNjFjNDY0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MTBjMWZkMzc0NzQxNWZjOWU1ZjVlYTQxMmI0MzM0MzA0OGY5NjQ5NjI2MjE1YTgzYjUzYTRjMjlmYWE3ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzZmQyYWUzMjBmNzY0Mjc4OWMwM2UzYTZmNjhmNDBiNmRlNTgzNTNkODE4YjNkZjQ1MzcwZjQxMDk0MzU1NDMifQ"
         }
       ]
@@ -35,11 +39,11 @@
       "statement": "La concurrence du serveur vaut fasthttp.DefaultConcurrency tant que restrict_concurrency est inactif ; max_workers n'est utilisé que s'il est actif.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L80-L84",
+          "resource": "repo://internal/http/router.go#L73-L77",
           "version": "repo-lines-v1:sha256:b9c69459d8656db9e27243c5b688f98144aa471e4c16055f0872a58fc7404a6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmUyNjJmYWI4MzE3NzRlMWExZjMxOGM2MTY1ZTI3ZmRmYWFmMDAwZGYzODY5M2MyMDE0ZDZlNDNjNDFlNmIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZjNWQ4ZWM3ZDUzYTkxOTMzMjU2NjNkYzBlN2NiZmJkODNlODdkZjc3ZTFjOTY2YjY2NTdmZTY1Nzg0MGUwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAzZjQ0MGY1ZDRmMTU2MDgwNDc3MWI3YTUyZGMzMjVlYjU0YmJkOGU1YzJmM2U3N2U5ODdhZGVhODY5ZWY5NyJ9"
         },
         {
-          "resource": "repo://internal/http/router.go#L99-L102",
+          "resource": "repo://internal/http/router.go#L92-L95",
           "version": "repo-lines-v1:sha256:25a27dcc36ead1d34fe9cbb704a35fce94fd2f1e6ffa02661af70aba988aa233:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYzMmNlMTRkOWZjMDRkMzIxNGVkZDFhMWMzOTYxNzY5M2I5ODUxYTljMzdkNzE4ZWVhMmU1ODcxNGQyMDY1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0ZTI5NzE2ZmQyMGZhNGI4NGUzYjU5YzRkNWFjYWMyNWM4NDRhNGMzM2QxMTQ5YjJiMWQ5YmZmNzBjNTI3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI3YTk2MTY0NmI5MmM3MTNjNjlmNWNhNTgyM2UwNDQzZDNhMTg3YmZmNGUxYTVhZTY5NDUxMjMwZjcyZGNmMCJ9"
         }
       ]
@@ -49,7 +53,7 @@
       "statement": "La limite MaxConnsPerIP est passée depuis config.MaxConnsPerIP au fasthttp.Server partagé par le mode TCP et le mode socket Unix ; en socket Unix elle n'est pourtant pas appliquée (constaté : avec max_conns_per_ip = 2, cinq connexions simultanées reçoivent toutes 200), car fasthttp ne compte que les connexions ayant une adresse TCP.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L98-L101",
+          "resource": "repo://internal/http/router.go#L91-L94",
           "version": "repo-lines-v1:sha256:48676da435e4f3adbe53ba6bb5edfe612a8097e4730741c7c88a64e91890d34a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcwYzBmNjQ1Mjg0OTY3NDM3Njc5M2QzOTE3YWUwMzQ4Njk3ZjA1MDYwYzFmMWZhOTNlMTZlYzNjZjM0NzFjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODBlZTNiZDhkMzQ4NjBjOWE2ZTdhNDk0NWY3OTllOTUzYWI0NmU5ODM2NjQ0ZWRhNWM2Zjg5YzQ4MDE5MzIzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWZiZDBiN2UzZWFiYjVmZTg4ZjUyYmJiZWU0OWE0NmJmNGE3ZjliNzNlMDhhYTYyZmYzNDJjMzM5ZmM3NmJhMSJ9"
         },
         {
@@ -63,7 +67,7 @@
       "statement": "Le pool de buffers de heffalump a été supprimé car il n'était pas utilisé (bufio.Writer implémente io.ReaderFrom), ainsi que le paramètre buffsize de NewHeffalump.",
       "evidence": [
         {
-          "resource": "repo://heffalump/heffalump.go#L23-L28",
+          "resource": "repo://heffalump/heffalump.go#L24-L29",
           "version": "repo-lines-v1:sha256:b9566d9c98fb107a0331c13a4ad15eeeb666b3ded426ce0fb40905eaa16e8f19:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThlNTY4Nzk1MjU3MTMwZmI5Y2I3ZWJiNTZkMGJkMTY1NGRhZTg2ZjY3ZDcwODIyYmIwMTA4N2UxMDAxYWUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDhiZGQxYTFmY2NmODE2NGEyMmNlYzdhMzYzOTU0OWIwODU3NTAwYjgwYjRmZDY5ZDRkMGE5ZmNjZDVmOGNhNiJ9"
         }
       ]
@@ -73,8 +77,8 @@
       "statement": "Les refus HTTP 429 dus à MaxConnsPerIP sont journalisés au niveau debug par fasthttp, donc visibles seulement avec debug ou trace activé.",
       "evidence": [
         {
-          "resource": "repo://internal/config/config.go#L255-L264",
-          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+          "resource": "repo://internal/config/config.go#L261-L272",
+          "version": "repo-lines-v1:sha256:a144798d17f772d12051b9af41a10aece5e79b71029b68d1ff72143dfa5472e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjlkODFiNWFjNjVhN2Y3YTYyZTY3NTdjNDllNDI5MTkwZTc0NzIyODk5MzE4MjAyZGViNmE0OGFjMmE3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OTBlNzZkZjk5M2QxMTI0OWUxZTNlMDI5YTZjNzVkYjgyZDAyM2VjNzAzNGYzM2NlNDVlOWU4NWJiZjk5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
           "resource": "repo://internal/http/router.go#L1-L20",
@@ -84,7 +88,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-03T18:30:19.123Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T17:22:57.739Z"
   }
 }

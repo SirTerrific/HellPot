@@ -6,6 +6,8 @@ tags: [http, fasthttp, routage, robots-txt, socket-unix]
 sources:
   - id: openwiki-source-c34322bad84de7b6c0a25de1
     resource: repo://cmd/HellPot/HellPot.go
+  - id: openwiki-source-a8910515ddd14810ad43f5c1
+    resource: repo://internal/config/config.go
   - id: openwiki-source-a9ca8194716b05765ae68c77
     resource: repo://internal/http/robots.go
   - id: openwiki-source-5dcbf61c5847f06737a58a9d
@@ -16,10 +18,10 @@ sources:
     resource: repo://internal/http/router_windows.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 ---
 
 # Serveur HTTP, routage et piège
@@ -39,6 +41,8 @@ Seules des routes `GET` existent. Par ailleurs le serveur est configuré avec `G
 
 Le handler génère le fichier à chaque requête : `User-agent: *` puis une ligne `Disallow: /<chemin>` par entrée de `paths` (le `/` initial est exigé par la RFC 9309 et correspond aux routes du routeur), avec des fins de ligne `\r\n`. Il journalise `SERVE_ROBOTS` au niveau debug. L'intérêt est de rendre les chemins du piège « interdits » : seuls les robots qui ignorent le fichier y tombent. Le contenu est écrit avec `fmt.Fprint` et non `Fprintf`, de sorte qu'un `%` dans un chemin configuré ne corrompt pas la sortie.
 
+Dans `paths`, un `/` initial est retiré au chargement (`/wp-login.php` et `wp-login.php` sont équivalents) et les doublons ainsi créés sont supprimés. En TCP, `ListenAndServe` de fasthttp écoute en **IPv4 seulement** : `bind_addr` doit être une adresse IPv4, et les clients IPv6 passent par un reverse proxy.
+
 ## Traitement d'une requête piégée
 
 Le handler `hellPot` enchaîne :
@@ -46,7 +50,7 @@ Le handler `hellPot` enchaîne :
 1. **Identité du client** : `REMOTE_ADDR` est la valeur de l'en-tête nommé par `http.real_ip_header` s'il est présent et non vide, sinon l'adresse TCP du pair. L'en-tête est cru tel quel : voir [CI, sécurité et releases](../operations/ci-securite-et-releases.md).
 2. **Liste noire** : si le `User-Agent` contient (comparaison `strings.Contains`, sensible à la casse) l'une des chaînes de `uagent_string_blacklist`, la requête reçoit `404 Not found`, avec une ligne de log de niveau trace `Ignoring useragent`. Le client n'est pas piégé.
 3. **Log `NEW`** (niveau info) avec `USERAGENT`, `REMOTE_ADDR`, `URL`. Si `trace` est activé, le champ `caller` (le chemin) est ajouté.
-4. **Flux** : le corps de la réponse est un `SetBodyStreamWriter` qui rappelle `heffalump.WriteHell` jusqu'à la première erreur, additionne les octets écrits, puis journalise `FINISH` avec `BYTES` et `DURATION` (en millisecondes). Une erreur d'écriture est journalisée en trace sous `END_ON_ERR`. Voir [Journalisation](../operations/journalisation.md).
+4. **Flux** : la réponse est annoncée en `Content-Type: text/html; charset=utf-8` et son corps est un `SetBodyStreamWriter` qui appelle `heffalump.WriteHell` une fois (le flux ne s'arrête que sur une erreur d'écriture), puis journalise `FINISH` avec `BYTES` et `DURATION` (en millisecondes). Une erreur d'écriture est journalisée en trace sous `END_ON_ERR`. Voir [Journalisation](../operations/journalisation.md).
 
 ## Paramètres du serveur fasthttp
 

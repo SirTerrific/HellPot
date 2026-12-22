@@ -20,10 +20,10 @@ sources:
     resource: repo://internal/http/router.go
   - id: openwiki-source-012f2c78e3b1446dfc35803f
     resource: repo://Makefile
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 ---
 
 # CI, sécurité et releases
@@ -44,7 +44,9 @@ Dans l'ordre : `go vet`, `gosec`, `go test -race`, `go build`, `govulncheck`. Le
 
 `gosec` signale la règle G115 (conversion d'entier) sur le tirage aléatoire de la bannière ; la ligne concernée de `internal/extra/banner.go` porte un commentaire `#nosec G115` qui explique que la liste de mots est courte et fixe, donc que sa longueur ne s'approche jamais de `MaxUint32`.
 
-Le test unitaire exécuté, avec le détecteur de concurrence, est celui de [heffalump](../architecture/moteur-markov-heffalump.md). Le Dockerfile rejoue `go vet` et `go test` avant de compiler.
+De même, `internal/unpack/unpack.go` porte `#nosec G110` (bombe de décompression) : l'entrée est une constante embarquée dans le binaire, jamais une donnée d'utilisateur.
+
+Les tests, exécutés avec le détecteur de concurrence, couvrent [heffalump](../architecture/moteur-markov-heffalump.md), la configuration, la bannière, `internal/unpack` et le format des lignes de log d'une requête (`internal/http/logformat_test.go`). Le test de changement de propriétaire des logs ne s'exécute que sous root, donc dans le build Docker. Le Dockerfile rejoue `go vet` et `go test` avant de compiler.
 
 ## Mise à jour des dépendances
 

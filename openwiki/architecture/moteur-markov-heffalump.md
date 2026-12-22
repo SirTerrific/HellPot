@@ -4,8 +4,8 @@ title: Moteur de chaînes de Markov (heffalump)
 description: Comment le package heffalump fabrique le flux de texte infini envoyé aux robots, de la décompression du texte source à l'écriture dans la réponse HTTP, et comment il s'arrête quand le client part.
 tags: [heffalump, markov, streaming, tarpit]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-02T04:26:17.856Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T17:22:57.739Z
 sources:
   - id: openwiki-source-a97afb7f0fe6ba7d781c5467
     resource: repo://heffalump/heffalump_test.go
@@ -15,7 +15,7 @@ sources:
     resource: repo://heffalump/markov.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-12-02T04:26:17.856Z" }
+generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 ---
 
 # Moteur de chaînes de Markov (heffalump)
@@ -37,17 +37,17 @@ Le texte source est *La Naissance de la tragédie* de Nietzsche (en anglais), co
 ## Génération
 
 - `Get(w1, w2)` choisit un suffixe au hasard parmi ceux de la paire, avec `math/rand`. Ce n'est pas un générateur cryptographique, ce qui est assumé (commentaire `#nosec` pour gosec G404). Si la paire est inconnue, il renvoie la chaîne vide.
-- `Read(p)` implémente `io.Reader` : il enchaîne les appels à `Get`, copie chaque mot suivi d'un saut de ligne dans `p`, et remplit toujours `p` entièrement : le dernier mot est coupé s'il ne tient pas. Une lecture de 0 octet ferait abandonner `bufio` avec `io.ErrNoProgress` après 100 essais, et le flux repartirait de zéro (nouvel en-tête HTML) environ tous les 4 Ko. Il ne renvoie **jamais** d'erreur ni `io.EOF` : la source est inépuisable.
+- `Reader()` renvoie un `io.Reader` propre à un flux : il enchaîne les appels à `Get` et **garde sa position** dans la chaîne (les deux derniers mots) d'une lecture à l'autre. Sans cela, le document recommençait par la même ouverture (`<!DOCTYPE ...`) tous les 4 Ko. Chaque mot est suivi d'un saut de ligne ; `p` est toujours rempli entièrement, et un mot qui ne tient pas est terminé par la lecture suivante. Il ne renvoie **jamais** d'erreur ni `io.EOF`. Un `Reader` ne doit pas être partagé entre goroutines ; la table derrière lui peut l'être. Parcourir toute la table coûte plus de CPU par octet que l'ancien code, qui restait sur les mêmes états.
 
 Quand la chaîne atteint la fin du texte, `Get` renvoie des chaînes vides. D'après le code, l'état redevient alors `("", "")`, c'est-à-dire la paire de départ, et la génération reprend depuis le début du texte.
 
 ## Écriture dans la réponse : `WriteHell`
 
-`WriteHell(bw *bufio.Writer)` écrit d'abord l'en-tête `<html>\n<body>\n`, puis appelle `io.Copy(bw, h.mm)`. Comme `MarkovMap.Read` ne finit jamais, cet appel ne rend la main que lorsqu'une **écriture échoue**, c'est-à-dire en pratique quand le client s'est déconnecté. Il renvoie alors le nombre d'octets écrits et l'erreur de `io.Copy` (le flux est donc continu, avec un seul en-tête HTML, et la boucle du routeur s'arrête sur cette erreur).
+`WriteHell(bw *bufio.Writer)` écrit d'abord l'en-tête `<html>\n<body>\n`, puis appelle `io.Copy(bw, h.mm.Reader())`. Comme ce flux ne finit jamais, l'appel ne rend la main que lorsqu'une **écriture échoue**, c'est-à-dire en pratique quand le client s'est déconnecté. Il renvoie alors le nombre d'octets écrits et l'erreur de `io.Copy`.
 
-La fin du flux est signalée par l'erreur renvoyée par `WriteHell` : la boucle du routeur rappelle `WriteHell` tant qu'il ne renvoie pas d'erreur, et s'arrête sur la première en journalisant `END_ON_ERR` puis `FINISH`. Si le client part avant l'écriture complète de l'en-tête, l'erreur vient de l'écriture de l'en-tête (le `bufio.Writer` conserve son erreur). Voir [Journalisation](../operations/journalisation.md).
+Le routeur appelle `WriteHell` **une seule fois** par requête ; si une erreur est renvoyée il journalise `END_ON_ERR`, puis `FINISH`. Si le client part avant l'écriture complète de l'en-tête, l'erreur vient de l'écriture de l'en-tête (le `bufio.Writer` conserve son erreur). Voir [Journalisation](../operations/journalisation.md).
 
-Une panique survenue pendant l'écriture est interceptée par un `recover` : elle est journalisée au niveau `error` avec le message `panic recovered!`, et ne fait pas tomber le processus.
+Une panique survenue pendant l'écriture est interceptée par un `recover` : elle est journalisée au niveau `error` avec le message `panic recovered!`, et ne fait pas tomber le processus ; `WriteHell` la renvoie alors comme erreur.
 
 ## Pas de pool de buffers
 
@@ -55,4 +55,4 @@ Une version antérieure gardait un `sync.Pool` de buffers de 100 Kio passé à `
 
 ## Vérification
 
-`heffalump_test.go` contient l'unique test du projet : il écrit dans un `Writer` qui échoue après 64 Kio (simulation d'un client qui raccroche), rejoue la boucle du routeur, et vérifie que (1) la boucle se termine, (2) des octets ont été écrits, (3) la sortie commence par l'en-tête HTML. Il est exécuté par le Dockerfile et par la CI ([CI, sécurité et releases](../operations/ci-securite-et-releases.md)).
+`heffalump_test.go` vérifie, avec un `Writer` qui échoue après une limite (simulation d'un client qui raccroche) : la fin sur erreur, un seul en-tête HTML, un document qui ne recommence pas à chaque lecture, et des mots coupés entre deux lectures correctement terminés. Il est exécuté par le Dockerfile et par la CI ([CI, sécurité et releases](../operations/ci-securite-et-releases.md)).

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:507d02b26ebaabd519e0b0f4c70b002ee9ae9e6fff4501cf9bb0c0d315634d8f",
+  "pageVersion": "sha256:7487be5e626a6d44f40414840ae93c9fdf82ba538a5aca01ae15e21ff47554d2",
   "claims": [
     {
       "id": "claim_41af01437dbc424cb775d3281f0701e7",
@@ -61,16 +61,8 @@
       "statement": "Les lignes de requête sont NEW (info), FINISH (info, avec BYTES et DURATION), END_ON_ERR (trace, avec error) et 'Ignoring useragent' (trace), tous avec USERAGENT, REMOTE_ADDR et URL.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L36-L42",
-          "version": "repo-lines-v1:sha256:6575e91eb194916f4fe4ae9c1224b41d2d44837dd29fb654c1b2ef63b2066d82:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMxYzJkMTY3MThiNmU0N2I1MDJmOGM4OWY1YTI2ZDYzODBkMjc0ZWFkYjRhNTkxYTFjODkwNGEyMTg4YWE1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmM0OTFhNzJjNzE1ZWQ1MzAwOTUyYTllZWZjZDIwOTJmNzVhYWFlOTU4ZWU1MDhiNmM1OWQ3NGRiNmEzNzdjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc2OGFmNTAwMWRmZTBlODAxNTVmNGQ1M2RlZDUzZDkxNDkwOTIzN2NlNWQ5ZjdjNDgwODliYmJkOWM2NzE0YyJ9"
-        },
-        {
-          "resource": "repo://internal/http/router.go#L42-L48",
-          "version": "repo-lines-v1:sha256:d4ac72c0be94e86699528566e9d374f5d3544ee91bad698abc30730749e0f995:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMxYzJkMTY3MThiNmU0N2I1MDJmOGM4OWY1YTI2ZDYzODBkMjc0ZWFkYjRhNTkxYTFjODkwNGEyMTg4YWE1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY4YjQ0OWU5NWUzZTZhNDZkYzkxYWU0ZDRiMmQ4NDA4ZTM4MGM3ZmEzYTEwYTRlODIyZTViNDg3N2FmZmZiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2MxZTRkOWIxYzRkZjJjODFmZmFiYTQxZGJjMTM1ZTc5OTJlMDNhNWZjYmZjZDBkNDgxODJhMDM0MDE5NmM5OSJ9"
-        },
-        {
-          "resource": "repo://internal/http/router.go#L53-L76",
-          "version": "repo-lines-v1:sha256:f69651243f15ea54784fdb5b9b1cbe729a8cdfde5035469e986e8a743f11ace7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YTliNWU5MDE5YzhkYjg3ODNlYzljM2ZlYmIwYTJjOTg2MmY2MWEwNWMzMDhmZTg5NWU0YTliZWQwM2VkYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYTVkZTUwMWFlYjVmYmVkMTgyMmIzZTY0MjYwYzBhNjRiYjA2MzQzNzE4NGM4M2MwMWNkOWU4MmJjZThlMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmYzVkOGVjN2Q1M2E5MTkzMzI1NjYzZGMwZTdjYmZiZDgzZTg3ZGY3N2UxYzk2NmI2NjU3ZmU2NTc4NDBlMGQifQ"
+          "resource": "repo://internal/http/router.go#L29-L71",
+          "version": "repo-lines-v1:sha256:649bb9f282343d154648b61201d04ed783dba1fd05b8602487b27e5d41d2f5b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NWI1NjgzODQ4MGE3N2QzYmY4YTc2NDRmMjcyYjIyNGVjYzU3OGM2NTVjYmViY2M0MTBjZDQ4YjgxZmM2NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjY2JlODZjMDgyZDZlODEzZmU1MjhiNGE5MjljM2EyYmUzNTU1Yjg5OGE0YjQxZWQ2NmJiNzU4N2ZjZGZlZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjOWM4MWRiZjVhMGEwMTJmYWQ3YzFlYTY5NGEwNzljMDhiNDM5MDA0NzMwMjgwODg4OGIyZmQwZWM2MTdhMzUifQ"
         }
       ]
     },
@@ -89,11 +81,11 @@
       "statement": "Le routeur journalise 'Add route' et 'Catch-All mode enabled...' en trace, 'Listening and serving HTTP...' en info avec l'adresse ou le chemin du socket dans caller, et une erreur fatale si unix_socket_path est vide.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L125-L133",
+          "resource": "repo://internal/http/router.go#L118-L126",
           "version": "repo-lines-v1:sha256:8e28d45fb8704800961c0a049ac8e8ce92d4c73c0da5e67c6aa2a22edbe07b31:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZkNmYzODQyYjg5NDQwZmVhODJkNWYyYTVkN2VjMDdhMzMwMjIxMWIzMmI4MzM0YTYyNGY3NjQ3MDM5ZDE3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM3NmExOWZlMDVhMzkwM2U4ZGE0ZDQ1YTJjNmJjOWI0YjQ2YWUwMWZhYzdkYzEwNGQxNjg1ZWUxZTQ3YTk5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTlhYWZlMWRmMjVmNDQ5NjQ1Y2RhN2Q1NjVkYWFkNTI1OGU4Zjk2YTg2ZWM2Y2E3ZTk2ODE1ZWM4ZDMyZGMxYyJ9"
         },
         {
-          "resource": "repo://internal/http/router.go#L138-L148",
+          "resource": "repo://internal/http/router.go#L131-L141",
           "version": "repo-lines-v1:sha256:2a56fdb8f5a61a3c6a6a5b097f8c2bcc0fde38f368aaf133ffb03a5ee6b05e99:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NDY1OWYwZmUxYmVlMzVkZDBlNGQ5NGYzZTQ4ZjBjOWJjOTE1ZWEwNzkzNTQ5ZTRmY2E5MmEzM2VmM2FiZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmN2NmODFkMmRkODM3MTRmZjQwMDIxYWIwNjdmYTEwY2NiMGQzN2UxYTFhOGIzY2I4ZDliMmFhZjYyZjFmN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNWIyMzg3MDI1NDQ5MWZlM2QwNDhmMDVhNGRhMTZhZWZmNDE1ODRiYzBkNjdlYWM2Yjc0Yzc1ZmNhMGZjNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
@@ -103,7 +95,7 @@
       "statement": "Les messages internes de fasthttp passent par le même logger car le serveur reçoit Logger: log.",
       "evidence": [
         {
-          "resource": "repo://internal/http/router.go#L109-L111",
+          "resource": "repo://internal/http/router.go#L102-L104",
           "version": "repo-lines-v1:sha256:dc260d78cf6667c6ae44336ec328c63f2c5df19fe7bc572777435af94d5c2316:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZhMzA4MGI2N2Y1Y2VlOTEwNzkwM2ZkZTVjYjVmOTJiYzVkNDU5NTQ0NDc1MjZmNTI1NzE4YjBjOWE2NzEwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjdjZGE4MmRhNjA2MjM4ZTA1ZTYyMzk5NTY5YzVlZTAzOTkzNDE5NjQ4YWU1ZDQzYTJiZjhjZDYzNDdmODI2MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjVlY2Q0NmRlYjY3NTc2NjBlMjJmN2E1MWRhNGNjZjZkYzczZDIwODJlZTAxODAzZGRlYzQ2MjJiZjBkOTEyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGExN2E5NzI1ZGM5OWVlM2ZmYjg3MTcxMDE3YTA0YTMxMmY2YjJjZTFiNWUwZWRmM2FiYTUxNmJjMDk1OTVjNSJ9"
         }
       ]
@@ -113,12 +105,12 @@
       "statement": "Le niveau global de zerolog vaut info par défaut, debug avec debug (ou --debug/-v) et trace avec trace (ou --trace/-vv) ; avec debug = false et trace = false les lignes debug et trace ne sont plus écrites, contrairement à l'upstream.",
       "evidence": [
         {
-          "resource": "repo://internal/config/arguments.go#L13-L13",
-          "version": "repo-lines-v1:sha256:1ac6ce7024cdf85865f4d74a6d6a7373d9f9204fed6f725da129a0bd800f4513:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjNmNlNzAyNGNkZjg1ODY1ZjRkNzRhNmQ2YTczNzNkOWY5MjA0ZmVkNmY3MjVkYTEyOWEwYmQ4MDBmNDUxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdlMzEzZTQwMzUyYTc5ZTNhNTAzYTI0YTZmYzA3NjBmMjk3ODlmMzBlM2Q2ODRhZjY5YmI2NmI1YzdjNDYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ4OWJmZmQ3MTEzMTdhYmE0OTQxYWJiMmI2N2ViM2RkMWM0ZjIxNjM4OWJlMTE3YTJhNjUxZTYzMzBlZGZiNCJ9"
+          "resource": "repo://internal/config/arguments.go#L17-L44",
+          "version": "repo-lines-v1:sha256:96a3ab9bc4d71b8c9d49e9f7e1ff5fead7ed532cd644e289dd38a7a32e1edfb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMTIwMGVjZmQ4YWY1ZjA5NjY0NjM5NWUxOTJhM2YzMGE3M2JjYTZmYjJkMmM4NWEzYzg3ZTQ5YzNiYzI2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNDZjOWYxMmE0NTU4NmY3NDUxN2M2ZTg0YTIyOGEwYTZhYTMyMjc2ZjUwNDQzOGJjOTk3MzM2MjJmMjhkMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://internal/config/config.go#L255-L264",
-          "version": "repo-lines-v1:sha256:1b4f53e38cb11d03cf0d4b231404182201ace9211491d79f842a42bb259cb806:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYTEzYThlNGJlMTM2ZTgwYTY5M2MxYTM5NjI4ZWE4Yzc3NDI5ODdjMTVmZTkwMDcxNDA4MmU5NjhmZDc3ODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZDE0YWIwYWE1MWYxMzBmMWU3NmUyMGJhMjBlNGQ3MzdkYjA2MjZlNTY2ZjhiNTBhOGIwYzk0MGExNjk3OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MjQyYTlhOGQ0NTIzMmRhZTkzNTU0M2E2NDdiYTU3NDI3ZTRmOWJiZTM4MGYzZTU0ODQxODVkZTBhY2Y3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMmZhYTUzNWJkMmVhM2Q1MmU3NDFlZDQ1NDQzNWI3ZmU0OWU4MzU4NmU5NDNkOThkODJiYmZiMjRkMWY1YzUifQ"
+          "resource": "repo://internal/config/config.go#L261-L272",
+          "version": "repo-lines-v1:sha256:a144798d17f772d12051b9af41a10aece5e79b71029b68d1ff72143dfa5472e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjlkODFiNWFjNjVhN2Y3YTYyZTY3NTdjNDllNDI5MTkwZTc0NzIyODk5MzE4MjAyZGViNmE0OGFjMmE3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OTBlNzZkZjk5M2QxMTI0OWUxZTNlMDI5YTZjNzVkYjgyZDAyM2VjNzAzNGYzM2NlNDVlOWU4NWJiZjk5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -134,7 +126,7 @@
     },
     {
       "id": "claim_9314eaa7e8f2432590a66e68a2ce0e40",
-      "statement": "Avant d'ouvrir le fichier de log, un processus root avec PUID défini donne le répertoire de logs et ses fichiers à PUID:PGID puis passe sous cet utilisateur ; en cas d'échec il affiche un avertissement et continue.",
+      "statement": "Avant d'ouvrir le fichier de log, un processus root avec PUID défini donne les fichiers HellPot* du répertoire de logs (et le répertoire seulement s'il ne contient rien d'autre) à PUID:PGID puis passe sous cet utilisateur ; en cas d'échec il affiche un avertissement et continue.",
       "evidence": [
         {
           "resource": "repo://Dockerfile#L32-L33",
@@ -145,14 +137,14 @@
           "version": "repo-lines-v1:sha256:91f7e00c74224b55e53f66819accba5a4f5cf9201f3da42ccfec2494a1a59488:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBkNzMyMjk1YWI0MzlkYWEwOTViOTE4M2NjNzRlNmI0ZjVkNmI4ZGRkNmMzNTQwMzBhMzExMmU3MmIzMmIxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2ExNzQzYjkzMzgyODk1NTUzMTIyZWQwMWM5M2Q4ZTMxODk2MzU1NDUyZjAwYzBlMjQ3OWRlOTc4Mzc3MTAyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM1N2QyNTcxYzZkMWJiNTZjYjE3NjBhYjVhNzk2NzYxMjkyNTQ3ZjIwMGE3ZWI3ZDdlOGU0NWE4YTNkZmNjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWM3OGQ4ODQ2YzViZGY5YTQyMGZkYmU0ZDIyMTVlZjUzNzUxZDM0MTcxNjQ0Y2JkZmM0MTJmNzE2ZjlhZmZhOSJ9"
         },
         {
-          "resource": "repo://internal/config/privdrop_linux.go#L14-L45",
-          "version": "repo-lines-v1:sha256:3434b7199a1420b536334e2cdcbad1d17165bd61af398ce905366a28e3c93347:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNmMTMyY2E1ZTJmZGIxMTMxNjE5ZDAwNWJjOGNmNmU1ZmIwMjAzMjVlOGQwYTI2NGNiY2MzMTA3YWE5ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
+          "resource": "repo://internal/config/privdrop_linux.go#L15-L71",
+          "version": "repo-lines-v1:sha256:def5e5f5efda49dbd6b6a816618ad1de66d0ba8206eea5acfb7844a1d03025dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOGE4ZjAzOTUyMjRhM2JkZWEyZjY2MzE5YTY2MTE0YjUwNjZhM2RiMWMzNDBkOTRmYzhmYzI0ZDk1ZDY4YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-03T18:26:47.539Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T17:22:57.739Z"
   }
 }
