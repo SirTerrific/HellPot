@@ -55,3 +55,31 @@ func TestWriteHellSingleStream(t *testing.T) {
 		t.Fatalf("html headers = %d, want 1", c)
 	}
 }
+
+// The chain must keep going across reads instead of starting the document over every 4 KB.
+func TestStreamDoesNotRestartOnEveryRead(t *testing.T) {
+	w := &failAfter{limit: 1 << 20}
+	_, _ = DefaultHeffalump.WriteHell(bufio.NewWriter(w))
+	if c := strings.Count(w.sb.String(), "<!DOCTYPE"); c > 20 {
+		t.Fatalf("document restarted %d times in 1 MiB", c)
+	}
+}
+
+// Reading in tiny pieces must give whole words: a word cut at the end of p continues in the next read.
+func TestStreamKeepsSplitWords(t *testing.T) {
+	mm := MarkovMap{}
+	mm.Add("", "", "alpha")
+	mm.Add("", "alpha", "beta")
+	mm.Add("alpha", "beta", "alpha")
+	mm.Add("beta", "alpha", "beta")
+	r := mm.Reader()
+	var got strings.Builder
+	p := make([]byte, 3)
+	for got.Len() < 22 {
+		n, _ := r.Read(p)
+		got.Write(p[:n])
+	}
+	if want := "alpha\nbeta\nalpha\nbeta\n"; !strings.HasPrefix(got.String(), want) {
+		t.Fatalf("got %q, want prefix %q", got.String(), want)
+	}
+}

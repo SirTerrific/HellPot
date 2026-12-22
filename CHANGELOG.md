@@ -1,51 +1,66 @@
 # Changelog
 
-This fork starts from upstream [yunginnanet/HellPot](https://github.com/yunginnanet/HellPot) at commit `0ba62c9`. No version has been tagged yet, so everything below is unreleased.
+This fork starts from upstream [yunginnanet/HellPot](https://github.com/yunginnanet/HellPot) at commit `0ba62c9`.
 
-## Unreleased
+Kept identical to upstream unless an entry below says otherwise: configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior, and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint).
 
-### Compatibility
-
-Configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior (except unix socket mode, see Fixed), and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint) are unchanged. The image user is now non-root, and `debug = false` / `trace = false` now really hide those levels (see Changed).
-
-Two differences in log *text*, both at debug or trace level and both coming from the updated fasthttp library, not from HellPot: `END_ON_ERR` now reports `fasthttputil: connection closed` instead of `connection closed`, and the "non-GET request" line now reads `fasthttp: non-get request received`.
-
-### Added
-
-- `performance.max_conns_per_ip` (environment variable `HELLPOT_PERFORMANCE_MAX__CONNS__PER__IP`): maximum simultaneous connections per remote IP. The default is `10`, the value that was hard-coded, and `0` means unlimited. Behind a reverse proxy all clients share the proxy's IP, so the old fixed limit capped the whole instance and refused the extra clients with HTTP 429.
-- Docker image published to `ghcr.io/sirterrific/hellpot` (`linux/amd64`, `linux/arm64`) by a new workflow, rebuilt on every push to `main`, on `v*` tags and weekly.
-- `govulncheck` step in CI.
-- First unit test (`heffalump/heffalump_test.go`).
-- `README.fr.md` (French translation), this changelog, and a rewritten README that documents every configuration key, the command line, the Docker image, the log format and the default-handling behavior of `-c`.
+## v1.0.6 (2026-12-22)
 
 ### Changed
 
-- Go modules updated: fasthttp 1.63.0 to 1.74.0, zerolog 1.34.0 to 1.35.1, koanf/v2 2.2.1 to 2.3.7, koanf file provider 1.2.0 to 1.2.1, golang.org/x/term 0.32.0 to 0.46.0, golang.org/x/sys 0.33.0 to 0.48.0, plus their indirect dependencies. The `go` directive is now 1.26.0 (required by the updated dependencies) and the `toolchain` line was removed.
-- Go module renamed to `github.com/SirTerrific/HellPot` (imports and README links updated). Use `go install github.com/SirTerrific/HellPot/cmd/HellPot@latest`.
-- Dockerfile: build image `golang:1.27`, runtime image `distroless/static-debian13` (was `static-debian11`), native cross-compilation for multi-arch builds, optional `VERSION` build argument, `org.opencontainers.image.source` label points to this repository.
-- CI: runs on the latest stable Go (Go 1.26.0 has known standard-library vulnerabilities reported by `govulncheck`), `actions/checkout` v5, `actions/setup-go` v6. Dependabot now also tracks Docker base images (weekly).
-- CI: all GitHub Actions are pinned to a commit SHA (tag kept in a comment); Dependabot updates them.
-- Docker image now runs as the non-root user `65532` (`distroless/static-debian13:nonroot`). It starts as root only to give `/logs` and its files to `PUID`:`PGID` (new environment variables, default `65532`), then switches to that user, so a root owned host directory mounted on `/logs` works without a manual `chown`. With `cap_drop: [ALL]`, add `cap_add: [CHOWN, SETUID, SETGID]`; without them HellPot warns and stays root. If the log file cannot be created, HellPot now warns and logs to the console only instead of exiting.
-- `debug = false` and `trace = false` now hide the debug and trace lines. They used to be written anyway, because the global level was only ever raised. This removes lines from the logs of installs that had both settings off, including the fasthttp debug messages (HTTP 429 refusals).
-- Tests added for the blacklisted user agent, `robots.txt` content and environment list options.
-- Release binaries now embed the tag name (for example `v1.2.3`, shown as `1.2.3` by `--banner`). The workflow used to embed the full git ref.
+- The trap is now announced as `Content-Type: text/html; charset=utf-8` (it was `text/plain`).
+- An unreadable or negative `performance.max_conns_per_ip` or `performance.max_workers` stops HellPot with a message. It used to count as `0`, which turns the limit off.
+- Command line: `--config=file` now works. An unknown option or a stray argument stops HellPot; it used to be ignored.
+- Docker: only `HellPot*` files are given to `PUID`. The log directory itself is given away only when it holds nothing else; otherwise HellPot warns and leaves it alone. v1.0.5 changed the owner of everything in the directory.
 
 ### Fixed
 
-- Unix socket mode (`use_unix_socket`) was served by a default fasthttp server instead of the configured one, so `deception.server_name` was ignored (the response said `Server: fasthttp`, revealing the real server) and the request read timeout, request size limit and GET-only mode did not apply. It now uses the configured server. Behavior change, only for unix socket users: those limits now apply. `max_conns_per_ip` still does not apply to unix sockets (no client IP).
-- An empty or padded item in a list option (`HELLPOT_HTTP_UAGENT__STRING__BLACKLIST=curl,`, `a, b`) is now dropped or trimmed. An empty user agent match was found in every request, so every visitor got a 404.
-- The markov stream restarted (new `<html>` header) every ~4 KB and wasted work retrying empty reads. `WriteHell` now streams one continuous body and returns the client error.
-- An invalid `http.unix_socket_permissions` (not octal) used to leave the socket with mode 0 without any message. HellPot now prints the error and exits.
-- `robots.txt` handler passed generated content as a `Fprintf` format string (`go vet` error): a `%` in a configured path would have corrupted the output.
+- The markov stream still started over every 4 KB (the same `<!DOCTYPE ...` opening about 250 times per MiB): the v1.0.4 fix only removed the repeated `<html>` wrapper. The position in the chain is now kept. Generating the text costs more CPU per byte than before. Go API: `MarkovMap.Read` is replaced by `MarkovMap.Reader()`.
+- A path written with a leading slash (`/wp-login.php`) was registered as `//wp-login.php` and trapped nobody.
+- The start-up banner showed a wrong version for two digit numbers (`1.0.10` shown as `1.0.1`).
+- `.gitignore` ignored new files in `cmd/HellPot/`.
+- README: the nginx example lets nginx buffer the endless response to disk; it now sets `proxy_buffering off`.
+- README: Docker user, requests per connection, IPv4 only listening, unix socket ownership in Docker.
 
-- A configuration file that exists but fails to parse was silently overwritten with the defaults. HellPot now prints the error and exits.
-- With `-c`, the built-in defaults were not applied, so a missing key took its zero value (for example no route at all, or socket permissions `000`). Defaults are now applied first and the file overrides them.
-- List options set by environment variable (`HELLPOT_HTTP_ROUTER_PATHS`, `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST`) came out empty. They are now read as comma separated lists.
-- `--help` now prints the usage (it used to start the server). The usage shows the real version and the right `--genconfig` file name, and also works when stdout is not a terminal.
+## v1.0.5 (2026-12-02)
 
-### Removed
+- `debug = false` and `trace = false` now hide the debug and trace lines. They used to be written anyway, because the global level was only ever raised. This removes lines from the logs of installs that had both settings off, including the fasthttp debug messages (HTTP 429 refusals).
+- Docker: the image starts as root only to give `/logs` to `PUID`:`PGID` (new environment variables, default `65532`), then runs as that user. With `cap_drop: [ALL]`, add `cap_add: [CHOWN, SETUID, SETGID]`; without them HellPot warns and stays root. Unix socket users: the socket directory must belong to `PUID`, or set `PUID=0`.
 
-- The `git.tcp.direct/kayos/common` dependency (replaced by a 20 line decoder in `internal/unpack`), the no-op Windows `nocolor` default and the unused `KeepHijackedConns` and `CloseOnShutdown` server options.
-- `golang.org/x/term` dependency and the column-alignment help code, the unused `ssh` config section, and a commented-out block in `config.go`.
-- The unused 100 KB buffer pool in `heffalump`: `io.CopyBuffer` never used it because `*bufio.Writer` implements `io.ReaderFrom`. Output is unchanged.
-- The `trigger.yml` workflow (it dispatched to the upstream repository) and the Docker Hub publishing job of the release workflow (it pushed to the upstream's Docker Hub and GHCR namespaces).
+## v1.0.4 (2026-12-01)
+
+- Docker image runs as the non-root user `65532` (`distroless/static-debian13:nonroot`). If the log file cannot be created, HellPot warns and logs to the console only instead of exiting.
+- Empty or padded items in list options are dropped or trimmed. An empty user agent match was found in every request, so every visitor got a 404.
+- The markov stream no longer repeats the `<html>` wrapper, and `WriteHell` returns the client error.
+- An invalid `http.unix_socket_permissions` now stops HellPot (it left the socket with mode 0).
+- Removed the `git.tcp.direct/kayos/common` dependency and dead code.
+
+## v1.0.3 (2026-11-10)
+
+- A configuration file that exists but fails to parse is no longer overwritten with the defaults.
+- With `-c`, the built-in defaults now apply to the missing keys.
+- List options set by environment variable are read as comma separated lists (they came out empty).
+- `--help` prints the usage instead of starting the server.
+- All GitHub Actions are pinned to a commit SHA. `klauspost/compress` 1.20.2 (GO-2026-6865).
+- Removed `golang.org/x/term` and the unused `ssh` config section.
+
+## v1.0.2 (2026-10-26)
+
+- 32-bit builds no longer panic when printing the banner.
+- `robots.txt` has one `Disallow:` line per configured path.
+- Release workflow: action pinned to a commit SHA, no manual trigger.
+- Removed the unused buffer pool and `buffsize` parameter of `NewHeffalump` (Go API change).
+
+## v1.0.1 (2026-10-04)
+
+- Release workflow can upload the binaries (`contents: write`).
+
+## v1.0.0 (2026-10-04)
+
+- Go modules updated (fasthttp 1.74.0, zerolog 1.35.1, koanf 2.3.7); module renamed to `github.com/SirTerrific/HellPot`; Go 1.26.0 or newer.
+- Two log *texts* differ, both from the updated fasthttp: `END_ON_ERR` reports `fasthttputil: connection closed`, and the non-GET line reads `fasthttp: non-get request received`.
+- New `performance.max_conns_per_ip` setting (default `10`, the value that was hard-coded; `0` = unlimited). Behind a reverse proxy all clients share the proxy's IP.
+- Docker image published to `ghcr.io/sirterrific/hellpot` (`linux/amd64`, `linux/arm64`), rebuilt on pushes to `main`, `v*` tags and weekly. Release binaries embed the tag name.
+- Unix socket mode now uses the configured server (`Server` header, timeouts, GET only) instead of a default fasthttp server.
+- `robots.txt` no longer uses its content as a format string.
+- Documentation in English and French, first unit test, `govulncheck` in CI, upstream publishing workflows removed.

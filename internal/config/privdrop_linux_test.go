@@ -65,3 +65,37 @@ func TestDropPrivilegesAsRoot(t *testing.T) {
 		t.Fatal("log file not given to PUID")
 	}
 }
+
+// A shared folder mounted on /logs (e.g. /var/log) must keep its owner, and so must the files that
+// are not HellPot logs.
+func TestGiveLogDirLeavesForeignFiles(t *testing.T) {
+	if os.Geteuid() != 0 {
+		t.Skip("needs root")
+	}
+	uidOf := func(p string) uint32 {
+		st, err := os.Lstat(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st.Sys().(*syscall.Stat_t).Uid
+	}
+	dir := t.TempDir()
+	logFile, other, sub := filepath.Join(dir, "HellPot.log"), filepath.Join(dir, "syslog"), filepath.Join(dir, "nginx")
+	for _, p := range []string{logFile, other} {
+		if err := os.WriteFile(p, nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Mkdir(sub, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	giveLogDir(dir, 65532, 65532)
+	if uidOf(logFile) != 65532 {
+		t.Error("HellPot.log not given to PUID")
+	}
+	for _, p := range []string{dir, other, sub} {
+		if uidOf(p) != 0 {
+			t.Error("owner changed: " + p)
+		}
+	}
+}

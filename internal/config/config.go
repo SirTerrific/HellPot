@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -116,25 +117,18 @@ func Init() {
 	}
 
 	if chosen == "" {
-		pwd, _ := os.Getwd()
-		if _, err := os.Stat("./config.toml"); err == nil {
-			chosen = "./config.toml"
-		} else {
-			if _, err := os.Stat(filepath.Join(pwd, "config.toml")); err == nil {
-				chosen = filepath.Join(pwd, "config.toml")
-			}
-		}
+		chosen = "./config.toml"
 	}
 
 	loadErr := snek.Load(file.Provider(chosen), toml.Parser())
 
-	if chosen != "" && loadErr != nil && !errors.Is(loadErr, os.ErrNotExist) {
+	if loadErr != nil && !errors.Is(loadErr, os.ErrNotExist) {
 		// a broken file must be reported, never overwritten with the defaults
 		fmt.Println("failed to load config file "+chosen+": ", loadErr.Error())
 		os.Exit(1)
 	}
 
-	if chosen == "" || loadErr != nil {
+	if loadErr != nil {
 		println("No configuration file found, writing new configuration file...")
 		chosen = writeConfig()
 	}
@@ -171,6 +165,29 @@ func cleanList(in []string) []string {
 	return out
 }
 
+// intValue stops HellPot on an unreadable number: it would otherwise count as 0, which means
+// "no limit" for both integer options.
+func intValue(key string) int {
+	n, err := strconv.Atoi(fmt.Sprint(snek.Get(key)))
+	if err != nil || n < 0 {
+		println("invalid " + key + " (a number, 0 or more, expected): " + fmt.Sprint(snek.Get(key)))
+		os.Exit(1)
+	}
+	return n
+}
+
+// cleanPaths drops the leading slash, which the router and robots.txt add themselves, and the
+// duplicates this can create (the router panics on a route registered twice).
+func cleanPaths(in []string) []string {
+	var out []string
+	for _, p := range in {
+		if p = strings.TrimLeft(p, "/"); !slices.Contains(out, p) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
 func processOpts() {
 	// string options and their exported variables
 	stringOpt := map[string]*string{
@@ -196,10 +213,6 @@ func processOpts() {
 		"http.router.makerobots":           &MakeRobots,
 		"http.router.catchall":             &CatchAll,
 	}
-	// integer options and their exported variables
-	intOpt := map[string]*int{
-		"performance.max_workers": &MaxWorkers,
-	}
 
 	for key, opt := range stringOpt {
 		*opt = snek.String(key)
@@ -210,9 +223,9 @@ func processOpts() {
 	for key, opt := range boolOpt {
 		*opt = snek.Bool(key)
 	}
-	for key, opt := range intOpt {
-		*opt = snek.Int(key)
-	}
+	Paths = cleanPaths(Paths)
+	MaxWorkers = intValue("performance.max_workers")
+	MaxConnsPerIP = intValue("performance.max_conns_per_ip")
 }
 
 func associateExportedVariables() {
@@ -230,11 +243,6 @@ func associateExportedVariables() {
 	}), nil)
 
 	processOpts()
-
-	// only override the default when set, absent keys must keep the historical limit of 10
-	if snek.Exists("performance.max_conns_per_ip") {
-		MaxConnsPerIP = snek.Int("performance.max_conns_per_ip")
-	}
 
 	if noColorForce {
 		NoColor = true

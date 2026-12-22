@@ -23,7 +23,7 @@ func Str(encoded string) (string, error) {
 		return "", err
 	}
 	defer gz.Close()
-	out, err := io.ReadAll(gz)
+	out, err := io.ReadAll(gz) // #nosec G110 -- input is a constant embedded in the binary, never user data
 	if err != nil {
 		return "", err
 	}

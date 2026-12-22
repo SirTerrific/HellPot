@@ -115,16 +115,34 @@ func (mm MarkovMap) Get(w1, w2 string) string {
 	return suffix[r]
 }
 
-// Read fills p with data from calling Get on the MarkovMap.
-func (mm MarkovMap) Read(p []byte) (n int, err error) {
-	var w1, w2, w3 string
-	// Always fill p completely: a zero byte read makes bufio give up with io.ErrNoProgress
-	// after 100 tries, so the last word is cut instead of skipped.
+// Reader returns an endless stream of chain output, one word per line. The position in the chain is
+// kept between reads: starting over on every read would repeat the same opening words.
+// A Reader is not safe for concurrent use, the map behind it is.
+func (mm MarkovMap) Reader() io.Reader {
+	return &stream{mm: mm}
+}
+
+type stream struct {
+	mm              MarkovMap
+	w1, w2, pending string
+}
+
+// Read always fills p completely: a zero byte read makes bufio give up with io.ErrNoProgress
+// after 100 tries, so a word that does not fit is finished by the next read.
+func (s *stream) Read(p []byte) (n int, err error) {
+	n = copy(p, s.pending)
+	s.pending = s.pending[n:]
 	for n < len(p) {
-		w3 = mm.Get(w1, w2)
-		n += copy(p[n:], w3)
-		n += copy(p[n:], "\n")
-		w1, w2 = w2, w3
+		w3 := s.mm.Get(s.w1, s.w2)
+		s.w1, s.w2 = s.w2, w3
+		c := copy(p[n:], w3)
+		n += c
+		if n < len(p) {
+			p[n] = '\n'
+			n++
+			continue
+		}
+		s.pending = w3[c:] + "\n"
 	}
-	return
+	return n, nil
 }

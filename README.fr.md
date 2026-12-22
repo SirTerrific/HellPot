@@ -106,8 +106,8 @@ La structure de l'image est identique à celle du `Dockerfile` d'origine :
 | Configuration par défaut | `/config` (copie de [docker_config.toml](docker_config.toml)) |
 | Répertoire des logs | `/logs/` |
 | Port | `8080` |
-| Image de base | `gcr.io/distroless/static-debian13` (pas de shell) |
-| Utilisateur | root (uid 0) |
+| Image de base | `gcr.io/distroless/static-debian13:nonroot` (pas de shell) |
+| Utilisateur | démarre en root, puis tourne sous `PUID`:`PGID` (`65532` par défaut) |
 
 La configuration par défaut écoute sur `0.0.0.0:8080`, active `catchall` (tous les chemins GET reçoivent le piège, aucun `robots.txt` n'est servi), fixe l'en-tête `Server` à `nginx`, met sur liste noire les user agents contenant `Cloudflare-Traffic-Manager` ou `curl`, lit l'IP du client dans `X-Real-IP`, et écrit ses logs JSON dans `/logs/` avec une sortie console sans couleur.
 
@@ -175,6 +175,8 @@ networks:
 | `--genconfig` | Écrit la configuration par défaut dans `./config.toml`, puis quitte |
 | `-h`, `--help` | Affiche l'aide, puis quitte |
 
+Les options acceptent aussi la forme `--nom=valeur`. Une option inconnue ou un argument en trop arrête HellPot.
+
 La version affichée par `--banner` est le tag git à partir duquel le binaire a été compilé (par exemple `1.2.3` pour le tag `v1.2.3`). Un build sans tag affiche le hash court du commit, ou `dev`.
 
 ## Référence de configuration
@@ -232,6 +234,7 @@ Le bloc ci-dessous correspond à ce que produit `./HellPot --genconfig` (comment
     # À false, le gestionnaire de robots.txt n'est pas créé.
     makerobots = true
     # Des gestionnaires sont créés pour ces chemins, ainsi que des entrées dans robots.txt. Valide seulement si catchall = false.
+    # Un "/" au début d'un chemin est ignoré.
     paths = ["wp-login.php", "wp-login"]
 
 [logger]
@@ -266,13 +269,14 @@ Le bloc ci-dessous correspond à ce que produit `./HellPot --genconfig` (comment
 ## Comportement
 
 - Seul `GET` est servi. Les autres méthodes sont rejetées par le serveur HTTP.
-- Une requête qui correspond reçoit `<html><body>` suivi d'un flux sans fin généré par une chaîne de Markov. La réponse ne se termine que lorsque le client part.
-- Le délai de lecture de la requête est de 5 s, le corps de requête maximal est de 1 Mio, le keep-alive est désactivé et une connexion sert au plus 2 requêtes.
+- Une requête qui correspond reçoit, en `text/html`, `<html><body>` suivi d'un flux sans fin généré par une chaîne de Markov. La réponse ne se termine que lorsque le client part.
+- Le délai de lecture de la requête est de 5 s, le corps de requête maximal est de 1 Mio, le keep-alive est désactivé : une requête par connexion.
 - Les user agents contenant une chaîne de la liste noire reçoivent `404 Not found` et ne sont pas piégés.
 - `robots.txt` (s'il est activé) est généré à partir de `paths`, une ligne `Disallow:` par chemin : les robots qui l'ignorent sont ceux qui se font piéger.
 - L'en-tête `Server` vaut `deception.server_name`.
-- Le **mode socket Unix** (`use_unix_socket = true`) utilise les mêmes réglages de serveur qu'en TCP (délais, GET seulement, en-tête `Server` issu de `deception.server_name`). `max_conns_per_ip` ne s'applique pas, car un socket Unix n'a pas d'IP cliente. Pour la même raison, le `REMOTE_ADDR` journalisé vaut `0.0.0.0` sauf si le proxy envoie `real_ip_header`. (Avant ce fork, le mode socket Unix utilisait un serveur fasthttp par défaut qui ignorait ces réglages et répondait `Server: fasthttp`.)
+- Le **mode socket Unix** (`use_unix_socket = true`) utilise les mêmes réglages de serveur qu'en TCP (délais, GET seulement, en-tête `Server` issu de `deception.server_name`). `max_conns_per_ip` ne s'applique pas, car un socket Unix n'a pas d'IP cliente. Pour la même raison, le `REMOTE_ADDR` journalisé vaut `0.0.0.0` sauf si le proxy envoie `real_ip_header`. (Avant ce fork, le mode socket Unix utilisait un serveur fasthttp par défaut qui ignorait ces réglages et répondait `Server: fasthttp`.) Sous Docker, le socket est créé après l'abandon de root : son dossier doit appartenir à `PUID` (`chown 65532:65532`), ou mettez `PUID=0` pour rester root.
 - L'adresse de client journalisée est la valeur de `real_ip_header` quand elle est présente, sinon l'adresse TCP du pair.
+- En TCP, HellPot écoute en IPv4 seulement (`bind_addr` doit être une adresse IPv4). Les clients IPv6 passent par un reverse proxy.
 
 ## Logs
 
@@ -311,17 +315,21 @@ Avec `debug = false` et `trace = false`, seules les lignes info, warn, error et 
 location '/robots.txt' {
 	proxy_set_header Host $host;
 	proxy_set_header X-Real-IP $remote_addr;
+	proxy_buffering off; # obligatoire, voir plus bas
 	proxy_pass http://127.0.0.1:8080$request_uri;
 }
 
 location '/wp-login.php' {
 	proxy_set_header Host $host;
 	proxy_set_header X-Real-IP $remote_addr;
+	proxy_buffering off; # obligatoire, voir plus bas
 	proxy_pass http://127.0.0.1:8080$request_uri;
 }
 ```
 
 </details>
+
+`proxy_buffering off;` est obligatoire. Par défaut, nginx lit la réponse sans fin en avance sur le client, jusqu'à 1 Gio sur disque par connexion : un robot lent fait alors produire du texte à HellPot à pleine vitesse. Nginx Proxy Manager garde ce défaut : ajoutez `proxy_buffering off;` dans l'onglet « Advanced » du proxy host. Apache `mod_proxy` ne demande aucun changement.
 
 #### Apache
 
@@ -368,7 +376,7 @@ Toutes les URL inexistantes sont envoyées par reverse proxy vers une instance d
 ## Notes de sécurité
 
 - **`real_ip_header` est cru tel quel.** HellPot ne vérifie pas qui l'a envoyé. N'exposez HellPot que derrière un reverse proxy qui écrase cet en-tête (comme dans l'exemple nginx), ou gardez-le sur un réseau interne, sinon un client peut falsifier le `REMOTE_ADDR` qui se retrouve dans vos logs.
-- L'image Docker démarre en root uniquement pour donner `/logs` et ses fichiers à l'utilisateur défini par `PUID` et `PGID` (`65532` par défaut), puis s'exécute avec cet utilisateur. Un dossier de l'hôte monté sur `/logs` et appartenant à root ne demande donc aucun `chown` manuel. Elle n'a besoin d'aucun système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop`, `cap_add` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels. Avec `cap_drop: [ALL]`, gardez `cap_add: [CHOWN, SETUID, SETGID]` : sans elles, HellPot affiche un avertissement et reste root, et si `/logs` appartient alors à un autre utilisateur il journalise uniquement dans la console (visible avec `docker logs`). Pour ne jamais démarrer en root, mettez `user: "65532"` et faites vous-même `chown 65532:65532 ./logs`.
+- L'image Docker démarre en root uniquement pour donner `/logs` et ses fichiers `HellPot*` à l'utilisateur défini par `PUID` et `PGID` (`65532` par défaut), puis s'exécute avec cet utilisateur. Si `/logs` contient autre chose, son propriétaire reste inchangé et HellPot avertit : utilisez un dossier de logs dédié. Un dossier de l'hôte monté sur `/logs` et appartenant à root ne demande donc aucun `chown` manuel. Elle n'a besoin d'aucun système de fichiers inscriptible en dehors de `/logs` : les paramètres `read_only`, `cap_drop`, `cap_add` et `no-new-privileges` de l'exemple compose ci-dessus sont vérifiés comme fonctionnels. Avec `cap_drop: [ALL]`, gardez `cap_add: [CHOWN, SETUID, SETGID]` : sans elles, HellPot affiche un avertissement et reste root, et si `/logs` appartient alors à un autre utilisateur il journalise uniquement dans la console (visible avec `docker logs`). Pour ne jamais démarrer en root, mettez `user: "65532"` et faites vous-même `chown 65532:65532 ./logs`.
 - La CI exécute `go vet`, `gosec`, les tests avec le détecteur de concurrence et `govulncheck` à chaque push (voir plus bas), et l'image Docker est reconstruite chaque semaine.
 
 ## Développement

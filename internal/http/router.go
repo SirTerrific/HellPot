@@ -52,21 +52,14 @@ func hellPot(ctx *fasthttp.RequestCtx) {
 	}
 
 	slog.Info().Msg("NEW")
+	ctx.SetContentType("text/html; charset=utf-8")
 
 	s := time.Now()
-	var n int64
 
 	ctx.SetBodyStreamWriter(func(bw *bufio.Writer) {
-		var err error
-		var wn int64
-
-		for {
-			wn, err = heffalump.DefaultHeffalump.WriteHell(bw)
-			n += wn
-			if err != nil {
-				slog.Trace().Err(err).Msg("END_ON_ERR")
-				break
-			}
+		n, err := heffalump.DefaultHeffalump.WriteHell(bw)
+		if err != nil {
+			slog.Trace().Err(err).Msg("END_ON_ERR")
 		}
 
 		slog.Info().

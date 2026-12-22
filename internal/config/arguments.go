@@ -1,6 +1,9 @@
 package config
 
 import (
+	"errors"
+	"flag"
+	"io"
 	"os"
 )
 
@@ -9,29 +12,33 @@ var (
 	forceTrace = false
 )
 
-var argBoolMap = map[string]*bool{
-	"--debug": &forceDebug, "-v": &forceDebug, "--trace": &forceTrace, "-vv": &forceTrace,
-	"--nocolor": &noColorForce, "--banner": &BannerOnly, "--genconfig": &GenConfig,
-}
-
-// TODO: should probably just make a proper CLI with flags or something
+// argParse accepts -x, --x and --x=value. Anything unknown stops HellPot: ignoring it would
+// silently run with another configuration than the one asked for.
 func argParse() {
-	for i, arg := range os.Args {
-		if t, ok := argBoolMap[arg]; ok {
-			*t = true
-			continue
-		}
-		switch arg {
-		case "-h", "--help":
-			printUsage()
-		case "-c", "--config":
-			if len(os.Args) < i+2 {
-				println("missing config file after -c/--config")
-				os.Exit(1)
-			}
-			loadCustomConfig(os.Args[i+1])
-		default:
-			continue
-		}
+	fs := flag.NewFlagSet(Title, flag.ContinueOnError)
+	fs.SetOutput(io.Discard)
+	for name, v := range map[string]*bool{
+		"v": &forceDebug, "debug": &forceDebug, "vv": &forceTrace, "trace": &forceTrace,
+		"nocolor": &noColorForce, "banner": &BannerOnly, "genconfig": &GenConfig,
+	} {
+		fs.BoolVar(v, name, false, "")
+	}
+	load := func(path string) error {
+		loadCustomConfig(path)
+		return nil
+	}
+	fs.Func("c", "", load)
+	fs.Func("config", "", load)
+
+	err := fs.Parse(os.Args[1:])
+	switch {
+	case errors.Is(err, flag.ErrHelp):
+		printUsage()
+	case err == nil && fs.NArg() > 0:
+		err = errors.New("unexpected argument: " + fs.Arg(0))
+	}
+	if err != nil {
+		println(err.Error() + " (see --help)")
+		os.Exit(1)
 	}
 }

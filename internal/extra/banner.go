@@ -20,23 +20,16 @@ func rc(s []string) string {
 }
 
 func process(in string) (s string) {
-	var v = strings.Split(config.Version, "")
-	var maj, min, smin = "", "", ""
-	if len(config.Version) > 0 {
-		maj = v[0]
-	}
-	if len(config.Version) > 2 {
-		min = v[2]
-	}
-	if len(config.Version) > 4 {
-		smin = v[4]
-	}
+	// commit hash or "dev": shown whole, between brackets
+	build := config.Version == "dev" || (len(config.Version) == 7 && !strings.Contains(config.Version, "."))
+	v := append(strings.SplitN(config.Version, ".", 3), "", "")
+	maj, min, smin := v[0], v[1], v[2]
 	defl8, _ := unpack.Str(in)
 	sp := strings.Split(defl8, "|")
 	s = sp[0]
-	if smin == "" || len(config.Version) == 7 || config.Version == "dev" {
+	if smin == "" || build {
 		s = strings.ReplaceAll(s, "$1;40m.", "$1;40m")
-		if len(config.Version) == 7 || config.Version == "dev" {
+		if build {
 			s = strings.ReplaceAll(s, "$3;40m.", "$3;40m")
 		}
 	}
@@ -52,7 +45,7 @@ func process(in string) (s string) {
 	for n := 1; n < 5; n++ {
 		s = cproc(s, fmt.Sprintf("%d", n))
 	}
-	if len(config.Version) == 7 || config.Version == "dev" {
+	if build {
 		maj = "[" + config.Version + "]"
 		min = ""
 		smin = ""
