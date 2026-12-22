@@ -30,20 +30,24 @@ func TestWantedIDs(t *testing.T) {
 	}
 }
 
-// As root, a root owned log directory and an old root owned log file must end up owned by PUID,
-// and the process must run as PUID. Runs in a child process because it changes the process user.
-func TestDropPrivilegesAsRoot(t *testing.T) {
+// As root, the log file must be created in a root owned directory that also holds other things,
+// belong to PUID, and stay writable after the switch. Nothing else may change owner, and a link
+// planted as the log file must not be followed. Runs in a child process: it changes the user.
+func TestOpenLogAndDrop(t *testing.T) {
 	if os.Geteuid() != 0 {
 		t.Skip("needs root")
 	}
-	dir := os.Getenv("HELLPOT_TEST_DROP_DIR")
-	if dir != "" {
-		dropPrivileges(dir)
-		f, err := os.OpenFile(filepath.Join(dir, "HellPot.log"), os.O_WRONLY|os.O_APPEND, 0)
-		if err != nil || os.Geteuid() != 65532 {
-			os.Exit(1)
+	if file := os.Getenv("HELLPOT_TEST_LOG"); file != "" {
+		f, err := openLogAndDrop(file)
+		if os.Geteuid() != 65532 {
+			os.Exit(2)
 		}
-		_ = f.Close()
+		if err != nil {
+			os.Exit(3)
+		}
+		if _, err = f.WriteString("x\n"); err != nil {
+			os.Exit(4)
+		}
 		os.Exit(0)
 	}
 	// directly under /tmp: the parents of t.TempDir() are root only, PUID could not reach the file
@@ -52,50 +56,49 @@ func TestDropPrivilegesAsRoot(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = os.RemoveAll(dir) })
-	if err := os.WriteFile(filepath.Join(dir, "HellPot.log"), nil, 0o600); err != nil {
+	if err = os.Chmod(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command(os.Args[0], "-test.run=^TestDropPrivilegesAsRoot$")
-	cmd.Env = append(os.Environ(), "HELLPOT_TEST_DROP_DIR="+dir, "PUID=65532")
-	if out, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("child failed: %v %s", err, out)
+	other := filepath.Join(dir, ".gitkeep")
+	if err = os.WriteFile(other, nil, 0o600); err != nil {
+		t.Fatal(err)
 	}
-	st, _ := os.Stat(filepath.Join(dir, "HellPot.log"))
-	if st.Sys().(*syscall.Stat_t).Uid != 65532 {
-		t.Fatal("log file not given to PUID")
+	old := filepath.Join(dir, "HellPot_old.log")
+	if err = os.WriteFile(old, []byte("old\n"), 0o644); err != nil {
+		t.Fatal(err)
 	}
-}
+	symlink, hardlink := filepath.Join(dir, "symlink.log"), filepath.Join(dir, "hardlink.log")
+	if err = os.Symlink(other, symlink); err != nil {
+		t.Fatal(err)
+	}
+	secret := filepath.Join(dir, "secret")
+	if err = os.WriteFile(secret, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err = os.Link(secret, hardlink); err != nil {
+		t.Fatal(err)
+	}
 
-// A shared folder mounted on /logs (e.g. /var/log) must keep its owner, and so must the files that
-// are not HellPot logs.
-func TestGiveLogDirLeavesForeignFiles(t *testing.T) {
-	if os.Geteuid() != 0 {
-		t.Skip("needs root")
+	fresh := filepath.Join(dir, "HellPot.log")
+	for file, want := range map[string]int{fresh: 0, old: 0, symlink: 3, hardlink: 3} {
+		cmd := exec.Command(os.Args[0], "-test.run=^TestOpenLogAndDrop$")
+		cmd.Env = append(os.Environ(), "HELLPOT_TEST_LOG="+file, "PUID=65532")
+		out, err := cmd.CombinedOutput()
+		code := 0
+		if exitErr, ok := err.(*exec.ExitError); ok {
+			code = exitErr.ExitCode()
+		}
+		if code != want {
+			t.Errorf("%s: exit code %d, want %d: %s", filepath.Base(file), code, want, out)
+		}
 	}
-	uidOf := func(p string) uint32 {
+	for p, want := range map[string]uint32{fresh: 65532, old: 65532, dir: 0, other: 0, secret: 0} {
 		st, err := os.Lstat(p)
 		if err != nil {
 			t.Fatal(err)
 		}
-		return st.Sys().(*syscall.Stat_t).Uid
-	}
-	dir := t.TempDir()
-	logFile, other, sub := filepath.Join(dir, "HellPot.log"), filepath.Join(dir, "syslog"), filepath.Join(dir, "nginx")
-	for _, p := range []string{logFile, other} {
-		if err := os.WriteFile(p, nil, 0o600); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if err := os.Mkdir(sub, 0o750); err != nil {
-		t.Fatal(err)
-	}
-	giveLogDir(dir, 65532, 65532)
-	if uidOf(logFile) != 65532 {
-		t.Error("HellPot.log not given to PUID")
-	}
-	for _, p := range []string{dir, other, sub} {
-		if uidOf(p) != 0 {
-			t.Error("owner changed: " + p)
+		if got := st.Sys().(*syscall.Stat_t).Uid; got != want {
+			t.Errorf("%s: owner %d, want %d", filepath.Base(p), got, want)
 		}
 	}
 }

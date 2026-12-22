@@ -4,6 +4,17 @@ This fork starts from upstream [yunginnanet/HellPot](https://github.com/yunginna
 
 Kept identical to upstream unless an entry below says otherwise: configuration keys and defaults, the log structure (JSON keys, levels, messages, field order), the HTTP behavior, and the Docker image layout (`/app`, `/config`, `/logs`, port `8080`, entrypoint).
 
+## v1.0.7 (2026-12-22)
+
+### Fixed
+
+- Docker: a root owned `/logs` holding anything besides `HellPot*` files (`.gitkeep`, `lost+found`, a subfolder) left HellPot without a log file (v1.0.6). The file is now opened before root is dropped.
+- `--debug=false`, `--trace=false`, `--nocolor=false` were accepted and did nothing; they are now refused.
+
+### Changed
+
+- Docker: only the current log file is given to `PUID`. The log directory and older log files keep their owner. A unix socket placed in `/logs` needs that directory to belong to `PUID`.
+
 ## v1.0.6 (2026-12-22)
 
 ### Changed

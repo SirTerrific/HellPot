@@ -1,25 +1,64 @@
 package config
 
 import (
+	"errors"
 	"os"
-	"path/filepath"
 	"strconv"
-	"strings"
 	"syscall"
 )
 
-// dropPrivileges runs only when started as root with PUID set (the Docker image sets PUID=65532).
-// It gives HellPot's log files to PUID:PGID, then switches the process to that user,
-// so a host directory mounted on /logs and owned by root still receives the log file.
-// Any failure (e.g. cap_drop ALL without CHOWN, SETUID, SETGID) keeps the process running as root.
-func dropPrivileges(dir string) {
+// openLogAndDrop opens the log file, then, when started as root with PUID set (the Docker image
+// sets PUID=65532), switches the process to PUID:PGID. Opening first means that a root owned log
+// directory works, whatever else it holds, and that only the log file changes owner.
+func openLogAndDrop(file string) (*os.File, error) {
 	uid, gid, ok := wantedIDs()
 	if !ok || os.Geteuid() != 0 {
-		return
+		return openLog(file, 0)
 	}
-	if dir != "" {
-		giveLogDir(dir, uid, gid)
+	// O_NOFOLLOW: root must not follow a link planted in the log directory
+	f, err := openLog(file, syscall.O_NOFOLLOW)
+	if err == nil {
+		if err = giveFile(f, uid, gid); err != nil {
+			_ = f.Close()
+		}
 	}
+	switchUser(uid, gid)
+	if err != nil {
+		// cap_drop ALL: root cannot write in a directory that only PUID may write to
+		return openLog(file, syscall.O_NOFOLLOW)
+	}
+	return f, nil
+}
+
+// giveFile gives the open log file to uid:gid. A file with a second name is refused: it could be a
+// hard link to a file that only root may write.
+func giveFile(f *os.File, uid, gid int) error {
+	info, err := f.Stat()
+	if err != nil {
+		return err
+	}
+	st, ok := info.Sys().(*syscall.Stat_t)
+	if !ok || !info.Mode().IsRegular() || st.Nlink != 1 {
+		return errors.New(f.Name() + " is not a plain file")
+	}
+	if int(st.Uid) == uid && int(st.Gid) == gid {
+		return nil
+	}
+	if err := f.Chown(uid, gid); err != nil {
+		println("WARNING: cannot give " + f.Name() + " to PUID (cap_add CHOWN needed): " + err.Error())
+	}
+	return nil
+}
+
+// dropPrivileges switches a root process to PUID:PGID when no log file is involved.
+func dropPrivileges() {
+	if uid, gid, ok := wantedIDs(); ok && os.Geteuid() == 0 {
+		switchUser(uid, gid)
+	}
+}
+
+// switchUser keeps the process running as root when it fails (cap_drop ALL without SETUID, SETGID).
+func switchUser(uid, gid int) {
 	err := syscall.Setgroups(nil)
 	if err == nil {
 		err = syscall.Setgid(gid)
@@ -30,44 +69,6 @@ func dropPrivileges(dir string) {
 	if err != nil {
 		println("WARNING: cannot switch to PUID, still running as root (cap_add SETUID and SETGID needed): " + err.Error())
 	}
-}
-
-// giveLogDir gives the HellPot* files of dir to uid:gid. The directory itself is given away only when
-// it holds nothing else: it may be a shared host folder such as /var/log.
-func giveLogDir(dir string, uid, gid int) {
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		println("WARNING: cannot read " + dir + ": " + err.Error())
-		return
-	}
-	var ours []string
-	shared := false
-	for _, e := range entries {
-		if e.Type().IsRegular() && strings.HasPrefix(e.Name(), Title) {
-			ours = append(ours, filepath.Join(dir, e.Name()))
-			continue
-		}
-		shared = true
-	}
-	if !shared {
-		ours = append(ours, dir)
-	}
-	for _, p := range ours {
-		if owns(p, uid, gid) {
-			continue
-		}
-		if err := os.Lchown(p, uid, gid); err != nil {
-			println("WARNING: cannot give " + p + " to PUID (cap_add CHOWN needed): " + err.Error())
-		}
-	}
-	if shared && !owns(dir, uid, gid) {
-		println("WARNING: " + dir + " holds files that are not HellPot logs, its owner is left unchanged. Use a dedicated log directory, or give it to PUID yourself.")
-	}
-}
-
-func owns(p string, uid, gid int) bool {
-	var st syscall.Stat_t
-	return syscall.Lstat(p, &st) == nil && int(st.Uid) == uid && int(st.Gid) == gid
 }
 
 // wantedIDs reads PUID and PGID; PGID defaults to PUID. Invalid or root values are ignored.

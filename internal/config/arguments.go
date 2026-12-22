@@ -12,7 +12,7 @@ var (
 	forceTrace = false
 )
 
-// argParse accepts -x, --x and --x=value. Anything unknown stops HellPot: ignoring it would
+// argParse accepts -x, --x and --config=file. Anything unknown stops HellPot: ignoring it would
 // silently run with another configuration than the one asked for.
 func argParse() {
 	fs := flag.NewFlagSet(Title, flag.ContinueOnError)
@@ -21,7 +21,13 @@ func argParse() {
 		"v": &forceDebug, "debug": &forceDebug, "vv": &forceTrace, "trace": &forceTrace,
 		"nocolor": &noColorForce, "banner": &BannerOnly, "genconfig": &GenConfig,
 	} {
-		fs.BoolVar(v, name, false, "")
+		fs.BoolFunc(name, "", func(s string) error {
+			if s != "true" { // --debug=false would be accepted and change nothing
+				return errors.New("this option takes no value")
+			}
+			*v = true
+			return nil
+		})
 	}
 	load := func(path string) error {
 		loadCustomConfig(path)

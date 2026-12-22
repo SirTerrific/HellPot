@@ -2,5 +2,9 @@
 
 package config
 
-// dropPrivileges only exists for the Linux Docker image.
-func dropPrivileges(string) {}
+import "os"
+
+// Switching users only exists for the Linux Docker image.
+func openLogAndDrop(file string) (*os.File, error) { return openLog(file, 0) }
+
+func dropPrivileges() {}

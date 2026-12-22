@@ -42,14 +42,12 @@ func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 
 	switch {
 	case len(targets) > 0:
-		dropPrivileges("")
+		dropPrivileges()
 		logFile = io.MultiWriter(targets...)
 	default:
 		prepLogDir()
-		dropPrivileges(logDir)
 		CurrentLogFile = path.Join(logDir, logFileName+".log")
-		//nolint:lll
-		logFile, err = os.OpenFile(CurrentLogFile, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o666) // #nosec G304 G302 -- we are not using user input to create the file
+		logFile, err = openLogAndDrop(CurrentLogFile)
 		if err != nil {
 			// e.g. a read-only or root owned log directory: keep the honeypot running, console only
 			println("WARNING: cannot create log file, logging to console only: " + err.Error())
@@ -66,6 +64,12 @@ func StartLogger(pretty bool, targets ...io.Writer) zerolog.Logger {
 
 	logger = zerolog.New(logWriter).With().Timestamp().Logger()
 	return logger
+}
+
+// openLog appends to file, creating it when missing.
+func openLog(file string, flags int) (*os.File, error) {
+	// #nosec G304 G302 -- the path comes from the configuration, never from a client
+	return os.OpenFile(file, os.O_RDWR|os.O_CREATE|os.O_APPEND|flags, 0o666)
 }
 
 // GetLogger retrieves our global logger object.

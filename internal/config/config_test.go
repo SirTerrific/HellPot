@@ -173,6 +173,8 @@ func TestArguments(t *testing.T) {
 	for args, want := range map[string]int{
 		"--config=" + cfg + " -v":      0,
 		"-c " + cfg + " --debug":       0,
+		"--debug=false":                1,
+		"--nocolor=false":              1,
 		"--conf=" + cfg:                1,
 		"--nocolour":                   1,
 		"-c " + cfg + " stray":         1,
