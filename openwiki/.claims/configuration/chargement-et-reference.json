@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b92d83da1648ec1b1bd8c0227487bd6b956a85789d905049e6814fc04295d946",
+  "pageVersion": "sha256:2f1c4bb194b15b912b181085498197628647b82036160f48afcfdedd278759f4",
   "claims": [
     {
       "id": "claim_4a77ed6d1067482fa4a1727298d84d35",
@@ -17,8 +17,8 @@
       "statement": "Avec -c, les valeurs par défaut sont appliquées d'abord, puis le fichier est chargé immédiatement par argParse et Init retourne après associateExportedVariables ; un -c sans fichier ou illisible est fatal ; -c peut être répété et les fichiers sont fusionnés dans l'ordre.",
       "evidence": [
         {
-          "resource": "repo://internal/config/arguments.go#L17-L44",
-          "version": "repo-lines-v1:sha256:96a3ab9bc4d71b8c9d49e9f7e1ff5fead7ed532cd644e289dd38a7a32e1edfb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMTIwMGVjZmQ4YWY1ZjA5NjY0NjM5NWUxOTJhM2YzMGE3M2JjYTZmYjJkMmM4NWEzYzg3ZTQ5YzNiYzI2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNDZjOWYxMmE0NTU4NmY3NDUxN2M2ZTg0YTIyOGEwYTZhYTMyMjc2ZjUwNDQzOGJjOTk3MzM2MjJmMjhkMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://internal/config/arguments.go#L15-L50",
+          "version": "repo-lines-v1:sha256:3c4b4c30b158b1ddccd1ded9ab9c24ec16733b34259924b4cbffaae59516ff49:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMTFlNzU4ODNhY2QxYTU5ZmZlYTM1YmI1MTllNzAxYzAyNWQ1NGM2ZTE3ODYzNTk4MmZlNGE1MzVlYjdmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZDkzMTc3OGM0NmU3MmRjODIxZjhjYTExZWUwNGRjNjI0OWYwY2VkYTQ3MzMzMDQxMGRjYTRkMGI5OTQyMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://internal/config/config.go#L84-L154",
@@ -106,11 +106,11 @@
     },
     {
       "id": "claim_1ecc68fa17d24b9c83a1786a8ed4571a",
-      "statement": "argParse utilise le paquet flag : il active les booléens --debug/-v, --trace/-vv, --nocolor, --banner et --genconfig, charge un fichier avec -c/--config, affiche l'aide avec -h/--help, et arrête HellPot avec le code 1 sur une option inconnue ou un argument isolé.",
+      "statement": "argParse utilise le paquet flag : il active les booléens --debug/-v, --trace/-vv, --nocolor, --banner et --genconfig (toute valeur autre que true est refusée), charge un fichier avec -c/--config, affiche l'aide avec -h/--help, et arrête HellPot avec le code 1 sur une option inconnue ou un argument isolé.",
       "evidence": [
         {
-          "resource": "repo://internal/config/arguments.go#L17-L44",
-          "version": "repo-lines-v1:sha256:96a3ab9bc4d71b8c9d49e9f7e1ff5fead7ed532cd644e289dd38a7a32e1edfb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMTIwMGVjZmQ4YWY1ZjA5NjY0NjM5NWUxOTJhM2YzMGE3M2JjYTZmYjJkMmM4NWEzYzg3ZTQ5YzNiYzI2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNDZjOWYxMmE0NTU4NmY3NDUxN2M2ZTg0YTIyOGEwYTZhYTMyMjc2ZjUwNDQzOGJjOTk3MzM2MjJmMjhkMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://internal/config/arguments.go#L15-L50",
+          "version": "repo-lines-v1:sha256:3c4b4c30b158b1ddccd1ded9ab9c24ec16733b34259924b4cbffaae59516ff49:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMTFlNzU4ODNhY2QxYTU5ZmZlYTM1YmI1MTllNzAxYzAyNWQ1NGM2ZTE3ODYzNTk4MmZlNGE1MzVlYjdmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4ZDkzMTc3OGM0NmU3MmRjODIxZjhjYTExZWUwNGRjNjI0OWYwY2VkYTQ3MzMzMDQxMGRjYTRkMGI5OTQyMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://internal/config/help.go#L8-L21",
@@ -161,6 +161,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T17:22:57.739Z"
+    "at": "2026-12-22T18:13:46.778Z"
   }
 }

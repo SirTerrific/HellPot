@@ -20,10 +20,10 @@ sources:
     resource: repo://internal/http/robots.go
   - id: openwiki-source-e689a4a46f2ebef989178800
     resource: repo://internal/http/router.go
-generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:13:46.778Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T17:22:57.739Z
+    at: 2026-12-22T18:13:46.778Z
 ---
 
 # Journalisation et format des logs
@@ -45,7 +45,7 @@ Deux modes :
 - **Nom** : `HellPot.log`, ou avec `use_date_filename` `HellPot_<date>.log`, où la date est le format RFC822 de l'heure de **démarrage** dont les espaces deviennent `_` et les `:` deviennent `-`, par exemple `HellPot_03_Oct_26_20-56_EDT.log`. Le nom est fixé une fois : un processus de longue durée écrit toujours dans le même fichier, et chaque redémarrage en crée un nouveau.
 - **Fuseau** : celui du processus, donc la variable `TZ` en conteneur. Il apparaît dans le nom du fichier et dans le champ `time` de chaque ligne.
 - Si le fichier ne peut pas être créé (dossier en lecture seule ou appartenant à un autre utilisateur), HellPot affiche « WARNING: cannot create log file, logging to console only » et continue sans fichier : la ligne de démarrage `caller: "logger"` indique alors `(console only)` et les logs ne sont visibles que sur la console (`docker logs`).
-- **Propriétaire (Linux, image Docker)** : juste avant d'ouvrir le fichier, un processus root dont la variable `PUID` est définie donne les fichiers `HellPot*` du répertoire (et le répertoire seulement s'il ne contient rien d'autre) à `PUID`:`PGID`, puis passe sous cet utilisateur. L'image définit `PUID=65532` et `PGID=65532`, donc un dossier de l'hôte appartenant à root reçoit quand même les logs. En cas d'échec (capabilities `CHOWN`, `SETUID` ou `SETGID` retirées), HellPot affiche un avertissement `WARNING: cannot give ... to PUID` ou `WARNING: cannot switch to PUID, still running as root` et continue. Voir [Image Docker](docker-et-publication.md).
+- **Propriétaire (Linux, image Docker)** : un processus root dont la variable `PUID` est définie ouvre d'abord le fichier de log (sans suivre de lien symbolique ni accepter un lien dur), le donne à `PUID`:`PGID`, puis passe sous cet utilisateur. L'image définit `PUID=65532` et `PGID=65532`, donc un dossier de l'hôte appartenant à root reçoit quand même les logs. En cas d'échec (capabilities `CHOWN`, `SETUID` ou `SETGID` retirées), HellPot affiche un avertissement `WARNING: cannot give ... to PUID` ou `WARNING: cannot switch to PUID, still running as root` et continue. Voir [Image Docker](docker-et-publication.md).
 
 ## Catalogue des messages
 

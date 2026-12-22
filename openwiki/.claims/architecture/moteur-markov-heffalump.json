@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:91f19ba40fddcf2b090bcd13d17b79fa9f35be23b3899c63377186c61d734bdd",
+  "pageVersion": "sha256:4f5c549a7ea491d133e038132be1257143adc864b3f67141e61d6cd2ef4953d3",
   "claims": [
     {
       "id": "claim_e5c9fed05b104b4ba40292e291b40bf3",
@@ -84,17 +84,17 @@
     },
     {
       "id": "claim_aef2e26738fc49dc9e050fb20804793f",
-      "statement": "L'unique test du projet simule un client qui raccroche après 64 Kio, rejoue la boucle du routeur et vérifie que la boucle se termine, que des octets sont écrits et que la sortie commence par l'en-tête HTML.",
+      "statement": "Les tests de heffalump simulent un client qui raccroche et vérifient que WriteHell renvoie l'erreur avec un seul en-tête HTML, que le document ne recommence pas à chaque lecture et que les mots coupés sont terminés.",
       "evidence": [
         {
-          "resource": "repo://heffalump/heffalump_test.go#L23-L43",
-          "version": "repo-lines-v1:sha256:f79bbbfa330435f56917a1763f6dba84e9cde5308c19caf41ec69b2da1add934:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MGJkZDE4MmYzZmVlMjE2YWQzYzNmN2VhZWM4MDEzNTA2OTgyZmRlM2YyYWU0ZDZkMzhiYjgxMjA0MTk1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OTI0NDRjZWQ2OTZjNjUzZDM0MWE2NGY0MzNmNmE5MWVmOTZmZTA0YjIyZjc3N2JkOTk4ZjMzZjM1ZTJmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://heffalump/heffalump_test.go#L23-L66",
+          "version": "repo-lines-v1:sha256:e1c8988d4e70c7ce3b12a3be8dc3cec1d34d44821d5a80e0bb60d2550a7fc53e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjAxYWY1Mzc2ZjhkY2ZjZTg1Zjc1Yjc4OGFlMjcwMzM4MzQyMmVhZTU2NTY4MzFkNTQ0Y2VlMTc2N2QzODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0OTI0NDRjZWQ2OTZjNjUzZDM0MWE2NGY0MzNmNmE5MWVmOTZmZTA0YjIyZjc3N2JkOTk4ZjMzZjM1ZTJmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T17:22:57.739Z"
+    "at": "2026-12-22T18:13:46.778Z"
   }
 }

@@ -16,10 +16,10 @@ sources:
     resource: repo://internal/config/defaults.go
   - id: openwiki-source-cd862ac729c594a324d155a6
     resource: repo://internal/config/help.go
-generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:13:46.778Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T17:22:57.739Z
+    at: 2026-12-22T18:13:46.778Z
 ---
 
 # Chargement de la configuration, options et variables d'environnement
@@ -84,7 +84,7 @@ Sans `-c` : debug actif, trace inactif, `use_date_filename` actif, `docker_loggi
 
 ## Options de ligne de commande
 
-`argParse` utilise le paquet `flag` de la bibliothèque standard : `-v` ou `--debug`, `-vv` ou `--trace`, `--nocolor`, `--banner`, `--genconfig` activent un booléen ; `-c` ou `--config` (aussi sous la forme `--config=fichier`) charge un fichier ; `-h` ou `--help` affiche l'aide (texte fixe dans `help.go`, avec la version réelle) puis quitte avec le code 0. Une option inconnue ou un argument isolé arrête HellPot avec le code 1.
+`argParse` utilise le paquet `flag` de la bibliothèque standard : `-v` ou `--debug`, `-vv` ou `--trace`, `--nocolor`, `--banner`, `--genconfig` activent un booléen (une valeur comme `--debug=false` est refusée) ; `-c` ou `--config` (aussi sous la forme `--config=fichier`) charge un fichier ; `-h` ou `--help` affiche l'aide (texte fixe dans `help.go`, avec la version réelle) puis quitte avec le code 0. Une option inconnue ou un argument isolé arrête HellPot avec le code 1.
 
 - `--genconfig` écrit `./config.toml` (droits `0600`), puis le processus quitte avec le code 0.
 - Les variables d'environnement `HELLPOT_HTTP_ROUTER_PATHS` et `HELLPOT_HTTP_UAGENT__STRING__BLACKLIST` sont lues comme des listes séparées par des virgules. Les éléments sont débarrassés de leurs espaces et les éléments vides sont supprimés (`curl,` donne `["curl"]`), pour ces deux listes quelle que soit leur source : un élément vide dans la liste noire de User-Agent correspondrait à toutes les requêtes.

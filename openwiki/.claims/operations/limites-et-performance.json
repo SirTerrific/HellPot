@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7c590dcd08784d88f556d4ee69a7537a4bc449d4106396b07fcd241413edd7af",
+  "pageVersion": "sha256:4bc4ec1559eaf0f6579960f0e28b98f2b0810f560ebacccc198a7f94535e7e2b",
   "claims": [
     {
       "id": "claim_f038abc51fc64e0d8998d4367860ce4f",
@@ -17,10 +17,6 @@
         {
           "resource": "repo://internal/config/defaults.go#L42-L46",
           "version": "repo-lines-v1:sha256:f587781f3716d8a412fc2f89fba4f540c76e3869b0ab1841d8b19096d686c24d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmYWU2Zjg2YzFhYjk3ZTMxYTNlZmRkZDY2YTlhODMyYThkYjUyNGY2MDQxZjdkY2MwZmM2ZTQ5MTg5MTUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1MDMyNDk2MjU2NTY4NWE1OWMzOTc1ZTFhNTQyNGE4MTc1YmE0MGY3ZGZhM2EwOTY1NzkxOWIyMWNkOTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M5ZDE2NzQwZWQ0MDg1OWMxYzJmOTk2NzIzMTVjMDczMWI2ZDFjZTk3ZmQ3YTEwMDJhODQzN2ViMzg1ZGQ4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODJkM2ZlMzMzODY0MWJlN2Q4ZWMyYTEyMjNkZWRhZDU5N2ZiYTNiNDJiMjU5ZDRkODQyYjcyN2U2YmZlMzE3MCJ9"
-        },
-        {
-          "resource": "repo://internal/config/globals.go#L76-L83",
-          "version": "repo-lines-v1:sha256:ab2ddd90e5d8ccda772db4cda6f3c07a78473f9314cc9bde64ef48fabc574e55:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQyOGIxZWMyN2M3ZjgzOTdkNzM0MGRmMDJmNjg4YmEyYWE5YTRiNmYwYThkMjQ0YjZhZjliNjRjMDQxMzIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWIzOWUwMjJlMGQ4NTQxMjAwMDNkNzkwYzI4Yjc1OTYyZWRkMzAzNzU2ZDUxMzMzZGY3NDVjZmI4NmVhMTFjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJlODMwODZiYzM2NjJkOTAyNWViMTQzM2VhM2E4YmZmODhjMzY0ZDYyYjAyMGZkYzVjMmIwZjkzZGNkNmU2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNhM2ExNzVjNDM2M2MzMTg5Yjk3ZTgyMTlhYjA0YjEwYWE1NDYzNGI3Y2I4MDk0Njc4MTI4ODM3ZDk0YWQ3NiJ9"
         }
       ]
     },
@@ -89,6 +85,6 @@
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T17:22:57.739Z"
+    "at": "2026-12-22T18:13:46.778Z"
   }
 }

@@ -5,7 +5,7 @@ description: Comment le package heffalump fabrique le flux de texte infini envoy
 tags: [heffalump, markov, streaming, tarpit]
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T17:22:57.739Z
+    at: 2026-12-22T18:13:46.778Z
 sources:
   - id: openwiki-source-a97afb7f0fe6ba7d781c5467
     resource: repo://heffalump/heffalump_test.go

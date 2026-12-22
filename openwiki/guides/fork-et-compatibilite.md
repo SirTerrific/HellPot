@@ -14,21 +14,19 @@ sources:
     resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
-  - id: openwiki-source-f715782272efaf73ca0c929d
-    resource: repo://internal/config/globals.go
   - id: openwiki-source-3a557b8dd2f728f27245ccf2
     resource: repo://internal/config/privdrop_linux.go
   - id: openwiki-source-fd1f4e266c537f5376b692a9
     resource: repo://internal/http/router_unix.go
-generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
+generated: { by: "claude-code", at: "2026-12-22T18:13:46.778Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T17:22:57.739Z
+    at: 2026-12-22T18:13:46.778Z
 ---
 
 # Fork et garanties de compatibilité
 
-Ce dépôt est un fork maintenu de [yunginnanet/HellPot](https://github.com/yunginnanet/HellPot), dont le projet d'origine n'est plus maintenu. Il part du commit upstream `0ba62c9`. Ses versions vont de `v1.0.0` à `v1.0.6` ; [CHANGELOG.md](../../CHANGELOG.md) les détaille une par une.
+Ce dépôt est un fork maintenu de [yunginnanet/HellPot](https://github.com/yunginnanet/HellPot), dont le projet d'origine n'est plus maintenu. Il part du commit upstream `0ba62c9`. Ses versions vont de `v1.0.0` à `v1.0.7` ; [CHANGELOG.md](../../CHANGELOG.md) les détaille une par une.
 
 ## Règle directrice : remplacement direct
 
@@ -37,7 +35,7 @@ Le fork vise un remplacement direct. Ces éléments doivent rester identiques, e
 - **Clés de configuration et valeurs par défaut** : `defOpts` dans [defaults.go](../../internal/config/defaults.go). Une nouvelle clé doit avoir une valeur par défaut qui reproduit l'ancien comportement. Exemple : `performance.max_conns_per_ip` vaut 10, la valeur qui était codée en dur. Voir [Chargement de la configuration](../configuration/chargement-et-reference.md).
 - **Structure des logs** : clés JSON, niveaux, messages et ordre des champs. Catalogue dans [Journalisation](../operations/journalisation.md).
 - **Comportement HTTP** : routes, `robots.txt`, liste noire, en-tête `Server` (à l'exception du mode socket Unix, corrigé : voir ci-dessous). Voir [Serveur HTTP](../architecture/serveur-http-et-routage.md).
-- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. HellPot tourne maintenant sous l'utilisateur non-root `65532` : l'image démarre en root, donne les fichiers `HellPot*` de `/logs` (et le dossier s'il ne contient rien d'autre) à `PUID`:`PGID` (`65532` par défaut), puis passe sous cet utilisateur. Un dossier de l'hôte monté sur `/logs` et appartenant à root fonctionne donc sans `chown`. Avec `cap_drop: [ALL]`, il faut ajouter `cap_add: [CHOWN, SETUID, SETGID]`. Voir [Image Docker](../operations/docker-et-publication.md).
+- **Disposition de l'image** : binaire `/app`, configuration `/config`, logs `/logs`, port 8080, entrypoint `/app -c /config`. HellPot tourne maintenant sous l'utilisateur non-root `65532` : l'image démarre en root, ouvre le fichier de log et le donne à `PUID`:`PGID` (`65532` par défaut), puis passe sous cet utilisateur. Un dossier de l'hôte monté sur `/logs` et appartenant à root fonctionne donc sans `chown`. Avec `cap_drop: [ALL]`, il faut ajouter `cap_add: [CHOWN, SETUID, SETGID]`. Voir [Image Docker](../operations/docker-et-publication.md).
 
 ## Ce qui a changé par rapport à l'upstream
 
@@ -46,6 +44,7 @@ Le fork vise un remplacement direct. Ces éléments doivent rester identiques, e
 - Dockerfile : image de build Go 1.27, image d'exécution `distroless/static-debian13`, compilation croisée native pour amd64 et arm64, argument de build `VERSION`.
 - Corrections de comportement : éléments de liste vides ou avec espaces nettoyés (un `curl,` ne coupe plus tous les visiteurs), flux Markov continu (un seul en-tête HTML), permissions de socket invalides fatales. Dépendance `git.tcp.direct/kayos/common` remplacée par `internal/unpack`.
 - En `v1.0.6` : réponse annoncée en `text/html`, position de la chaîne de Markov conservée (le texte ne recommence plus tous les 4 Ko), entiers illisibles et options inconnues fatals, seuls les fichiers `HellPot*` changent de propriétaire.
+- En `v1.0.7` : le fichier de log est ouvert avant de quitter root et lui seul change de propriétaire ; `--debug=false` et les formes semblables sont refusées.
 - Publication de l'image sur `ghcr.io/sirterrific/hellpot` par GitHub Actions ; suppression des workflows qui visaient le dépôt et le Docker Hub de l'upstream.
 - Nouveau paramètre optionnel `performance.max_conns_per_ip`.
 - Corrections : le mode socket Unix utilise désormais le serveur configuré (en-tête `Server`, délais, GET seulement) au lieu d'un serveur fasthttp par défaut — seul changement de comportement volontaire, qui ne concerne que les utilisateurs de `use_unix_socket` ; `robots.txt` n'utilise plus une chaîne de format non constante ; le pool de buffers inutilisé de `heffalump` est supprimé, ainsi que le paramètre `buffsize` de `NewHeffalump` (changement de signature de l'API Go du package, sans effet sur le binaire, la configuration ni la sortie).

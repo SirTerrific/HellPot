@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:01ae7abd03b7a678fe5c51e3b1ab796e2bf59d77a16ef483b08b169fb222a0f2",
+  "pageVersion": "sha256:9af9519cb2fceaa87c94a545335fd53fd86e76f8516a4c6889ea78ba505aa15d",
   "claims": [
     {
       "id": "claim_9fadbf18a04d4957bd945d932d2e11a1",
@@ -14,7 +14,7 @@
     },
     {
       "id": "claim_6b7630dd310845468ef142d92ed49fc2",
-      "statement": "L'image Docker écoute sur le port 8080, charge sa configuration depuis /config avec -c, écrit ses logs dans /logs, démarre en root et passe sous PUID:PGID (65532 par défaut) après avoir donné à cet utilisateur les fichiers HellPot* de /logs.",
+      "statement": "L'image Docker écoute sur le port 8080, charge sa configuration depuis /config avec -c, écrit ses logs dans /logs, démarre en root, ouvre le fichier de log, le donne à PUID:PGID (65532 par défaut) puis passe sous cet utilisateur.",
       "evidence": [
         {
           "resource": "repo://Dockerfile#L24-L34",
@@ -25,8 +25,8 @@
           "version": "repo-lines-v1:sha256:b1f19e12c7e8afdb91022e8e859798a1f70cb7d78df23f5ff1e7737329149a69:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIzNmI2YjIyOWUxMzU2NDYwMjcwNTI0MjhjN2JlYTg3MzY2NGEyYmJlZjE4NTZjYmI5ZTY0YjQ2MDc5NDc2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3ZDc4YzhiYWI1NjdkOGVmZGZhN2Y2NWE3NGRhOGJjMTg4NDczZDE5YTQ0YTk4OTIzOTQwMGY3NTgxMmE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjE3YTMwYTg4OWZjZGIwOTg4NjIwN2QwNmU3ZTE4YjA5MmQ5ODVjOTk5NTYzNGUyMDg4YThkYmE1NDhiMDc3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://internal/config/privdrop_linux.go#L15-L71",
-          "version": "repo-lines-v1:sha256:def5e5f5efda49dbd6b6a816618ad1de66d0ba8206eea5acfb7844a1d03025dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOGE4ZjAzOTUyMjRhM2JkZWEyZjY2MzE5YTY2MTE0YjUwNjZhM2RiMWMzNDBkOTRmYzhmYzI0ZDk1ZDY4YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
+          "resource": "repo://internal/config/privdrop_linux.go#L10-L72",
+          "version": "repo-lines-v1:sha256:641a49dedb428d282bc1ff29f8b4b9cc53f93b9ec4637f0c616fb284b6aeac44:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzQ2YTM4NjFmNzU1M2M3ODE2NGE2OGU0MjQ4MmI4MTExYWY1YTMzMjgwZmE1NzMzZjEzMzk2MzIwNzhhNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmYTMzYWJkNmZkYTRhNjI1OWQwZmU0NGZlZGI5MjFlYTRjMTg3NTdmMzM4ZWEzOGE2MGI0MjkxNjgwMDdiMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
         }
       ]
     },
@@ -53,14 +53,14 @@
           "version": "repo-lines-v1:sha256:a144798d17f772d12051b9af41a10aece5e79b71029b68d1ff72143dfa5472e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyMjlkODFiNWFjNjVhN2Y3YTYyZTY3NTdjNDllNDI5MTkwZTc0NzIyODk5MzE4MjAyZGViNmE0OGFjMmE3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3Y2RhODJkYTYwNjIzOGUwNWU2MjM5OTU2OWM1ZWUwMzk5MzQxOTY0OGFlNWQ0M2EyYmY4Y2Q2MzQ3ZjgyNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OTBlNzZkZjk5M2QxMTI0OWUxZTNlMDI5YTZjNzVkYjgyZDAyM2VjNzAzNGYzM2NlNDVlOWU4NWJiZjk5MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
-          "resource": "repo://internal/config/privdrop_linux.go#L15-L33",
-          "version": "repo-lines-v1:sha256:fd1c5de42a6f6cd56835c854a50e9d76d99e1168e8426c8948b14f10c2027468:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMWQwNGVhMDM5NTdhOGZlYzFmZjExZGZiYWRhYTQ3MTliODJlZjY1ZDg1YTY5ZWU1OGVjNDM4NGNhYTZjYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyOGE4ZjAzOTUyMjRhM2JkZWEyZjY2MzE5YTY2MTE0YjUwNjZhM2RiMWMzNDBkOTRmYzhmYzI0ZDk1ZDY4YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NjUzZTI3MmE1ZTMwMGZkN2Y2ODg0NTllNmRlNjkyYWM3OTM4MmIxZDA0ZGU5NDM4NTUxNGFjZWVlYWYwZDYifQ"
+          "resource": "repo://internal/config/privdrop_linux.go#L60-L72",
+          "version": "repo-lines-v1:sha256:3fb4d054bc9d750e6d0d64b4746934135320068fd56148d70fc8e2899236517b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNWU4MjM5NzU3ZWI1YzQ3NTAwNzExMTZkMzg2ODcyYTkxNTRkNjIxZTZkYTk5MTEyNGUyYjk3Mjk4YWMzYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyOTY0MDc5YzNjNWM4MTUyMGVmMzNhMmI5ZDJlMTVhMWI4NGQ3MjgwZGI4NTkwZGNkNjU3NDdlM2UwMTJhNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjZGFiZmZiMTM1MmE5OGJhNWY4NTYyZDk3NmM0M2YzOTIwOTc0ZTllMGFkNTcxYmExYjEzYzkwYmJjMTg0ZTgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T17:22:57.739Z"
+    "at": "2026-12-22T18:13:46.778Z"
   }
 }

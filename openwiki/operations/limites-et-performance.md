@@ -10,8 +10,6 @@ sources:
     resource: repo://internal/config/config.go
   - id: openwiki-source-871a8611f939f64b133e20a8
     resource: repo://internal/config/defaults.go
-  - id: openwiki-source-f715782272efaf73ca0c929d
-    resource: repo://internal/config/globals.go
   - id: openwiki-source-fd1f4e266c537f5376b692a9
     resource: repo://internal/http/router_unix.go
   - id: openwiki-source-e689a4a46f2ebef989178800
@@ -19,7 +17,7 @@ sources:
 generated: { by: "claude-code", at: "2026-12-22T17:22:57.739Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T17:22:57.739Z
+    at: 2026-12-22T18:13:46.778Z
 ---
 
 # Limites de connexions et performance
